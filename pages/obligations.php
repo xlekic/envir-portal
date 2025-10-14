@@ -308,38 +308,3 @@
 		</div>
 	</div>
 </div>
-
-<script>
-	document.addEventListener('DOMContentLoaded', function() {
-		// Make table rows clickable
-		const clickableRows = document.querySelectorAll('.clickable-row');
-
-		clickableRows.forEach(row => {
-			row.addEventListener('click', function(e) {
-				// Don't navigate if clicking on a link or button
-				if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' ||
-					e.target.closest('a') || e.target.closest('button')) {
-					return;
-				}
-
-				// Get the URL from data-href attribute
-				const url = this.getAttribute('data-href');
-				if (url) {
-					window.location.href = url;
-				}
-			});
-
-			// Add cursor pointer to indicate clickability
-			row.style.cursor = 'pointer';
-
-			// Add hover effect
-			row.addEventListener('mouseenter', function() {
-				this.style.backgroundColor = '#f8f9fa';
-			});
-
-			row.addEventListener('mouseleave', function() {
-				this.style.backgroundColor = '';
-			});
-		});
-	});
-</script>
