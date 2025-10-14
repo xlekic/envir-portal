@@ -139,7 +139,8 @@ function renderBody($jsonBody)
                 break;
         }
     }
-    return $html;
+    // return $html;
+    return str_replace('/envir/', '', $html);
 }
 
 function renderPagination($current_page, $total_pages, $params = [])
