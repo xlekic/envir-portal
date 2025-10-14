@@ -41,8 +41,9 @@ if (isset($_FILES['upload']) && $_FILES['upload']['error'] === UPLOAD_ERR_OK) {
         $admin_path = dirname($_SERVER['PHP_SELF']);
         // 2. Go up one level to get the application's root path (e.g., /envir)
         $app_root_path = dirname($admin_path);
-        // 3. Construct the portable, root-relative URL
-        $root_relative_url = rtrim($app_root_path, '/') . '/uploads/' . $new_file_name;
+        // 3. Construct the portable, root-relative URL using adaptive path
+        $base_path = get_app_base_path();
+        $root_relative_url = $base_path . 'uploads/' . $new_file_name;
 
         // 4. Return this path to the editor (Summernote expects 'location')
         echo json_encode(['location' => $root_relative_url]);

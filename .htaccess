@@ -15,10 +15,10 @@ php_value max_input_time 300
 # Enable URL rewriting for clean URLs
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /envir/
+    RewriteBase /
 
-    # Redirect to index.php for SPA routing
+    # Redirect to index.php for SPA routing (adaptive base path)
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule . /envir/index.php [L]
+    RewriteRule . index.php [L]
 </IfModule>

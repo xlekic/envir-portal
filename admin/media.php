@@ -123,8 +123,8 @@ $media_items = $pdo->query("SELECT * FROM cms.media ORDER BY created_at DESC")->
 
 	    // 2. For copying, we need a portable, root-relative path.
 	    $admin_path = dirname($_SERVER['PHP_SELF']);
-	    $app_root_path = dirname($admin_path);
-	    $copy_url = rtrim($app_root_path, '/') . '/' . $item['file_path'];
+	    $base_path = get_app_base_path();
+	    $copy_url = $base_path . $item['file_path'];
 	    ?>
 
 			<?php if (strpos($item['mime_type'], 'image') === 0): ?>

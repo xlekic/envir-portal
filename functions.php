@@ -1,5 +1,4 @@
 <?php
-
 // =============== functions.php (Corrected with both Dynamic Menus) ===============
 
 function t($key)
@@ -90,6 +89,19 @@ function getMenuBySlug(PDO $pdo, $slug, $lang)
     unset($parent_item); // Unset reference
 
     return $menu;
+}
+
+/**
+ * Get the application's base path for adaptive deployment
+ * Returns "/" for root deployment or "/subdir/" for subdirectory deployment
+ *
+ * @return string The base path ending with "/"
+ */
+function get_app_base_path()
+{
+    $script_dir = dirname($_SERVER['SCRIPT_NAME']);
+    // If at root, dirname returns '/', otherwise '/subdir/' or similar
+    return ($script_dir === '/') ? '/' : rtrim($script_dir, '/') . '/';
 }
 
 function renderBody($jsonBody)

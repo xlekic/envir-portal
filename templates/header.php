@@ -12,7 +12,7 @@ $body_class = ($current_lang === 'sr') ? 'script-cyrillic' : '';
 <head>
 	<script>
 		const APP_BASE_URL =
-			'<?php echo rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/'; ?>';
+			'<?php echo get_app_base_path(); ?>';
 
 		<?php
         // Create a JSON object of translations for JavaScript
