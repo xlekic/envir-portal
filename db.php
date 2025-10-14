@@ -5,11 +5,11 @@
 function getDbConnection() {
 // Database connection parameters.
 // Replace with your actual database credentials.
-$host = 'localhost';
+$host = 'db-server';
 $port = '5432';
-$dbname = 'envir'; // The database name you created
-$user = 'envir_user'; // Your PostgreSQL username
-$password = 'jasam'; // Your PostgreSQL password
+$dbname = 'eionet-t-obligations'; // The database name you created
+$user = 'eionet-t-obligations-user'; // Your PostgreSQL username
+$password = 'MFne_NhG1TdbI+7wjJDH'; // Your PostgreSQL password
 
 // Connection string.
  $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
