@@ -16,7 +16,7 @@
 			$pageContent = $stmt->fetch();
 
 			if ($pageContent) {
-			    echo "<h1 class='text-center'>" . htmlspecialchars($pageContent['title']) . "</h1>";
+			    echo "<h1 class='text-center'>" . safe_htmlspecialchars($pageContent['title']) . "</h1>";
 			    echo "<hr class='mb-4'>";
 			    echo renderBody($pageContent['body']);
 			} else {
@@ -49,9 +49,9 @@
 			    echo "<div class='btn-group-toggle d-flex justify-content-center flex-wrap' data-bs-toggle='buttons'>";
 			    foreach ($data_flow_types as $dft) {
 			        $dft_url = "index.php?page=obligations&dft[]=" . $dft['id'];
-			        echo "<a href='" . htmlspecialchars($dft_url) . "' class='btn btn-outline-primary me-2 mb-2'>";
+			        echo "<a href='" . safe_htmlspecialchars($dft_url) . "' class='btn btn-outline-primary me-2 mb-2'>";
 			        echo "<i class='bi bi-arrow-right-circle me-1'></i>";
-			        echo htmlspecialchars($dft['name']);
+			        echo safe_htmlspecialchars($dft['name']);
 			        echo "</a>";
 			    }
 			    echo "</div>";
@@ -88,15 +88,15 @@
 			    echo "<p class='mt-4'>" . t('no_topics_found') . "</p>";
 			} else {
 			    foreach ($themed_topics as $theme) {
-			        echo "<div class='topic-group mt-3 " . htmlspecialchars($theme['key']) . "'>";
-			        echo "<h4 class='topic-group-title text-center'>" . htmlspecialchars($theme['name']) . "</h4>";
+			        echo "<div class='topic-group mt-3 " . safe_htmlspecialchars($theme['key']) . "'>";
+			        echo "<h4 class='topic-group-title text-center'>" . safe_htmlspecialchars($theme['name']) . "</h4>";
 			        echo "<div class='topic-grid'>";
 			        foreach ($theme['topics'] as $topic) {
 			            $icon_path = !empty($topic['icon_path']) ? $topic['icon_path'] : $default_icon_path;
 			            echo "<a href='index.php?page=obligations&topic_id=" . $topic['id'] . "' class='topic-card-link'>";
 			            echo "<div class='topic-card'>";
-			            echo "<img src='" . htmlspecialchars($icon_path) . "' alt='" . htmlspecialchars($topic['name']) . "' class='topic-icon-img'>";
-			            echo "<h5 class='topic-card-title'>" . htmlspecialchars($topic['name']) . "</h5>";
+			            echo "<img src='" . safe_htmlspecialchars($icon_path) . "' alt='" . safe_htmlspecialchars($topic['name']) . "' class='topic-icon-img'>";
+			            echo "<h5 class='topic-card-title'>" . safe_htmlspecialchars($topic['name']) . "</h5>";
 			            echo "</div>";
 			            echo "</a>";
 			        }

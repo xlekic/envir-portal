@@ -11,8 +11,8 @@ $footerMenu = getMenuBySlug($pdo, 'footer-links', $current_lang);
             <ul class="nav justify-content-center">
                 <?php foreach ($footerMenu as $item): ?>
                 <li class="nav-item">
-                    <a href="<?php echo htmlspecialchars($item['url']); ?>"
-                        class="nav-link px-2 text-muted"><?php echo htmlspecialchars($item['title']); ?></a>
+                    <a href="<?php echo safe_htmlspecialchars($item['url']); ?>"
+                        class="nav-link px-2 text-muted"><?php echo safe_htmlspecialchars($item['title']); ?></a>
                 </li>
                 <?php endforeach; ?>
             </ul>

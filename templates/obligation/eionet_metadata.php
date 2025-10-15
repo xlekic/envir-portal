@@ -44,7 +44,7 @@ if ($obligation['id_rod']) {
                     $obligation_type_text = t('obligation_type_eu_member');
                     break;
                 default:
-                    $obligation_type_text = htmlspecialchars($eionet_details['obligation_type']);
+                    $obligation_type_text = safe_htmlspecialchars($eionet_details['obligation_type']);
                     break;
             }
             echo $obligation_type_text;
@@ -53,7 +53,7 @@ if ($obligation['id_rod']) {
     </div>
     <div class="col-md-6">
         <p><strong><?php echo t('reporting_platform'); ?>:</strong>
-            <?php echo htmlspecialchars($eionet_details['reporting_platform']); ?>
+            <?php echo safe_htmlspecialchars($eionet_details['reporting_platform']); ?>
         </p>
     </div>
 </div>
@@ -64,16 +64,16 @@ if ($obligation['id_rod']) {
 <div class="row">
     <div class="col-md-6">
         <p><strong><?php echo t('year_start'); ?>:</strong>
-            <?php echo htmlspecialchars($eurostat_details['year_start']); ?>
+            <?php echo safe_htmlspecialchars($eurostat_details['year_start']); ?>
         </p>
         <p><strong><?php echo t('year_end'); ?>:</strong>
-            <?php echo htmlspecialchars($eurostat_details['year_end']); ?>
+            <?php echo safe_htmlspecialchars($eurostat_details['year_end']); ?>
         </p>
     </div>
     <div class="col-md-6">
         <?php if (!empty($eurostat_details['eurostat_metadata_link'])): ?>
         <p><strong><?php echo t('metadata'); ?>:</strong>
-            <a href="<?php echo htmlspecialchars($eurostat_details['eurostat_metadata_link']); ?>"
+            <a href="<?php echo safe_htmlspecialchars($eurostat_details['eurostat_metadata_link']); ?>"
                 target="_blank"
                 rel="noopener noreferrer"><?php echo t('view_metadata'); ?>
                 <i class="bi bi-box-arrow-up-right"></i></a></p>
@@ -85,7 +85,7 @@ if ($obligation['id_rod']) {
 <!-- Convention Details -->
 <?php if ($convention_details): ?>
 <p><strong><?php echo t('responsible_body'); ?>:</strong>
-    <?php echo htmlspecialchars($convention_details['responsible_body']); ?>
+    <?php echo safe_htmlspecialchars($convention_details['responsible_body']); ?>
 </p>
 <p><strong><?php echo t('ratification_status'); ?>:</strong>
     <?php echo $convention_details['ratification_status'] ? t('ratified') : t('not_ratified'); ?>
@@ -98,7 +98,7 @@ if ($obligation['id_rod']) {
 <?php if ($obligation['id_rod']): ?>
 <h6 class="card-subtitle mb-2 text-muted"><?php echo t('data_flow'); ?></h6>
 <p class="card-text small">
-    <a href="<?php echo htmlspecialchars($rod_link); ?>" target="_blank" rel="noopener noreferrer">
+    <a href="<?php echo safe_htmlspecialchars($rod_link); ?>" target="_blank" rel="noopener noreferrer">
         <?php echo t('view_dataflow_in_rod'); ?> <i class="bi bi-box-arrow-up-right"></i>
     </a>
 </p>
@@ -117,9 +117,9 @@ if ($obligation['id_rod']) {
     }
 
     if (!empty($legal_instrument_link)) {
-        echo '<a href="' . htmlspecialchars($legal_instrument_link) . '" target="_blank" rel="noopener noreferrer">' . htmlspecialchars($legal_instrument_text) . ' <i class="bi bi-box-arrow-up-right"></i></a>';
+        echo '<a href="' . safe_htmlspecialchars($legal_instrument_link) . '" target="_blank" rel="noopener noreferrer">' . safe_htmlspecialchars($legal_instrument_text) . ' <i class="bi bi-box-arrow-up-right"></i></a>';
     } else {
-        echo htmlspecialchars($legal_instrument_text);
+        echo safe_htmlspecialchars($legal_instrument_text);
     }
     ?>
 </div>

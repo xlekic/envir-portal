@@ -178,7 +178,7 @@ try {
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h1 class="h3">
-                    <?php echo htmlspecialchars($page_title); ?>
+                    <?php echo safe_htmlspecialchars($page_title); ?>
                 </h1>
                 <a href="reporting_eionet_nrcs.php" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> <?php echo t('admin_back_to_eionet_timeline'); ?>
@@ -187,14 +187,14 @@ try {
 
             <?php if ($error_message): ?>
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <?php echo htmlspecialchars($error_message); ?>
+                <?php echo safe_htmlspecialchars($error_message); ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <?php echo htmlspecialchars($success_message); ?>
+                <?php echo safe_htmlspecialchars($success_message); ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             <?php endif; ?>
@@ -216,7 +216,7 @@ try {
                                 <div class="mb-3">
                                     <label for="id_nrc" class="form-label"><?php echo t('admin_nrc_id'); ?> <span class="text-danger">*</span></label>
                                     <input type="number" class="form-control" id="id_nrc" name="id_nrc" required
-                                        value="<?php echo htmlspecialchars($nrc['id_nrc'] ?? ''); ?>"
+                                        value="<?php echo safe_htmlspecialchars($nrc['id_nrc'] ?? ''); ?>"
                                         <?php echo $is_edit ? 'readonly' : ''; ?>>
                                     <div class="form-text">
                                         <?php echo $is_edit ? t('admin_nrc_id_cannot_be_changed') : t('admin_unique_identifier_for_nrc'); ?>
@@ -250,13 +250,13 @@ try {
                                 <div class="mb-3">
                                     <label for="name" class="form-label"><?php echo t('admin_name'); ?> <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="name" name="name" required
-                                        value="<?php echo htmlspecialchars($nrc['name'] ?? ''); ?>">
+                                        value="<?php echo safe_htmlspecialchars($nrc['name'] ?? ''); ?>">
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="email" class="form-label"><?php echo t('admin_email'); ?></label>
                                     <input type="email" class="form-control" id="email" name="email"
-                                        value="<?php echo htmlspecialchars($nrc['email'] ?? ''); ?>">
+                                        value="<?php echo safe_htmlspecialchars($nrc['email'] ?? ''); ?>">
                                 </div>
 
 
@@ -275,9 +275,9 @@ try {
                                                 id="group_<?php echo $group['id_group']; ?>"
                                                 <?php echo in_array($group['id_group'], $nrc['group_ids'] ?? []) ? 'checked' : ''; ?>>
                                             <label class="form-check-label" for="group_<?php echo $group['id_group']; ?>">
-                                                <strong><?php echo htmlspecialchars($group['display_name']); ?></strong>
+                                                <strong><?php echo safe_htmlspecialchars($group['display_name']); ?></strong>
                                                 <?php if ($group['group_type']): ?>
-                                                <span class="badge bg-secondary ms-1"><?php echo htmlspecialchars($group['group_type']); ?></span>
+                                                <span class="badge bg-secondary ms-1"><?php echo safe_htmlspecialchars($group['group_type']); ?></span>
                                                 <?php endif; ?>
                                             </label>
                                         </div>
@@ -304,7 +304,7 @@ try {
                                                 id="stakeholder_<?php echo $stakeholder['id']; ?>"
                                                 <?php echo in_array($stakeholder['id'], $nrc['stakeholder_ids'] ?? []) ? 'checked' : ''; ?>>
                                             <label class="form-check-label" for="stakeholder_<?php echo $stakeholder['id']; ?>">
-                                                <strong><?php echo htmlspecialchars($stakeholder['display_name']); ?></strong>
+                                                <strong><?php echo safe_htmlspecialchars($stakeholder['display_name']); ?></strong>
                                             </label>
                                         </div>
                                         <?php endforeach; ?>

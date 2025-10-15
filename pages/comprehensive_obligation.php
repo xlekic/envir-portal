@@ -223,7 +223,7 @@ foreach ($obligation_reporters as $reporter) {
 					<div class="d-flex align-items-center mb-1">
 						<div>
 							<h1 class="h3 mb-0">
-								<?php echo htmlspecialchars($obligation_title); ?>
+								<?php echo safe_htmlspecialchars($obligation_title); ?>
 							</h1>
 							<p class="mb-0 opacity-75 small">
 								<?php echo t('comprehensive_obligation_title'); ?>
@@ -350,7 +350,7 @@ switch ($obligation['priority']) {
     case 'Low': $priorityClass = 'text-bg-success';
         $priorityText = t('priority_low');
         break;
-    default: $priorityText = htmlspecialchars($obligation['priority']);
+    default: $priorityText = safe_htmlspecialchars($obligation['priority']);
         break;
 }
 ?>
@@ -369,7 +369,7 @@ switch ($obligation['priority']) {
 															        break;
 															    case 'Obsolete': echo t('status_obsolete');
 															        break;
-															    default: echo htmlspecialchars($obligation['status']);
+															    default: echo safe_htmlspecialchars($obligation['status']);
 															        break;
 															} ?>
 														</span>
@@ -387,7 +387,7 @@ switch ($obligation['priority']) {
 															        break;
 															    case 'YES (prerequisite)': echo t('scoring_yes_prerequisite');
 															        break;
-															    default: echo htmlspecialchars($obligation['scoring']);
+															    default: echo safe_htmlspecialchars($obligation['scoring']);
 															        break;
 															} ?>
 														</span>
@@ -395,25 +395,25 @@ switch ($obligation['priority']) {
 													<li
 														class="list-group-item d-flex justify-content-between align-items-center">
 														<?php echo t('frequency'); ?>
-														<span><?php echo htmlspecialchars($obligation['frequency']); ?></span>
+														<span><?php echo safe_htmlspecialchars($obligation['frequency']); ?></span>
 													</li>
 													<li
 														class="list-group-item d-flex justify-content-between align-items-center">
 														<?php echo t('deadline'); ?>
-														<span><?php echo htmlspecialchars($obligation['deadline']); ?></span>
+														<span><?php echo safe_htmlspecialchars($obligation['deadline']); ?></span>
 													</li>
 													<li
 														class="list-group-item d-flex justify-content-between align-items-center">
 														<?php echo t('reporting_body'); ?>
 														<span>
 															<?php if (!empty($obligation['reporting_body_url'])): ?>
-															<a href="<?php echo htmlspecialchars($obligation['reporting_body_url']); ?>"
+															<a href="<?php echo safe_htmlspecialchars($obligation['reporting_body_url']); ?>"
 																target="_blank" rel="noopener noreferrer">
-																<?php echo htmlspecialchars($obligation['reporting_body']); ?>
+																<?php echo safe_htmlspecialchars($obligation['reporting_body']); ?>
 																<i class="bi bi-box-arrow-up-right"></i>
 															</a>
 															<?php else: ?>
-															<?php echo htmlspecialchars($obligation['reporting_body']); ?>
+															<?php echo safe_htmlspecialchars($obligation['reporting_body']); ?>
 															<?php endif; ?>
 														</span>
 													</li>
@@ -431,7 +431,7 @@ switch ($obligation['priority']) {
 													<?php echo t('data_flow'); ?>
 												</h6>
 												<p class="card-text small">
-													<a href="https://rod.eionet.europa.eu/obligations/<?php echo htmlspecialchars($obligation['id_rod']); ?>"
+													<a href="https://rod.eionet.europa.eu/obligations/<?php echo safe_htmlspecialchars($obligation['id_rod']); ?>"
 														target="_blank" rel="noopener noreferrer">
 														<?php echo t('view_dataflow_in_rod'); ?>
 														<i class="bi bi-box-arrow-up-right"></i>
@@ -456,9 +456,9 @@ if ($eionet_details && !empty($eionet_details['eu_link_to_legal_instrument'])) {
 }
 
 if (!empty($legal_instrument_link)) {
-    echo '<a href="' . htmlspecialchars($legal_instrument_link) . '" target="_blank" rel="noopener noreferrer">' . htmlspecialchars($legal_instrument_text) . ' <i class="bi bi-box-arrow-up-right"></i></a>';
+    echo '<a href="' . safe_htmlspecialchars($legal_instrument_link) . '" target="_blank" rel="noopener noreferrer">' . safe_htmlspecialchars($legal_instrument_text) . ' <i class="bi bi-box-arrow-up-right"></i></a>';
 } else {
-    echo htmlspecialchars($legal_instrument_text);
+    echo safe_htmlspecialchars($legal_instrument_text);
 }
 ?>
 												</div>
@@ -492,17 +492,17 @@ if (!empty($legal_instrument_link)) {
 								<div class="row">
 									<div class="col-md-6">
 										<p><strong><?php echo t('obligation_type'); ?>:</strong>
-											<?php echo htmlspecialchars($eionet_details['obligation_type']); ?>
+											<?php echo safe_htmlspecialchars($eionet_details['obligation_type']); ?>
 										</p>
 									</div>
 									<div class="col-md-6">
 										<p><strong><?php echo t('reporting_platform'); ?>:</strong>
-											<?php echo htmlspecialchars($eionet_details['reporting_platform']); ?>
+											<?php echo safe_htmlspecialchars($eionet_details['reporting_platform']); ?>
 										</p>
 									</div>
 									<div class="col-md-12">
 										<p><strong><?php echo t('eu_legal_instrument'); ?>:</strong>
-											<?php echo htmlspecialchars($eionet_details['eu_legal_instrument']); ?>
+											<?php echo safe_htmlspecialchars($eionet_details['eu_legal_instrument']); ?>
 										</p>
 									</div>
 								</div>
@@ -510,18 +510,18 @@ if (!empty($legal_instrument_link)) {
 								<div class="row">
 									<div class="col-md-6">
 										<p><strong><?php echo t('year_start'); ?>:</strong>
-											<?php echo htmlspecialchars($eurostat_details['year_start']); ?>
+											<?php echo safe_htmlspecialchars($eurostat_details['year_start']); ?>
 										</p>
 									</div>
 									<div class="col-md-6">
 										<p><strong><?php echo t('year_end'); ?>:</strong>
-											<?php echo htmlspecialchars($eurostat_details['year_end']); ?>
+											<?php echo safe_htmlspecialchars($eurostat_details['year_end']); ?>
 										</p>
 									</div>
 									<?php if (!empty($eurostat_details['eurostat_link'])): ?>
 									<div class="col-md-6">
 										<p><strong><?php echo t('eurostat_dataset'); ?>:</strong>
-											<a href="<?php echo htmlspecialchars($eurostat_details['eurostat_link']); ?>"
+											<a href="<?php echo safe_htmlspecialchars($eurostat_details['eurostat_link']); ?>"
 												target="_blank"
 												rel="noopener noreferrer"><?php echo t('view_dataset'); ?>
 												<i class="bi bi-box-arrow-up-right"></i></a>
@@ -531,7 +531,7 @@ if (!empty($legal_instrument_link)) {
 									<?php if (!empty($eurostat_details['eurostat_metadata_link'])): ?>
 									<div class="col-md-6">
 										<p><strong><?php echo t('metadata'); ?>:</strong>
-											<a href="<?php echo htmlspecialchars($eurostat_details['eurostat_metadata_link']); ?>"
+											<a href="<?php echo safe_htmlspecialchars($eurostat_details['eurostat_metadata_link']); ?>"
 												target="_blank"
 												rel="noopener noreferrer"><?php echo t('view_metadata'); ?>
 												<i class="bi bi-box-arrow-up-right"></i></a>
@@ -575,7 +575,7 @@ echo in_array($non_eu_data, ['t', '1', 'true', true], true) ? 'checked' : '';
 								</div>
 								<?php elseif ($convention_details): ?>
 								<p><strong><?php echo t('responsible_body'); ?>:</strong>
-									<?php echo htmlspecialchars($convention_details['responsible_body']); ?>
+									<?php echo safe_htmlspecialchars($convention_details['responsible_body']); ?>
 								</p>
 								<p><strong><?php echo t('ratification_status'); ?>:</strong>
 									<?php echo $convention_details['ratification_status'] ? t('ratified') : t('not_ratified'); ?>
@@ -613,14 +613,14 @@ echo in_array($non_eu_data, ['t', '1', 'true', true], true) ? 'checked' : '';
 										<tbody>
 											<?php foreach ($eionet_timeline as $item): ?>
 											<tr>
-												<td><?php echo htmlspecialchars($item['delivery_cicle']); ?>
+												<td><?php echo safe_htmlspecialchars($item['delivery_cicle']); ?>
 												</td>
-												<td><?php echo htmlspecialchars($item['period_scope']); ?>
+												<td><?php echo safe_htmlspecialchars($item['period_scope']); ?>
 												</td>
-												<td><?php echo htmlspecialchars($item['eionet_score_new']); ?>
+												<td><?php echo safe_htmlspecialchars($item['eionet_score_new']); ?>
 												</td>
 												<td><?php if (!empty($item['link_to_delivery'])): ?><a
-														href="<?php echo htmlspecialchars($item['link_to_delivery']); ?>"
+														href="<?php echo safe_htmlspecialchars($item['link_to_delivery']); ?>"
 														target="_blank"
 														rel="noopener noreferrer"><?php echo t('view_delivery'); ?>
 														<i
@@ -639,7 +639,7 @@ echo in_array($non_eu_data, ['t', '1', 'true', true], true) ? 'checked' : '';
 										<tbody>
 											<?php foreach ($eurostat_timeline as $item): ?>
 											<tr>
-												<td><?php echo htmlspecialchars($item['delivery_year']); ?>
+												<td><?php echo safe_htmlspecialchars($item['delivery_year']); ?>
 												</td>
 											</tr>
 											<?php endforeach; ?>
@@ -658,12 +658,12 @@ echo in_array($non_eu_data, ['t', '1', 'true', true], true) ? 'checked' : '';
 										<tbody>
 											<?php foreach ($convention_timeline as $item): ?>
 											<tr>
-												<td><?php echo htmlspecialchars($item['delivery_date']); ?>
+												<td><?php echo safe_htmlspecialchars($item['delivery_date']); ?>
 												</td>
-												<td><?php echo htmlspecialchars($item['document_title']); ?>
+												<td><?php echo safe_htmlspecialchars($item['document_title']); ?>
 												</td>
 												<td><?php if (!empty($item['link_to_delivery'])): ?><a
-														href="<?php echo htmlspecialchars($item['link_to_delivery']); ?>"
+														href="<?php echo safe_htmlspecialchars($item['link_to_delivery']); ?>"
 														target="_blank"
 														rel="noopener noreferrer"><?php echo t('view_delivery'); ?>
 														<i
@@ -695,11 +695,11 @@ echo in_array($non_eu_data, ['t', '1', 'true', true], true) ? 'checked' : '';
 								<div class="mb-4">
 									<h5 class="h6 mb-3">
 										<i
-											class="bi bi-geo-alt-fill text-primary me-2"></i><?php echo htmlspecialchars($map_viz['title'] ?? t('spatial_representation')); ?>
+											class="bi bi-geo-alt-fill text-primary me-2"></i><?php echo safe_htmlspecialchars($map_viz['title'] ?? t('spatial_representation')); ?>
 									</h5>
 									<?php if (!empty($map_viz['description'])): ?>
 									<p class="text-muted small mb-3">
-										<?php echo htmlspecialchars($map_viz['description']); ?>
+										<?php echo safe_htmlspecialchars($map_viz['description']); ?>
 									</p>
 									<?php endif; ?>
 									<div id="map_<?php echo $index; ?>"
@@ -716,11 +716,11 @@ echo in_array($non_eu_data, ['t', '1', 'true', true], true) ? 'checked' : '';
 								<div class="mb-4">
 									<h5 class="h6 mb-3">
 										<i
-											class="bi bi-bar-chart-line text-success me-2"></i><?php echo htmlspecialchars($chart_viz['title'] ?? t('chart')); ?>
+											class="bi bi-bar-chart-line text-success me-2"></i><?php echo safe_htmlspecialchars($chart_viz['title'] ?? t('chart')); ?>
 									</h5>
 									<?php if (!empty($chart_viz['description'])): ?>
 									<p class="text-muted small mb-3">
-										<?php echo htmlspecialchars($chart_viz['description']); ?>
+										<?php echo safe_htmlspecialchars($chart_viz['description']); ?>
 									</p>
 									<?php endif; ?>
 									<div style="width: 100%; max-width: 800px; margin: auto;">
@@ -739,11 +739,11 @@ echo in_array($non_eu_data, ['t', '1', 'true', true], true) ? 'checked' : '';
 								<div class="mb-4">
 									<h5 class="h6 mb-3">
 										<i
-											class="bi bi-table text-warning me-2"></i><?php echo htmlspecialchars($table_viz['title'] ?? t('data_table')); ?>
+											class="bi bi-table text-warning me-2"></i><?php echo safe_htmlspecialchars($table_viz['title'] ?? t('data_table')); ?>
 									</h5>
 									<?php if (!empty($table_viz['description'])): ?>
 									<p class="text-muted small mb-3">
-										<?php echo htmlspecialchars($table_viz['description']); ?>
+										<?php echo safe_htmlspecialchars($table_viz['description']); ?>
 									</p>
 									<?php endif; ?>
 									<div class="table-responsive">
@@ -801,16 +801,16 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
         if (!empty($web_links)) {
             echo '<h6 class="text-muted border-bottom pb-2 mb-2">' . t('relevant_links') . '</h6><ul class="list-unstyled">';
             foreach ($web_links as $link) {
-                echo '<li><i class="bi bi-link-45deg text-secondary"></i> <a href="' . htmlspecialchars($link['link_url']) . '" target="_blank" rel="noopener noreferrer">' . htmlspecialchars($link['link_title']) . '</a></li>';
+                echo '<li><i class="bi bi-link-45deg text-secondary"></i> <a href="' . safe_htmlspecialchars($link['link_url']) . '" target="_blank" rel="noopener noreferrer">' . safe_htmlspecialchars($link['link_title']) . '</a></li>';
             }
             echo '</ul>';
         }
         if (!empty($grouped_folders)) {
             echo '<h6 class="text-muted border-bottom pb-2 mt-4 mb-2">' . t('document_library') . '</h6><div class="d-grid gap-3">';
             foreach ($grouped_folders as $folder_name => $files) {
-                echo '<div class="card"><div class="card-header bg-light"><i class="bi bi-folder-fill text-primary"></i> <strong>' . htmlspecialchars($folder_name) . '</strong></div><ul class="list-group list-group-flush">';
+                echo '<div class="card"><div class="card-header bg-light"><i class="bi bi-folder-fill text-primary"></i> <strong>' . safe_htmlspecialchars($folder_name) . '</strong></div><ul class="list-group list-group-flush">';
                 foreach ($files as $file) {
-                    echo '<li class="list-group-item d-flex justify-content-between align-items-center"><a href="' . htmlspecialchars($file['file_path']) . '" target="_blank"><i class="bi bi-file-earmark-text"></i> ' . htmlspecialchars($file['file_name']) . '</a> <span class="badge text-bg-secondary rounded-pill">' . round($file['file_size'] / 1024, 1) . ' ' . t('file_size_kb') . '</span></li>';
+                    echo '<li class="list-group-item d-flex justify-content-between align-items-center"><a href="' . safe_htmlspecialchars($file['file_path']) . '" target="_blank"><i class="bi bi-file-earmark-text"></i> ' . safe_htmlspecialchars($file['file_name']) . '</a> <span class="badge text-bg-secondary rounded-pill">' . round($file['file_size'] / 1024, 1) . ' ' . t('file_size_kb') . '</span></li>';
                 }
                 echo '</ul></div>';
             }
@@ -824,7 +824,7 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
                     $url = $matches[1];
                     // Add http if missing
                     $href = (strpos($url, 'http') === 0) ? $url : 'http://' . $url;
-                    return '<a href="' . htmlspecialchars($href) . '" target="_blank" rel="noopener noreferrer">' . htmlspecialchars($url) . '</a>';
+                    return '<a href="' . safe_htmlspecialchars($href) . '" target="_blank" rel="noopener noreferrer">' . safe_htmlspecialchars($url) . '</a>';
                 },
                 $general_content
             );
@@ -862,7 +862,7 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 										<div class="card h-100">
 											<div class="card-header bg-light">
 												<h6 class="mb-0">
-													<?php echo htmlspecialchars($level_name); ?>
+													<?php echo safe_htmlspecialchars($level_name); ?>
 												</h6>
 											</div>
 											<div class="card-body">
@@ -870,7 +870,7 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 													<?php foreach ($stakeholders_by_level[$level_key] as $stakeholder): ?>
 													<div class="stakeholder-card border rounded p-3 bg-light">
 														<div class="stakeholder-name fw-bold text-primary mb-2">
-															<?php echo htmlspecialchars($stakeholder['name']); ?>
+															<?php echo safe_htmlspecialchars($stakeholder['name']); ?>
 														</div>
 														<div class="stakeholder-meta">
 															<?php if ($stakeholder['NFP']): ?>
@@ -879,11 +879,11 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 															<?php endif; ?>
 															<?php if (!empty($stakeholder['role_slug'])): ?>
 															<span
-																class="badge bg-info me-1"><?php echo htmlspecialchars(t($stakeholder['role_slug'])); ?></span>
+																class="badge bg-info me-1"><?php echo safe_htmlspecialchars(t($stakeholder['role_slug'])); ?></span>
 															<?php endif; ?>
 															<?php if (!empty($stakeholder['additional_role_slug'])): ?>
 															<span
-																class="badge bg-light text-dark"><?php echo htmlspecialchars(t($stakeholder['additional_role_slug'])); ?></span>
+																class="badge bg-light text-dark"><?php echo safe_htmlspecialchars(t($stakeholder['additional_role_slug'])); ?></span>
 															<?php endif; ?>
 														</div>
 													</div>
@@ -921,7 +921,7 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 										<div class="card h-100">
 											<div class="card-header bg-light">
 												<h6 class="mb-0">
-													<?php echo htmlspecialchars($level_name); ?>
+													<?php echo safe_htmlspecialchars($level_name); ?>
 												</h6>
 											</div>
 											<div class="card-body">
@@ -929,10 +929,10 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 													<?php foreach ($reporters_by_level[$level_key] as $reporter): ?>
 													<div class="reporter-card border rounded p-3 bg-light">
 														<div class="reporter-name fw-bold text-primary mb-1">
-															<?php echo htmlspecialchars(bosnianToSerbianCyrillic($reporter['nrc_name'], $current_lang)); ?>
+															<?php echo safe_htmlspecialchars(bosnianToSerbianCyrillic($reporter['nrc_name'], $current_lang)); ?>
 														</div>
 														<div class="reporter-stakeholder small text-muted">
-															<?php echo htmlspecialchars($reporter['stakeholder_name']); ?>
+															<?php echo safe_htmlspecialchars($reporter['stakeholder_name']); ?>
 														</div>
 													</div>
 													<?php endforeach; ?>

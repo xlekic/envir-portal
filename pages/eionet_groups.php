@@ -152,7 +152,7 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 						<div class="input-group">
 							<input type="text" name="search" class="form-control"
 								placeholder="<?php echo t('search_groups_placeholder'); ?>"
-								value="<?php echo htmlspecialchars($search); ?>">
+								value="<?php echo safe_htmlspecialchars($search); ?>">
 							<button class="btn btn-outline-secondary" type="submit">
 								<i class="bi bi-search"></i>
 							</button>
@@ -163,16 +163,16 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 					<form method="GET" action="index.php" class="d-flex gap-2">
 						<input type="hidden" name="page" value="eionet_groups">
 						<input type="hidden" name="search"
-							value="<?php echo htmlspecialchars($search); ?>">
+							value="<?php echo safe_htmlspecialchars($search); ?>">
 						<select name="group_type" class="form-select" onchange="this.form.submit()">
 							<option value="">
 								<?php echo t('all_group_types'); ?>
 							</option>
 							<?php foreach ($group_types as $type): ?>
 							<option
-								value="<?php echo htmlspecialchars($type); ?>"
+								value="<?php echo safe_htmlspecialchars($type); ?>"
 								<?php echo ($group_type_filter === $type) ? 'selected' : ''; ?>>
-								<?php echo htmlspecialchars(translateGroupType($type)); ?>
+								<?php echo safe_htmlspecialchars(translateGroupType($type)); ?>
 							</option>
 							<?php endforeach; ?>
 						</select>
@@ -199,7 +199,7 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 							<div class="card border-primary-subtle">
 								<div class="card-body text-center">
 									<h6 class="card-title text-primary">
-										<?php echo htmlspecialchars(translateGroupType($stat['group_type'])); ?>
+										<?php echo safe_htmlspecialchars(translateGroupType($stat['group_type'])); ?>
 									</h6>
 									<div class="row">
 										<div class="col-6">
@@ -240,7 +240,7 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 			<div class="group-section-header">
 				<h4 class="text-primary border-bottom pb-1 text-center">
 					<i class="bi bi-diagram-3"></i>
-					<?php echo htmlspecialchars(translateGroupType($group['group_type'])); ?>
+					<?php echo safe_htmlspecialchars(translateGroupType($group['group_type'])); ?>
 				</h4>
 			</div>
 			<div class="groups-grid border-bottom pb-4">
@@ -253,13 +253,13 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 							<div class="d-flex justify-content-between align-items-start">
 								<div>
 									<h6 class="card-title mb-1">
-										<?php echo htmlspecialchars($group['group_name']); ?>
+										<?php echo safe_htmlspecialchars($group['group_name']); ?>
 									</h6>
 									<small
-										class="text-muted"><?php echo htmlspecialchars($group['slug']); ?></small>
+										class="text-muted"><?php echo safe_htmlspecialchars($group['slug']); ?></small>
 								</div>
 								<span
-									class="badge bg-primary"><?php echo htmlspecialchars(translateGroupType($group['group_type'])); ?></span>
+									class="badge bg-primary"><?php echo safe_htmlspecialchars(translateGroupType($group['group_type'])); ?></span>
 							</div>
 						</div>
 
@@ -271,7 +271,7 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 									<small
 										class="text-muted d-block"><?php echo t('reportnet2'); ?></small>
 									<code
-										class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($group['reportnet2_acronym']); ?></code>
+										class="bg-light px-2 py-1 rounded"><?php echo safe_htmlspecialchars($group['reportnet2_acronym']); ?></code>
 								</div>
 								<?php endif; ?>
 								<?php if (!empty($group['reportnet3_acronym'])): ?>
@@ -279,7 +279,7 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 									<small
 										class="text-muted d-block"><?php echo t('reportnet3'); ?></small>
 									<code
-										class="bg-light px-2 py-1 rounded"><?php echo htmlspecialchars($group['reportnet3_acronym']); ?></code>
+										class="bg-light px-2 py-1 rounded"><?php echo safe_htmlspecialchars($group['reportnet3_acronym']); ?></code>
 								</div>
 								<?php endif; ?>
 							</div>
@@ -324,15 +324,15 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 											class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom">
 											<div class="flex-grow-1">
 												<div class="fw-medium small">
-													<?php echo htmlspecialchars(bosnianToSerbianCyrillic($nrc_name, $current_lang)); ?>
+													<?php echo safe_htmlspecialchars(bosnianToSerbianCyrillic($nrc_name, $current_lang)); ?>
 												</div>
 												<?php if ($stakeholder_name !== 'N/A'): ?>
 												<div class="text-muted small">
 													<i class="bi bi-person"></i>
-													<?php echo htmlspecialchars($stakeholder_name); ?>
+													<?php echo safe_htmlspecialchars($stakeholder_name); ?>
 													<?php if (!empty($stakeholder_level)): ?>
 													<span
-														class="badge bg-dark text-light ms-1"><?php echo htmlspecialchars($stakeholder_level); ?></span>
+														class="badge bg-dark text-light ms-1"><?php echo safe_htmlspecialchars($stakeholder_level); ?></span>
 													<?php endif; ?>
 												</div>
 												<?php endif; ?>
@@ -389,14 +389,14 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 											class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom">
 											<div class="flex-grow-1">
 												<div class="fw-medium small">
-													<?php echo htmlspecialchars($stakeholder_name); ?>
+													<?php echo safe_htmlspecialchars($stakeholder_name); ?>
 												</div>
 												<div class="text-muted small">
 													<i class="bi bi-building"></i>
-													<?php echo htmlspecialchars($nrc_name); ?>
+													<?php echo safe_htmlspecialchars($nrc_name); ?>
 													<?php if (!empty($stakeholder_level)): ?>
 													<span
-														class="badge bg-dark text-light ms-1"><?php echo htmlspecialchars($stakeholder_level); ?></span>
+														class="badge bg-dark text-light ms-1"><?php echo safe_htmlspecialchars($stakeholder_level); ?></span>
 													<?php endif; ?>
 												</div>
 											</div>

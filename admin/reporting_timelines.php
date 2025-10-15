@@ -195,14 +195,14 @@ try {
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
 
 			<?php if ($success_message): ?>
 			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($success_message); ?>
+				<?php echo safe_htmlspecialchars($success_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -218,7 +218,7 @@ try {
 								class="form-label"><?php echo t('admin_search'); ?></label>
 							<input type="text" class="form-control" id="search" name="search"
 								placeholder="<?php echo t('admin_search_by_name'); ?>"
-								value="<?php echo htmlspecialchars($search); ?>">
+								value="<?php echo safe_htmlspecialchars($search); ?>">
 						</div>
 						<div class="col-md-6 d-flex align-items-end">
 							<button type="submit" class="btn btn-outline-secondary me-2">
@@ -299,7 +299,7 @@ try {
 									<td>
 										<div>
 											<?php if (!empty($entry['obligation_title'])): ?>
-											<strong><?php echo htmlspecialchars($entry['obligation_title']); ?></strong>
+											<strong><?php echo safe_htmlspecialchars($entry['obligation_title']); ?></strong>
 											<br><small class="text-muted">ID:
 												<?php echo $entry['obligation_id']; ?></small>
 											<?php else: ?>
@@ -311,14 +311,14 @@ try {
 									</td>
 									<td>
 										<?php if (!empty($entry['period_scope'])): ?>
-										<small><?php echo htmlspecialchars($entry['period_scope']); ?></small>
+										<small><?php echo safe_htmlspecialchars($entry['period_scope']); ?></small>
 										<?php else: ?>
 										<span class="text-muted">-</span>
 										<?php endif; ?>
 									</td>
 									<td>
 										<?php if (!empty($entry['document_title'])): ?>
-										<small><?php echo htmlspecialchars(substr($entry['document_title'], 0, 50)); ?>
+										<small><?php echo safe_htmlspecialchars(substr($entry['document_title'], 0, 50)); ?>
 											<?php if (strlen($entry['document_title']) > 50): ?>...<?php endif; ?></small>
 										<?php else: ?>
 										<span class="text-muted">-</span>
@@ -326,7 +326,7 @@ try {
 									</td>
 									<td>
 										<?php if (!empty($entry['delivery_scope'])): ?>
-										<small><?php echo htmlspecialchars($entry['delivery_scope']); ?></small>
+										<small><?php echo safe_htmlspecialchars($entry['delivery_scope']); ?></small>
 										<?php else: ?>
 										<span class="text-muted">-</span>
 										<?php endif; ?>

@@ -297,7 +297,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?>
+					<?php echo safe_htmlspecialchars($page_title); ?>
 				</h1>
 				<a href="reporting_eionet_groups.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i> Back to EIONET Groups
@@ -306,14 +306,14 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
 
 			<?php if ($success_message): ?>
 			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($success_message); ?>
+				<?php echo safe_htmlspecialchars($success_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -353,7 +353,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 								<div class="mb-3">
 									<label for="slug" class="form-label">Slug <span class="text-danger">*</span></label>
 									<input type="text" class="form-control" id="slug" name="slug" required
-										value="<?php echo htmlspecialchars($eionet_group['slug'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($eionet_group['slug'] ?? ''); ?>"
 										pattern="[a-zA-Z0-9_\s-]+"
 										title="Only letters, numbers, hyphens, underscores, and spaces are allowed">
 									<div class="form-text">
@@ -368,9 +368,9 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 										<option value="">Select group type...</option>
 										<?php foreach ($group_types as $type): ?>
 										<option
-											value="<?php echo htmlspecialchars($type); ?>"
+											value="<?php echo safe_htmlspecialchars($type); ?>"
 											<?php echo ($eionet_group['group_type'] ?? '') == $type ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars(ucfirst($type)); ?>
+											<?php echo safe_htmlspecialchars(ucfirst($type)); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -386,7 +386,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 												Acronym</label>
 											<input type="text" class="form-control" id="reportnet2_acronym"
 												name="reportnet2_acronym"
-												value="<?php echo htmlspecialchars($eionet_group['reportnet2_acronym'] ?? ''); ?>"
+												value="<?php echo safe_htmlspecialchars($eionet_group['reportnet2_acronym'] ?? ''); ?>"
 												placeholder="RN2 acronym">
 											<div class="form-text">Reportnet 2 system acronym</div>
 										</div>
@@ -397,7 +397,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 												Acronym</label>
 											<input type="text" class="form-control" id="reportnet3_acronym"
 												name="reportnet3_acronym"
-												value="<?php echo htmlspecialchars($eionet_group['reportnet3_acronym'] ?? ''); ?>"
+												value="<?php echo safe_htmlspecialchars($eionet_group['reportnet3_acronym'] ?? ''); ?>"
 												placeholder="RN3 acronym">
 											<div class="form-text">Reportnet 3 system acronym</div>
 										</div>
@@ -431,7 +431,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 										<label for="name_en" class="form-label">Group Name <span
 												class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_en" name="name_en" required
-											value="<?php echo htmlspecialchars($eionet_group['name_en'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($eionet_group['name_en'] ?? ''); ?>"
 											placeholder="e.g. Air Quality Working Group">
 									</div>
 								</div>
@@ -443,7 +443,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 										<label for="name_hr" class="form-label">Naziv grupe <span
 												class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_hr" name="name_hr" required
-											value="<?php echo htmlspecialchars($eionet_group['name_hr'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($eionet_group['name_hr'] ?? ''); ?>"
 											placeholder="npr. Radna skupina za kvalitet zraka">
 									</div>
 								</div>
@@ -455,7 +455,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 										<label for="name_bs" class="form-label">Naziv grupe <span
 												class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_bs" name="name_bs" required
-											value="<?php echo htmlspecialchars($eionet_group['name_bs'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($eionet_group['name_bs'] ?? ''); ?>"
 											placeholder="npr. Radna skupina za kvalitet zraka">
 									</div>
 								</div>
@@ -467,7 +467,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 										<label for="name_sr" class="form-label">Назив групе <span
 												class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_sr" name="name_sr" required
-											value="<?php echo htmlspecialchars($eionet_group['name_sr'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($eionet_group['name_sr'] ?? ''); ?>"
 											placeholder="нпр. Радна група за квалитет ваздуха"
 											style="font-family: 'Times New Roman', serif;">
 										<div class="form-text">Унесите назив користећи ћирилицу и ијекавицу</div>
@@ -527,12 +527,12 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 						<tbody>
 							<?php foreach ($associated_reporters as $reporter): ?>
 							<tr>
-								<td><?php echo htmlspecialchars($reporter['id_nrc']); ?></td>
-								<td><?php echo htmlspecialchars($reporter['name']); ?></td>
-								<td><?php echo htmlspecialchars($reporter['email']); ?></td>
+								<td><?php echo safe_htmlspecialchars($reporter['id_nrc']); ?></td>
+								<td><?php echo safe_htmlspecialchars($reporter['name']); ?></td>
+								<td><?php echo safe_htmlspecialchars($reporter['email']); ?></td>
 								<td>
 									<button type="button" class="btn btn-sm btn-outline-danger"
-										onclick="removeReporter(<?php echo $reporter['id_nrc']; ?>, '<?php echo htmlspecialchars($reporter['name']); ?>')">
+										onclick="removeReporter(<?php echo $reporter['id_nrc']; ?>, '<?php echo safe_htmlspecialchars($reporter['name']); ?>')">
 										<i class="bi bi-trash"></i>
 										Remove
 									</button>
@@ -569,7 +569,7 @@ if ($is_edit && isset($eionet_group['group_type']) && $eionet_group['group_type'
 							<option value="">Choose a reporter...</option>
 							<?php foreach ($available_reporters as $reporter): ?>
 							<option value="<?php echo $reporter['id_nrc']; ?>">
-								<?php echo htmlspecialchars($reporter['name']); ?> (<?php echo htmlspecialchars($reporter['email']); ?>)
+								<?php echo safe_htmlspecialchars($reporter['name']); ?> (<?php echo safe_htmlspecialchars($reporter['email']); ?>)
 							</option>
 							<?php endforeach; ?>
 						</select>

@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?></h1>
+					<?php echo safe_htmlspecialchars($page_title); ?></h1>
 				<a href="reporting_eionet_nrcs.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i>
 					<?php echo t('admin_back_to_eionet_timeline'); ?>
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -119,9 +119,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 									</th>
 									<td>
 										<?php if ($nrc['salutation']): ?>
-										<?php echo htmlspecialchars($nrc['salutation']); ?>
+										<?php echo safe_htmlspecialchars($nrc['salutation']); ?>
 										<?php endif; ?>
-										<?php echo htmlspecialchars($nrc['name']); ?>
+										<?php echo safe_htmlspecialchars($nrc['name']); ?>
 									</td>
 								</tr>
 								<tr>
@@ -131,8 +131,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 									<td>
 										<?php if ($nrc['email']): ?>
 										<a
-											href="mailto:<?php echo htmlspecialchars($nrc['email']); ?>">
-											<?php echo htmlspecialchars($nrc['email']); ?>
+											href="mailto:<?php echo safe_htmlspecialchars($nrc['email']); ?>">
+											<?php echo safe_htmlspecialchars($nrc['email']); ?>
 										</a>
 										<?php else: ?>
 										<span class="text-muted">-</span>
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 									</th>
 									<td>
 										<?php if ($nrc['group_names']): ?>
-										<?php echo htmlspecialchars($nrc['group_names']); ?>
+										<?php echo safe_htmlspecialchars($nrc['group_names']); ?>
 										<br><small
 											class="text-muted">(<?php echo $nrc['group_count']; ?>
 											groups)</small>
@@ -165,7 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 									</th>
 									<td>
 										<?php if ($nrc['stakeholder_names']): ?>
-										<?php echo htmlspecialchars($nrc['stakeholder_names']); ?>
+										<?php echo safe_htmlspecialchars($nrc['stakeholder_names']); ?>
 										<br><small
 											class="text-muted">(<?php echo $nrc['stakeholder_count']; ?>
 											stakeholders)</small>

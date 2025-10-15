@@ -149,7 +149,7 @@ include 'includes/header.php';
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?>
+					<?php echo safe_htmlspecialchars($page_title); ?>
 				</h1>
 				<a href="reporting_timelines.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i>
@@ -159,14 +159,14 @@ include 'includes/header.php';
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
 
 			<?php if ($success_message): ?>
 			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($success_message); ?>
+				<?php echo safe_htmlspecialchars($success_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -193,7 +193,7 @@ include 'includes/header.php';
 										<option
 											value="<?php echo $obligation['id']; ?>"
 											<?php echo ($timeline_entry['obligation_id'] ?? '') == $obligation['id'] ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars($obligation['name']); ?>
+											<?php echo safe_htmlspecialchars($obligation['name']); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -212,14 +212,14 @@ include 'includes/header.php';
 										<span class="text-danger">*</span></label>
 									<input type="date" class="form-control" id="delivery_date" name="delivery_date"
 										required
-										value="<?php echo htmlspecialchars($timeline_entry['delivery_date'] ?? ''); ?>">
+										value="<?php echo safe_htmlspecialchars($timeline_entry['delivery_date'] ?? ''); ?>">
 								</div>
 
 								<div class="mb-3">
 									<label for="period_scope"
 										class="form-label"><?php echo t('admin_period_scope'); ?></label>
 									<input type="text" class="form-control" id="period_scope" name="period_scope"
-										value="<?php echo htmlspecialchars($timeline_entry['period_scope'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($timeline_entry['period_scope'] ?? ''); ?>"
 										placeholder="e.g. 2023, Q1 2023, January 2023">
 								</div>
 
@@ -227,7 +227,7 @@ include 'includes/header.php';
 									<label for="delivered_by"
 										class="form-label"><?php echo t('admin_delivered_by'); ?></label>
 									<input type="text" class="form-control" id="delivered_by" name="delivered_by"
-										value="<?php echo htmlspecialchars($timeline_entry['delivered_by'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($timeline_entry['delivered_by'] ?? ''); ?>"
 										placeholder="Organization or person who delivered">
 								</div>
 
@@ -235,7 +235,7 @@ include 'includes/header.php';
 									<label for="delivery_scope"
 										class="form-label"><?php echo t('admin_delivery_scope'); ?></label>
 									<input type="text" class="form-control" id="delivery_scope" name="delivery_scope"
-										value="<?php echo htmlspecialchars($timeline_entry['delivery_scope'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($timeline_entry['delivery_scope'] ?? ''); ?>"
 										placeholder="Scope of the delivery">
 								</div>
 
@@ -243,7 +243,7 @@ include 'includes/header.php';
 									<label for="link_to_delivery"
 										class="form-label"><?php echo t('admin_link_to_delivery'); ?></label>
 									<input type="url" class="form-control" id="link_to_delivery" name="link_to_delivery"
-										value="<?php echo htmlspecialchars($timeline_entry['link_to_delivery'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($timeline_entry['link_to_delivery'] ?? ''); ?>"
 										placeholder="https://example.com/document">
 									<div class="form-text">
 										<?php echo t('admin_optional_link_to_document'); ?>
@@ -261,7 +261,7 @@ include 'includes/header.php';
 									<label for="document_title"
 										class="form-label"><?php echo t('admin_document_title'); ?></label>
 									<input type="text" class="form-control" id="document_title" name="document_title"
-										value="<?php echo htmlspecialchars($timeline_entry['document_title'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($timeline_entry['document_title'] ?? ''); ?>"
 										placeholder="Main document title">
 								</div>
 
@@ -270,7 +270,7 @@ include 'includes/header.php';
 										class="form-label"><?php echo t('admin_document_official_title'); ?></label>
 									<input type="text" class="form-control" id="document_official_title"
 										name="document_official_title"
-										value="<?php echo htmlspecialchars($timeline_entry['document_official_title'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($timeline_entry['document_official_title'] ?? ''); ?>"
 										placeholder="Official document title">
 								</div>
 
@@ -278,7 +278,7 @@ include 'includes/header.php';
 									<label for="comment"
 										class="form-label"><?php echo t('admin_comment'); ?></label>
 									<textarea class="form-control" id="comment" name="comment"
-										rows="6"><?php echo htmlspecialchars($timeline_entry['comment'] ?? ''); ?></textarea>
+										rows="6"><?php echo safe_htmlspecialchars($timeline_entry['comment'] ?? ''); ?></textarea>
 									<div class="form-text">
 										<?php echo t('admin_optional_additional_comments'); ?>
 									</div>

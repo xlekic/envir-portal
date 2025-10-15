@@ -118,7 +118,7 @@ switch ($obligation['data_flow_slug']) {
 <div class="container mt-4">
     <div class="card shadow-sm">
         <div class="card-header bg-light sticky-header">
-            <h1 class="h4 mb-0"><?php echo htmlspecialchars($obligation_title); ?></h1>
+            <h1 class="h4 mb-0"><?php echo safe_htmlspecialchars($obligation_title); ?></h1>
         </div>
         <div class="card-body has-sticky-header">
             <!-- Tab navigation -->

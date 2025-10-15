@@ -98,7 +98,7 @@ try {
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -129,7 +129,7 @@ try {
 								<div class="card-body">
 									<h6 class="card-title text-danger">
 										<i class="bi bi-people"></i>
-										<?php echo htmlspecialchars($stakeholder['name_en'] ?: $stakeholder['name']); ?>
+										<?php echo safe_htmlspecialchars($stakeholder['name_en'] ?: $stakeholder['name']); ?>
 									</h6>
 
 									<!-- Translations Section -->
@@ -140,7 +140,7 @@ try {
 											<div class="col-md-3">
 												<small class="text-muted">
 													<i class="bi bi-flag-fill text-success"></i> BS:
-													<?php echo htmlspecialchars($stakeholder['name_bs']); ?>
+													<?php echo safe_htmlspecialchars($stakeholder['name_bs']); ?>
 												</small>
 											</div>
 											<?php endif; ?>
@@ -148,7 +148,7 @@ try {
 											<div class="col-md-3">
 												<small class="text-muted">
 													<i class="bi bi-flag-fill text-info"></i> HR:
-													<?php echo htmlspecialchars($stakeholder['name_hr']); ?>
+													<?php echo safe_htmlspecialchars($stakeholder['name_hr']); ?>
 												</small>
 											</div>
 											<?php endif; ?>
@@ -156,7 +156,7 @@ try {
 											<div class="col-md-3">
 												<small class="text-muted">
 													<i class="bi bi-flag-fill text-warning"></i> SR:
-													<?php echo htmlspecialchars($stakeholder['name_sr']); ?>
+													<?php echo safe_htmlspecialchars($stakeholder['name_sr']); ?>
 												</small>
 											</div>
 											<?php endif; ?>
@@ -172,13 +172,13 @@ try {
 											<?php if (!empty($stakeholder['type'])): ?>
 											<p class="card-text">
 												<strong><?php echo t('admin_type'); ?>:</strong>
-												<?php echo htmlspecialchars(ucfirst($stakeholder['type'])); ?>
+												<?php echo safe_htmlspecialchars(ucfirst($stakeholder['type'])); ?>
 											</p>
 											<?php endif; ?>
 											<?php if (!empty($stakeholder['contact_email'])): ?>
 											<p class="card-text">
 												<strong><?php echo t('admin_email'); ?>:</strong>
-												<?php echo htmlspecialchars($stakeholder['contact_email']); ?>
+												<?php echo safe_htmlspecialchars($stakeholder['contact_email']); ?>
 											</p>
 											<?php endif; ?>
 										</div>
@@ -186,7 +186,7 @@ try {
 											<?php if (!empty($stakeholder['contact_phone'])): ?>
 											<p class="card-text">
 												<strong><?php echo t('admin_phone'); ?>:</strong>
-												<?php echo htmlspecialchars($stakeholder['contact_phone']); ?>
+												<?php echo safe_htmlspecialchars($stakeholder['contact_phone']); ?>
 											</p>
 											<?php endif; ?>
 											<p class="card-text">
@@ -206,7 +206,7 @@ try {
 												<small class="text-muted">
 													<i class="bi bi-flag-fill text-primary"></i> EN:
 												</small><br>
-												<?php echo htmlspecialchars($stakeholder['description_en']); ?>
+												<?php echo safe_htmlspecialchars($stakeholder['description_en']); ?>
 											</div>
 											<?php endif; ?>
 
@@ -215,7 +215,7 @@ try {
 												<small class="text-muted">
 													<i class="bi bi-flag-fill text-success"></i> BS:
 												</small><br>
-												<?php echo htmlspecialchars($stakeholder['description_bs']); ?>
+												<?php echo safe_htmlspecialchars($stakeholder['description_bs']); ?>
 											</div>
 											<?php endif; ?>
 
@@ -224,7 +224,7 @@ try {
 												<small class="text-muted">
 													<i class="bi bi-flag-fill text-info"></i> HR:
 												</small><br>
-												<?php echo htmlspecialchars($stakeholder['description_hr']); ?>
+												<?php echo safe_htmlspecialchars($stakeholder['description_hr']); ?>
 											</div>
 											<?php endif; ?>
 
@@ -233,13 +233,13 @@ try {
 												<small class="text-muted">
 													<i class="bi bi-flag-fill text-warning"></i> SR:
 												</small><br>
-												<?php echo htmlspecialchars($stakeholder['description_sr']); ?>
+												<?php echo safe_htmlspecialchars($stakeholder['description_sr']); ?>
 											</div>
 											<?php endif; ?>
 
 											<?php if (empty($stakeholder['description_en']) && !empty($stakeholder['description'])): ?>
 											<div>
-												<?php echo htmlspecialchars($stakeholder['description']); ?>
+												<?php echo safe_htmlspecialchars($stakeholder['description']); ?>
 											</div>
 											<?php endif; ?>
 										</div>

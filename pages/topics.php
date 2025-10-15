@@ -30,9 +30,9 @@ $default_icon_path = 'assets/icons/default.png'; // A sensible default
             <?php else: ?>
             <?php foreach ($themed_topics as $theme): ?>
             <div
-                class="topic-group mt-3 <?php echo htmlspecialchars($theme['key']); ?>">
+                class="topic-group mt-3 <?php echo safe_htmlspecialchars($theme['key']); ?>">
                 <h2 class="topic-group-title">
-                    <?php echo htmlspecialchars($theme['name']); ?>
+                    <?php echo safe_htmlspecialchars($theme['name']); ?>
                 </h2>
                 <hr>
                 <div class="topic-grid">
@@ -43,11 +43,11 @@ $default_icon_path = 'assets/icons/default.png'; // A sensible default
                             <?php
                                             $icon_path = !empty($topic['icon_path']) ? $topic['icon_path'] : $default_icon_path;
                         ?>
-                            <img src="<?php echo htmlspecialchars($icon_path); ?>"
-                                alt="<?php echo htmlspecialchars($topic['name']); ?>"
+                            <img src="<?php echo safe_htmlspecialchars($icon_path); ?>"
+                                alt="<?php echo safe_htmlspecialchars($topic['name']); ?>"
                                 class="topic-icon-img">
                             <h5 class="topic-card-title">
-                                <?php echo htmlspecialchars($topic['name']); ?>
+                                <?php echo safe_htmlspecialchars($topic['name']); ?>
                             </h5>
                         </div>
                     </a>

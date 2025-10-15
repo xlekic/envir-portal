@@ -121,7 +121,7 @@ function renderBody($jsonBody)
         switch ($block['type']) {
             case 'header':
                 $level = isset($block['data']['level']) ? $block['data']['level'] : 2;
-                $html .= "<h{$level} class='mt-4'>" . htmlspecialchars($block['data']['text']) . "</h{$level}>";
+                $html .= "<h{$level} class='mt-4'>" . safe_htmlspecialchars($block['data']['text']) . "</h{$level}>";
                 break;
             case 'paragraph':
                 $html .= "<p>" . $block['data']['text'] . "</p>";
@@ -172,12 +172,12 @@ function renderPagination($current_page, $total_pages, $params = [])
 function renderExpandableText($fullText, $charLimit = 300)
 {
     if (empty($fullText) || mb_strlen($fullText) <= $charLimit) {
-        return nl2br(htmlspecialchars($fullText));
+        return nl2br(safe_htmlspecialchars($fullText));
     }
     $shortText = mb_substr($fullText, 0, $charLimit);
     $html = '<div class="expandable-text">';
-    $html .= '<div class="short-text">' . nl2br(htmlspecialchars($shortText)) . '...</div>';
-    $html .= '<div class="full-text hidden-by-default">' . nl2br(htmlspecialchars($fullText)) . '</div>';
+    $html .= '<div class="short-text">' . nl2br(safe_htmlspecialchars($shortText)) . '...</div>';
+    $html .= '<div class="full-text hidden-by-default">' . nl2br(safe_htmlspecialchars($fullText)) . '</div>';
     $html .= '<a href="#" class="toggle-text-visibility" data-more-text="' . t('show_more') . '" data-less-text="' . t('show_less') . '">' . t('show_more') . '</a>';
     $html .= '</div>';
     return $html;
@@ -185,7 +185,7 @@ function renderExpandableText($fullText, $charLimit = 300)
 
 function e($string)
 {
-    return htmlspecialchars($string ?? '', ENT_QUOTES, 'UTF-8');
+    return safe_htmlspecialchars($string ?? '', ENT_QUOTES, 'UTF-8');
 }
 
 function get_topics_by_theme(PDO $pdo, $lang)
@@ -329,4 +329,8 @@ function bosnianToSerbianCyrillic($text, $current_lang)
 
     // Perform transliteration
     return str_replace(array_keys($transliteration_map), array_values($transliteration_map), $text);
+}
+
+function safe_htmlspecialchars($string, $flags = ENT_QUOTES | ENT_SUBSTITUTE, $encoding = 'UTF-8', $double_encode = true) {
+    return htmlspecialchars($string ?? '', $flags, $encoding, $double_encode);
 }

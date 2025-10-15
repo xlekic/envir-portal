@@ -160,14 +160,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <?php if ($error_message): ?>
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($error_message); ?>
+                    <?php echo safe_htmlspecialchars($error_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($success_message); ?>
+                    <?php echo safe_htmlspecialchars($success_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
@@ -185,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 <div class="mb-3">
                                     <label for="name" class="form-label"><?php echo t('admin_slug'); ?></label>
                                     <input type="text" class="form-control" id="name" name="name"
-                                           value="<?php echo htmlspecialchars($stakeholder['name'] ?? ''); ?>"
+                                           value="<?php echo safe_htmlspecialchars($stakeholder['name'] ?? ''); ?>"
                                            placeholder="<?php echo t('admin_enter_slug'); ?>">
                                     <div class="form-text"><?php echo t('admin_slug_description'); ?></div>
                                 </div>
@@ -195,9 +195,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     <select class="form-select" id="level" name="level">
                                         <option value=""><?php echo t('admin_select_level'); ?></option>
                                         <?php foreach ($levels as $level_option): ?>
-                                            <option value="<?php echo htmlspecialchars($level_option); ?>"
+                                            <option value="<?php echo safe_htmlspecialchars($level_option); ?>"
                                                     <?php echo ($stakeholder['level'] ?? '') == $level_option ? 'selected' : ''; ?>>
-                                                <?php echo htmlspecialchars($level_option); ?>
+                                                <?php echo safe_htmlspecialchars($level_option); ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>
@@ -268,7 +268,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     <div class="mb-3">
                                         <label for="name_en" class="form-label"><?php echo t('admin_name'); ?> <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control" id="name_en" name="name_en" required
-                                               value="<?php echo htmlspecialchars($stakeholder['name_en'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($stakeholder['name_en'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_enter_stakeholder_name'); ?>">
                                     </div>
                                 </div>
@@ -281,7 +281,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     <div class="mb-3">
                                         <label for="name_bs" class="form-label"><?php echo t('admin_name'); ?></label>
                                         <input type="text" class="form-control" id="name_bs" name="name_bs"
-                                               value="<?php echo htmlspecialchars($stakeholder['name_bs'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($stakeholder['name_bs'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_enter_stakeholder_name'); ?>">
                                     </div>
                                 </div>
@@ -294,7 +294,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     <div class="mb-3">
                                         <label for="name_hr" class="form-label"><?php echo t('admin_name'); ?></label>
                                         <input type="text" class="form-control" id="name_hr" name="name_hr"
-                                               value="<?php echo htmlspecialchars($stakeholder['name_hr'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($stakeholder['name_hr'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_enter_stakeholder_name'); ?>">
                                     </div>
                                 </div>
@@ -307,7 +307,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     <div class="mb-3">
                                         <label for="name_sr" class="form-label"><?php echo t('admin_name'); ?></label>
                                         <input type="text" class="form-control" id="name_sr" name="name_sr"
-                                               value="<?php echo htmlspecialchars($stakeholder['name_sr'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($stakeholder['name_sr'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_enter_stakeholder_name'); ?>">
                                     </div>
                                 </div>

@@ -139,7 +139,7 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
             <div class="page-title-box d-sm-flex align-items-center justify-content-between">
                 <h4 class="mb-sm-0">
                     <?php if ($specific_obligation): ?>
-                        <?php echo t('admin_files_for_obligation'); ?>: <?php echo htmlspecialchars($specific_obligation['name'] ?: "ID: {$specific_obligation['id']}"); ?>
+                        <?php echo t('admin_files_for_obligation'); ?>: <?php echo safe_htmlspecialchars($specific_obligation['name'] ?: "ID: {$specific_obligation['id']}"); ?>
                     <?php else: ?>
                         <?php echo t('admin_file_details_management'); ?>
                     <?php endif; ?>
@@ -150,7 +150,7 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
                         <li class="breadcrumb-item"><a href="reporting_files.php"><?php echo t('admin_files'); ?></a></li>
                         <?php if ($specific_obligation): ?>
                             <li class="breadcrumb-item"><a href="reporting_files_details.php"><?php echo t('admin_details'); ?></a></li>
-                            <li class="breadcrumb-item active"><?php echo htmlspecialchars($specific_obligation['name'] ?: "ID: {$specific_obligation['id']}"); ?></li>
+                            <li class="breadcrumb-item active"><?php echo safe_htmlspecialchars($specific_obligation['name'] ?: "ID: {$specific_obligation['id']}"); ?></li>
                         <?php else: ?>
                             <li class="breadcrumb-item active"><?php echo t('admin_details'); ?></li>
                         <?php endif; ?>
@@ -183,7 +183,7 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
                         <div class="col-md-4">
                             <label for="search" class="form-label"><?php echo t('admin_search_files'); ?></label>
                             <input type="text" class="form-control" id="search" name="search" 
-                                   value="<?php echo htmlspecialchars($search); ?>" 
+                                   value="<?php echo safe_htmlspecialchars($search); ?>" 
                                    placeholder="<?php echo t('admin_search_by_file_name_path'); ?>...">
                         </div>
                         <div class="col-md-3">
@@ -192,7 +192,7 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
                                 <option value=""><?php echo t('admin_all_obligations'); ?></option>
                                 <?php foreach ($obligations as $obligation): ?>
                                     <option value="<?php echo $obligation['id']; ?>" <?php echo $obligation_filter == $obligation['id'] ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
+                                        <?php echo safe_htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -296,18 +296,18 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
                             <tbody>
                                 <?php foreach ($file_details as $detail): ?>
                                 <tr>
-                                    <td><?php echo htmlspecialchars($detail['id']); ?></td>
+                                    <td><?php echo safe_htmlspecialchars($detail['id']); ?></td>
                                     <td>
                                         <div>
-                                            <strong><?php echo htmlspecialchars($detail['file_name']); ?></strong>
+                                            <strong><?php echo safe_htmlspecialchars($detail['file_name']); ?></strong>
                                             <?php if ($detail['file_path']): ?>
-                                                <br><small class="text-muted"><?php echo htmlspecialchars($detail['file_path']); ?></small>
+                                                <br><small class="text-muted"><?php echo safe_htmlspecialchars($detail['file_path']); ?></small>
                                             <?php endif; ?>
                                         </div>
                                     </td>
                                     <td>
                                         <?php if ($detail['obligation_name']): ?>
-                                            <strong><?php echo htmlspecialchars($detail['obligation_name']); ?></strong>
+                                            <strong><?php echo safe_htmlspecialchars($detail['obligation_name']); ?></strong>
                                             <br><small class="text-muted">ID: <?php echo $detail['obligation_id']; ?></small>
                                         <?php else: ?>
                                             <span class="text-muted">ID: <?php echo $detail['obligation_id']; ?></span>
@@ -329,7 +329,7 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     </td>
                                     <td>
                                         <?php if ($detail['subfolder']): ?>
-                                            <small class="text-info"><?php echo htmlspecialchars($detail['subfolder']); ?></small>
+                                            <small class="text-info"><?php echo safe_htmlspecialchars($detail['subfolder']); ?></small>
                                         <?php else: ?>
                                             <span class="text-muted">-</span>
                                         <?php endif; ?>
@@ -351,12 +351,12 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <td>
                                         <div class="btn-group btn-group-sm">
                                             <button type="button" class="btn btn-outline-primary" 
-                                                    onclick="editDetails(<?php echo htmlspecialchars(json_encode($detail)); ?>)"
+                                                    onclick="editDetails(<?php echo safe_htmlspecialchars(json_encode($detail)); ?>)"
                                                     data-bs-toggle="modal" data-bs-target="#detailsModal" title="<?php echo t('admin_edit'); ?>">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
                                             <button type="button" class="btn btn-outline-danger" 
-                                                    onclick="deleteDetails(<?php echo $detail['id']; ?>, '<?php echo htmlspecialchars($detail['file_name']); ?>')" title="<?php echo t('admin_delete'); ?>">
+                                                    onclick="deleteDetails(<?php echo $detail['id']; ?>, '<?php echo safe_htmlspecialchars($detail['file_name']); ?>')" title="<?php echo t('admin_delete'); ?>">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
@@ -393,7 +393,7 @@ $file_types = $file_types_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <option value=""><?php echo t('admin_select_obligation'); ?></option>
                                     <?php foreach ($obligations as $obligation): ?>
                                         <option value="<?php echo $obligation['id']; ?>">
-                                            <?php echo htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
+                                            <?php echo safe_htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>

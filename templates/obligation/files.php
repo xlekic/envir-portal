@@ -73,8 +73,8 @@ if (empty($web_links) && empty($general_content) && empty($grouped_folders)) {
             <?php foreach ($web_links as $link): ?>
                 <li>
                     <i class="bi bi-link-45deg text-secondary"></i>
-                    <a href="<?php echo htmlspecialchars($link['link_url']); ?>" target="_blank" rel="noopener noreferrer">
-                        <?php echo htmlspecialchars($link['link_title']); ?>
+                    <a href="<?php echo safe_htmlspecialchars($link['link_url']); ?>" target="_blank" rel="noopener noreferrer">
+                        <?php echo safe_htmlspecialchars($link['link_title']); ?>
                     </a>
                 </li>
             <?php endforeach; ?>
@@ -91,13 +91,13 @@ if (empty($web_links) && empty($general_content) && empty($grouped_folders)) {
                     <div class="card">
                         <div class="card-header bg-light">
                             <i class="bi bi-folder-fill text-primary"></i>
-                            <strong><?php echo htmlspecialchars($folder_name); ?></strong>
+                            <strong><?php echo safe_htmlspecialchars($folder_name); ?></strong>
                         </div>
                         <ul class="list-group list-group-flush">
                             <?php foreach ($files as $file): ?>
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <a href="<?php echo htmlspecialchars($file['file_path']); ?>" target="_blank">
-                                        <i class="bi bi-file-earmark-text"></i> <?php echo htmlspecialchars($file['file_name']); ?>
+                                    <a href="<?php echo safe_htmlspecialchars($file['file_path']); ?>" target="_blank">
+                                        <i class="bi bi-file-earmark-text"></i> <?php echo safe_htmlspecialchars($file['file_name']); ?>
                                     </a>
                                     <span class="badge text-bg-secondary rounded-pill"><?php echo round($file['file_size'] / 1024, 1) . ' ' . t('file_size_kb'); ?></span>
                                 </li>

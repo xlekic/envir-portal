@@ -7,7 +7,7 @@
 <ul class="list-group list-group-flush">
     <li class="list-group-item d-flex justify-content-between align-items-center">
         <?php echo t('data_flow_type'); ?>
-        <span class="badge bg-secondary"><?php echo htmlspecialchars($obligation['data_flow_type']); ?></span>
+        <span class="badge bg-secondary"><?php echo safe_htmlspecialchars($obligation['data_flow_type']); ?></span>
     </li>
     <li class="list-group-item d-flex justify-content-between align-items-center">
         <?php echo t('priority'); ?>
@@ -29,7 +29,7 @@
                     $priorityText = t('priority_low');
                     break;
                 default:
-                    $priorityText = htmlspecialchars($obligation['priority']);
+                    $priorityText = safe_htmlspecialchars($obligation['priority']);
                     break;
             }
             ?>
@@ -50,7 +50,7 @@
                     echo t('status_obsolete');
                     break;
                 default:
-                    echo htmlspecialchars($obligation['status']);
+                    echo safe_htmlspecialchars($obligation['status']);
                     break;
             } ?>
         </span>
@@ -72,7 +72,7 @@
                     echo t('scoring_yes_prerequisite');
                     break;
                 default:
-                    echo htmlspecialchars($obligation['scoring']);
+                    echo safe_htmlspecialchars($obligation['scoring']);
                     break;
             } ?>
         </span>
@@ -80,26 +80,26 @@
     <li class="list-group-item d-flex justify-content-between align-items-center">
         <?php echo t('frequency'); ?>
         <span>
-            <?php echo htmlspecialchars($obligation['frequency']); ?>
+            <?php echo safe_htmlspecialchars($obligation['frequency']); ?>
         </span>
     </li>
     <li class="list-group-item d-flex justify-content-between align-items-center">
         <?php echo t('deadline'); ?>
         <span>
-            <?php echo htmlspecialchars($obligation['deadline']); ?>
+            <?php echo safe_htmlspecialchars($obligation['deadline']); ?>
         </span>
     </li>
     <li class="list-group-item d-flex justify-content-between align-items-center">
         <?php echo t('reporting_body'); ?>
         <span>
             <?php if (!empty($obligation['reporting_body_url'])): ?>
-            <a href="<?php echo htmlspecialchars($obligation['reporting_body_url']); ?>"
+            <a href="<?php echo safe_htmlspecialchars($obligation['reporting_body_url']); ?>"
                 target="_blank" rel="noopener noreferrer">
-                <?php echo htmlspecialchars($obligation['reporting_body']); ?>
+                <?php echo safe_htmlspecialchars($obligation['reporting_body']); ?>
                 <i class="bi bi-box-arrow-up-right"></i>
             </a>
             <?php else: ?>
-            <?php echo htmlspecialchars($obligation['reporting_body']); ?>
+            <?php echo safe_htmlspecialchars($obligation['reporting_body']); ?>
             <?php endif; ?>
         </span>
     </li>

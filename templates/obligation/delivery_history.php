@@ -44,12 +44,12 @@ switch ($obligation['data_flow_slug']) {
                 <tbody>
                     <?php foreach ($eionet_timeline as $item): ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($item['delivery_cicle']); ?></td>
-                            <td><?php echo htmlspecialchars($item['period_scope']); ?></td>
-                            <td><?php echo htmlspecialchars($item['eionet_score_new']); ?></td>
+                            <td><?php echo safe_htmlspecialchars($item['delivery_cicle']); ?></td>
+                            <td><?php echo safe_htmlspecialchars($item['period_scope']); ?></td>
+                            <td><?php echo safe_htmlspecialchars($item['eionet_score_new']); ?></td>
                             <td>
                                 <?php if (!empty($item['link_to_delivery'])): ?>
-                                    <a href="<?php echo htmlspecialchars($item['link_to_delivery']); ?>" target="_blank" rel="noopener noreferrer">
+                                    <a href="<?php echo safe_htmlspecialchars($item['link_to_delivery']); ?>" target="_blank" rel="noopener noreferrer">
                                         <?php echo t('view_delivery'); ?> <i class="bi bi-box-arrow-up-right"></i>
                                     </a>
                                 <?php endif; ?>
@@ -66,7 +66,7 @@ switch ($obligation['data_flow_slug']) {
                 <tbody>
                     <?php foreach ($eurostat_timeline as $item): ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($item['delivery_year']); ?></td>
+                            <td><?php echo safe_htmlspecialchars($item['delivery_year']); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -81,11 +81,11 @@ switch ($obligation['data_flow_slug']) {
                 <tbody>
                     <?php foreach ($convention_timeline as $item): ?>
                         <tr>
-                            <td><?php echo htmlspecialchars($item['delivery_date']); ?></td>
-                            <td><?php echo htmlspecialchars($item['document_title']); ?></td>
+                            <td><?php echo safe_htmlspecialchars($item['delivery_date']); ?></td>
+                            <td><?php echo safe_htmlspecialchars($item['document_title']); ?></td>
                             <td>
                                 <?php if (!empty($item['link_to_delivery'])): ?>
-                                    <a href="<?php echo htmlspecialchars($item['link_to_delivery']); ?>" target="_blank" rel="noopener noreferrer">
+                                    <a href="<?php echo safe_htmlspecialchars($item['link_to_delivery']); ?>" target="_blank" rel="noopener noreferrer">
                                         <?php echo t('view_delivery'); ?> <i class="bi bi-box-arrow-up-right"></i>
                                     </a>
                                 <?php endif; ?>

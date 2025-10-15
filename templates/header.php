@@ -7,7 +7,7 @@ $all_languages = $languages_stmt->fetchAll();
 $body_class = ($current_lang === 'sr') ? 'script-cyrillic' : '';
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo htmlspecialchars($current_lang); ?>">
+<html lang="<?php echo safe_htmlspecialchars($current_lang); ?>">
 
 <head>
 	<script>
@@ -124,18 +124,18 @@ foreach ($translations as $key => $value) {
 						<?php if (empty($item['children'])): ?>
 						<li class="nav-item">
 							<a class="nav-link"
-								href="<?php echo htmlspecialchars($item['url']); ?>"><?php echo htmlspecialchars($item['title']); ?></a>
+								href="<?php echo safe_htmlspecialchars($item['url']); ?>"><?php echo safe_htmlspecialchars($item['title']); ?></a>
 						</li>
 						<?php else: ?>
 						<li class="nav-item dropdown">
 							<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
 								aria-expanded="false">
-								<?php echo htmlspecialchars($item['title']); ?>
+								<?php echo safe_htmlspecialchars($item['title']); ?>
 							</a>
 							<ul class="dropdown-menu">
 								<?php foreach ($item['children'] as $child): ?>
 								<li><a class="dropdown-item"
-										href="<?php echo htmlspecialchars($child['url']); ?>"><?php echo htmlspecialchars($child['title']); ?></a>
+										href="<?php echo safe_htmlspecialchars($child['url']); ?>"><?php echo safe_htmlspecialchars($child['title']); ?></a>
 								</li>
 								<?php endforeach; ?>
 							</ul>
@@ -156,8 +156,8 @@ foreach ($translations as $key => $value) {
 								<?php foreach ($all_languages as $lang): ?>
 								<li>
 									<a class="dropdown-item" href="#"
-										data-lang="<?php echo htmlspecialchars($lang['code']); ?>">
-										<?php echo htmlspecialchars($lang['name']); ?>
+										data-lang="<?php echo safe_htmlspecialchars($lang['code']); ?>">
+										<?php echo safe_htmlspecialchars($lang['name']); ?>
 									</a>
 								</li>
 								<?php endforeach; ?>

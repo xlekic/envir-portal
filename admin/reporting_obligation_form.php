@@ -242,7 +242,7 @@ include 'includes/header.php';
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?>
+					<?php echo safe_htmlspecialchars($page_title); ?>
 				</h1>
 				<a href="reporting_obligations.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i>
@@ -252,14 +252,14 @@ include 'includes/header.php';
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
 
 			<?php if ($success_message): ?>
 			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($success_message); ?>
+				<?php echo safe_htmlspecialchars($success_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -286,7 +286,7 @@ include 'includes/header.php';
 										<option
 											value="<?php echo $data_flow_type['id']; ?>"
 											<?php echo ($obligation['data_flow_type_id'] ?? '') == $data_flow_type['id'] ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars($data_flow_type['name']); ?>
+											<?php echo safe_htmlspecialchars($data_flow_type['name']); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -342,7 +342,7 @@ include 'includes/header.php';
 										<option
 											value="<?php echo $stakeholder['id']; ?>"
 											<?php echo (isset($obligation['stakeholder_ids']) && in_array($stakeholder['id'], $obligation['stakeholder_ids'])) ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars($stakeholder['name']); ?>
+											<?php echo safe_htmlspecialchars($stakeholder['name']); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -364,7 +364,7 @@ include 'includes/header.php';
 										<option
 											value="<?php echo $topic['id']; ?>"
 											<?php echo (isset($obligation['topic_ids']) && in_array($topic['id'], $obligation['topic_ids'])) ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars($topic['name']); ?>
+											<?php echo safe_htmlspecialchars($topic['name']); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -382,7 +382,7 @@ include 'includes/header.php';
 									<label for="deadline"
 										class="form-label"><?php echo t('admin_deadline'); ?></label>
 									<input type="date" class="form-control" id="deadline" name="deadline"
-										value="<?php echo htmlspecialchars($obligation['deadline'] ? date('Y-m-d', DateTime::createFromFormat('d-m-y', $obligation['deadline'])->getTimestamp()) : ''); ?>">
+										value="<?php echo safe_htmlspecialchars($obligation['deadline'] ? date('Y-m-d', DateTime::createFromFormat('d-m-y', $obligation['deadline'])->getTimestamp()) : ''); ?>">
 								</div>
 
 								<div class="mb-3">
@@ -396,7 +396,7 @@ include 'includes/header.php';
 										<option
 											value="<?php echo $frequency['id']; ?>"
 											<?php echo ($obligation['frequency_id'] ?? '') == $frequency['id'] ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars($frequency['name']); ?>
+											<?php echo safe_htmlspecialchars($frequency['name']); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -420,7 +420,7 @@ include 'includes/header.php';
 										<option
 											value="<?php echo $reporting_body['id']; ?>"
 											<?php echo ($obligation['reporting_body_id'] ?? '') == $reporting_body['id'] ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars($reporting_body['name']); ?>
+											<?php echo safe_htmlspecialchars($reporting_body['name']); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -450,7 +450,7 @@ include 'includes/header.php';
 											class="form-label"><?php echo t('admin_title'); ?>
 											<span class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_en" name="name_en" required
-											value="<?php echo htmlspecialchars($obligation['name_en'] ?? ''); ?>">
+											value="<?php echo safe_htmlspecialchars($obligation['name_en'] ?? ''); ?>">
 									</div>
 									<div class="mb-3">
 										<label for="description_en"
@@ -458,7 +458,7 @@ include 'includes/header.php';
 											<span class="text-danger">*</span></label>
 										<textarea class="form-control" id="description_en" name="description_en"
 											rows="4"
-											required><?php echo htmlspecialchars($obligation['description_en'] ?? ''); ?></textarea>
+											required><?php echo safe_htmlspecialchars($obligation['description_en'] ?? ''); ?></textarea>
 									</div>
 								</div>
 
@@ -471,13 +471,13 @@ include 'includes/header.php';
 										<label for="name_bs"
 											class="form-label"><?php echo t('admin_title'); ?></label>
 										<input type="text" class="form-control" id="name_bs" name="name_bs"
-											value="<?php echo htmlspecialchars($obligation['name_bs'] ?? ''); ?>">
+											value="<?php echo safe_htmlspecialchars($obligation['name_bs'] ?? ''); ?>">
 									</div>
 									<div class="mb-3">
 										<label for="description_bs"
 											class="form-label"><?php echo t('admin_description'); ?></label>
 										<textarea class="form-control" id="description_bs" name="description_bs"
-											rows="4"><?php echo htmlspecialchars($obligation['description_bs'] ?? ''); ?></textarea>
+											rows="4"><?php echo safe_htmlspecialchars($obligation['description_bs'] ?? ''); ?></textarea>
 									</div>
 								</div>
 
@@ -490,13 +490,13 @@ include 'includes/header.php';
 										<label for="name_hr"
 											class="form-label"><?php echo t('admin_title'); ?></label>
 										<input type="text" class="form-control" id="name_hr" name="name_hr"
-											value="<?php echo htmlspecialchars($obligation['name_hr'] ?? ''); ?>">
+											value="<?php echo safe_htmlspecialchars($obligation['name_hr'] ?? ''); ?>">
 									</div>
 									<div class="mb-3">
 										<label for="description_hr"
 											class="form-label"><?php echo t('admin_description'); ?></label>
 										<textarea class="form-control" id="description_hr" name="description_hr"
-											rows="4"><?php echo htmlspecialchars($obligation['description_hr'] ?? ''); ?></textarea>
+											rows="4"><?php echo safe_htmlspecialchars($obligation['description_hr'] ?? ''); ?></textarea>
 									</div>
 								</div>
 
@@ -509,13 +509,13 @@ include 'includes/header.php';
 										<label for="name_sr"
 											class="form-label"><?php echo t('admin_title'); ?></label>
 										<input type="text" class="form-control" id="name_sr" name="name_sr"
-											value="<?php echo htmlspecialchars($obligation['name_sr'] ?? ''); ?>">
+											value="<?php echo safe_htmlspecialchars($obligation['name_sr'] ?? ''); ?>">
 									</div>
 									<div class="mb-3">
 										<label for="description_sr"
 											class="form-label"><?php echo t('admin_description'); ?></label>
 										<textarea class="form-control" id="description_sr" name="description_sr"
-											rows="4"><?php echo htmlspecialchars($obligation['description_sr'] ?? ''); ?></textarea>
+											rows="4"><?php echo safe_htmlspecialchars($obligation['description_sr'] ?? ''); ?></textarea>
 									</div>
 								</div>
 							</div>
@@ -598,7 +598,7 @@ include 'includes/header.php';
 					<?php foreach ($visualizations as $viz): ?>
 					<tr>
 						<td>
-							<strong><?php echo htmlspecialchars($viz['title']); ?></strong>
+							<strong><?php echo safe_htmlspecialchars($viz['title']); ?></strong>
 						</td>
 						<td>
 							<?php if (!empty($viz['view_type'])): ?>
@@ -608,7 +608,7 @@ include 'includes/header.php';
                                                 ($viz['view_type'] == 'map' ? 'geo' :
                                                 ($viz['view_type'] == 'table' ? 'table' : 'bar-chart'));
 							    ?>"></i>
-								<?php echo htmlspecialchars(ucfirst($viz['view_type'])); ?>
+								<?php echo safe_htmlspecialchars(ucfirst($viz['view_type'])); ?>
 							</span>
 							<?php else: ?>
 							<span class="text-muted">-</span>
@@ -617,7 +617,7 @@ include 'includes/header.php';
 						<td>
 							<?php if (!empty($viz['description'])): ?>
 							<?php
-                                    $description = htmlspecialchars($viz['description']);
+                                    $description = safe_htmlspecialchars($viz['description']);
 							    echo strlen($description) > 80 ? substr($description, 0, 80) . '...' : $description;
 							    ?>
 							<?php else: ?>
@@ -635,7 +635,7 @@ include 'includes/header.php';
 						</td>
 						<td>
 							<span class="badge bg-secondary">
-								<?php echo htmlspecialchars($viz['sort_order'] ?? 0); ?>
+								<?php echo safe_htmlspecialchars($viz['sort_order'] ?? 0); ?>
 							</span>
 						</td>
 						<td>
@@ -770,7 +770,7 @@ include 'includes/header.php';
 						<?php foreach ($file_details as $file): ?>
 						<tr>
 							<td>
-								<strong><?php echo htmlspecialchars($file['file_name']); ?></strong>
+								<strong><?php echo safe_htmlspecialchars($file['file_name']); ?></strong>
 							</td>
 							<td>
 								<?php if ($file['file_type']): ?>
@@ -789,7 +789,7 @@ include 'includes/header.php';
 								<?php endif; ?>
 							</td>
 							<td>
-								<code><?php echo htmlspecialchars($file['folder_name']); ?></code>
+								<code><?php echo safe_htmlspecialchars($file['folder_name']); ?></code>
 							</td>
 							
 							<td>
@@ -806,7 +806,7 @@ include 'includes/header.php';
 						    }
 
 						    if ($file_path): ?>
-									<a href="<?php echo htmlspecialchars($file_path); ?>"
+									<a href="<?php echo safe_htmlspecialchars($file_path); ?>"
 										target="_blank" class="btn btn-outline-primary"
 										title="<?php echo t('admin_open_file'); ?>">
 										<i class="bi bi-eye"></i>
@@ -860,12 +860,12 @@ include 'includes/header.php';
 							</td>
 							<td>
 								<?php
-                                    $preview = htmlspecialchars(substr($content['extracted_text'], 0, 100));
+                                    $preview = safe_htmlspecialchars(substr($content['extracted_text'], 0, 100));
 						    echo strlen($content['extracted_text']) > 100 ? $preview . '...' : $preview;
 						    ?>
 							</td>
 							<td>
-								<code><?php echo htmlspecialchars($content['folder_name']); ?></code>
+								<code><?php echo safe_htmlspecialchars($content['folder_name']); ?></code>
 							</td>
 							
 							<td>
@@ -914,28 +914,28 @@ include 'includes/header.php';
 						<?php foreach ($web_links as $link): ?>
 						<tr>
 							<td>
-								<strong><?php echo htmlspecialchars($link['title'] ?: 'Untitled'); ?></strong>
+								<strong><?php echo safe_htmlspecialchars($link['title'] ?: 'Untitled'); ?></strong>
 							</td>
 							<td>
-								<a href="<?php echo htmlspecialchars($link['url']); ?>"
+								<a href="<?php echo safe_htmlspecialchars($link['url']); ?>"
 									target="_blank" class="text-truncate d-inline-block" style="max-width: 200px;">
-									<?php echo htmlspecialchars($link['url']); ?>
+									<?php echo safe_htmlspecialchars($link['url']); ?>
 								</a>
 							</td>
 							<td>
 								<?php if ($link['description']): ?>
-								<small><?php echo htmlspecialchars(substr($link['description'], 0, 80)); ?><?php echo strlen($link['description']) > 80 ? '...' : ''; ?></small>
+								<small><?php echo safe_htmlspecialchars(substr($link['description'], 0, 80)); ?><?php echo strlen($link['description']) > 80 ? '...' : ''; ?></small>
 								<?php else: ?>
 								<span class="text-muted">-</span>
 								<?php endif; ?>
 							</td>
 							<td>
-								<code><?php echo htmlspecialchars($link['folder_name']); ?></code>
+								<code><?php echo safe_htmlspecialchars($link['folder_name']); ?></code>
 							</td>
 							
 							<td>
 								<div class="btn-group btn-group-sm">
-									<a href="<?php echo htmlspecialchars($link['url']); ?>"
+									<a href="<?php echo safe_htmlspecialchars($link['url']); ?>"
 										target="_blank" class="btn btn-outline-warning"
 										title="<?php echo t('admin_open_link'); ?>">
 										<i class="bi bi-eye"></i>

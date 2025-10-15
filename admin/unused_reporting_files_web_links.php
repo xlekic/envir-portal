@@ -161,7 +161,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                         <div class="col-md-4">
                             <label for="search" class="form-label"><?php echo t('admin_search_links'); ?></label>
                             <input type="text" class="form-control" id="search" name="search" 
-                                   value="<?php echo htmlspecialchars($search); ?>" 
+                                   value="<?php echo safe_htmlspecialchars($search); ?>" 
                                    placeholder="<?php echo t('admin_search_links_placeholder'); ?>">
                         </div>
                         <div class="col-md-3">
@@ -170,7 +170,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                 <option value=""><?php echo t('admin_all_obligations'); ?></option>
                                 <?php foreach ($obligations as $obligation): ?>
                                     <option value="<?php echo $obligation['id']; ?>" <?php echo $obligation_filter == $obligation['id'] ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
+                                        <?php echo safe_htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -225,16 +225,16 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                             <tbody>
                                 <?php foreach ($web_links as $link): ?>
                                 <tr>
-                                    <td><?php echo htmlspecialchars($link['id']); ?></td>
+                                    <td><?php echo safe_htmlspecialchars($link['id']); ?></td>
                                     <td>
                                         <div style="max-width: 200px;">
-                                            <strong><?php echo htmlspecialchars($link['link_title']); ?></strong>
+                                            <strong><?php echo safe_htmlspecialchars($link['link_title']); ?></strong>
                                         </div>
                                     </td>
                                     <td>
                                         <div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                            <a href="<?php echo htmlspecialchars($link['link_url']); ?>" target="_blank" class="text-decoration-none">
-                                                <?php echo htmlspecialchars($link['link_url']); ?>
+                                            <a href="<?php echo safe_htmlspecialchars($link['link_url']); ?>" target="_blank" class="text-decoration-none">
+                                                <?php echo safe_htmlspecialchars($link['link_url']); ?>
                                                 <i class="ri-external-link-line ms-1"></i>
                                             </a>
                                         </div>
@@ -242,7 +242,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <td>
                                         <?php if ($link['obligation_name']): ?>
                                             <div style="max-width: 150px;">
-                                                <strong><?php echo htmlspecialchars($link['obligation_name']); ?></strong>
+                                                <strong><?php echo safe_htmlspecialchars($link['obligation_name']); ?></strong>
                                                 <br><small class="text-muted">ID: <?php echo $link['obligation_id']; ?></small>
                                             </div>
                                         <?php else: ?>
@@ -251,7 +251,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     </td>
                                     <td>
                                         <?php if ($link['file_name']): ?>
-                                            <small class="text-info"><?php echo htmlspecialchars($link['file_name']); ?></small>
+                                            <small class="text-info"><?php echo safe_htmlspecialchars($link['file_name']); ?></small>
                                             <br><small class="text-muted">File ID: <?php echo $link['file_id']; ?></small>
                                         <?php else: ?>
                                             <span class="text-muted">File ID: <?php echo $link['file_id']; ?></span>
@@ -262,17 +262,17 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sm">
-                                            <a href="<?php echo htmlspecialchars($link['link_url']); ?>" target="_blank" 
+                                            <a href="<?php echo safe_htmlspecialchars($link['link_url']); ?>" target="_blank" 
                                                class="btn btn-outline-info" title="<?php echo t('admin_visit_link'); ?>">
                                                 <i class="bi bi-box-arrow-up-right"></i>
                                             </a>
                                             <button type="button" class="btn btn-outline-primary" 
-                                                    onclick="editLink(<?php echo htmlspecialchars(json_encode($link)); ?>)"
+                                                    onclick="editLink(<?php echo safe_htmlspecialchars(json_encode($link)); ?>)"
                                                     data-bs-toggle="modal" data-bs-target="#linksModal" title="<?php echo t('admin_edit'); ?>">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
                                             <button type="button" class="btn btn-outline-danger" 
-                                                    onclick="deleteLink(<?php echo $link['id']; ?>, '<?php echo htmlspecialchars($link['link_title']); ?>')" title="<?php echo t('admin_delete'); ?>">
+                                                    onclick="deleteLink(<?php echo $link['id']; ?>, '<?php echo safe_htmlspecialchars($link['link_title']); ?>')" title="<?php echo t('admin_delete'); ?>">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
@@ -309,7 +309,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <option value=""><?php echo t('admin_select_obligation'); ?></option>
                                     <?php foreach ($obligations as $obligation): ?>
                                         <option value="<?php echo $obligation['id']; ?>">
-                                            <?php echo htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
+                                            <?php echo safe_htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
@@ -322,7 +322,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <option value=""><?php echo t('admin_select_file'); ?></option>
                                     <?php foreach ($files as $file): ?>
                                         <option value="<?php echo $file['id']; ?>">
-                                            <?php echo htmlspecialchars($file['file_name']); ?>
+                                            <?php echo safe_htmlspecialchars($file['file_name']); ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>

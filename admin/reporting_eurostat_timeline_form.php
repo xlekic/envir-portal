@@ -135,7 +135,7 @@ include 'includes/header.php';
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?>
+					<?php echo safe_htmlspecialchars($page_title); ?>
 				</h1>
 				<a href="reporting_timelines.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i>
@@ -145,14 +145,14 @@ include 'includes/header.php';
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
 
 			<?php if ($success_message): ?>
 			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($success_message); ?>
+				<?php echo safe_htmlspecialchars($success_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -179,7 +179,7 @@ include 'includes/header.php';
 										<option
 											value="<?php echo $obligation['id']; ?>"
 											<?php echo ($timeline_entry['obligation_id'] ?? '') == $obligation['id'] ? 'selected' : ''; ?>>
-											<?php echo htmlspecialchars($obligation['name']); ?>
+											<?php echo safe_htmlspecialchars($obligation['name']); ?>
 										</option>
 										<?php endforeach; ?>
 									</select>
@@ -226,7 +226,7 @@ include 'includes/header.php';
 									<label for="comment"
 										class="form-label"><?php echo t('admin_comment'); ?></label>
 									<textarea class="form-control" id="comment" name="comment"
-										rows="10"><?php echo htmlspecialchars($timeline_entry['comment'] ?? ''); ?></textarea>
+										rows="10"><?php echo safe_htmlspecialchars($timeline_entry['comment'] ?? ''); ?></textarea>
 									<div class="form-text">
 										<?php echo t('admin_optional_additional_comments'); ?>
 									</div>

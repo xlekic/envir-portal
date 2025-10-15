@@ -148,7 +148,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                         <div class="col-md-4">
                             <label for="search" class="form-label"><?php echo t('admin_search_content'); ?></label>
                             <input type="text" class="form-control" id="search" name="search" 
-                                   value="<?php echo htmlspecialchars($search); ?>" 
+                                   value="<?php echo safe_htmlspecialchars($search); ?>" 
                                    placeholder="<?php echo t('admin_search_content_placeholder'); ?>">
                         </div>
                         <div class="col-md-3">
@@ -157,7 +157,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                 <option value=""><?php echo t('admin_all_obligations'); ?></option>
                                 <?php foreach ($obligations as $obligation): ?>
                                     <option value="<?php echo $obligation['id']; ?>" <?php echo $obligation_filter == $obligation['id'] ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
+                                        <?php echo safe_htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -212,10 +212,10 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                             <tbody>
                                 <?php foreach ($file_contents as $content): ?>
                                 <tr>
-                                    <td><?php echo htmlspecialchars($content['id']); ?></td>
+                                    <td><?php echo safe_htmlspecialchars($content['id']); ?></td>
                                     <td>
                                         <?php if ($content['obligation_name']): ?>
-                                            <strong><?php echo htmlspecialchars($content['obligation_name']); ?></strong>
+                                            <strong><?php echo safe_htmlspecialchars($content['obligation_name']); ?></strong>
                                             <br><small class="text-muted">ID: <?php echo $content['obligation_id']; ?></small>
                                         <?php else: ?>
                                             <span class="text-muted">ID: <?php echo $content['obligation_id']; ?></span>
@@ -223,7 +223,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     </td>
                                     <td>
                                         <?php if ($content['file_name']): ?>
-                                            <small class="text-info"><?php echo htmlspecialchars($content['file_name']); ?></small>
+                                            <small class="text-info"><?php echo safe_htmlspecialchars($content['file_name']); ?></small>
                                             <br><small class="text-muted">File ID: <?php echo $content['file_id']; ?></small>
                                         <?php else: ?>
                                             <span class="text-muted">File ID: <?php echo $content['file_id']; ?></span>
@@ -234,7 +234,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     </td>
                                     <td>
                                         <div style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                            <?php echo htmlspecialchars(substr($content['content'], 0, 150)); ?>
+                                            <?php echo safe_htmlspecialchars(substr($content['content'], 0, 150)); ?>
                                             <?php if (strlen($content['content']) > 150): ?>...<?php endif; ?>
                                         </div>
                                     </td>
@@ -244,17 +244,17 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <td>
                                         <div class="btn-group btn-group-sm">
                                             <button type="button" class="btn btn-outline-info" 
-                                                    onclick="viewContent(<?php echo htmlspecialchars(json_encode($content)); ?>)"
+                                                    onclick="viewContent(<?php echo safe_htmlspecialchars(json_encode($content)); ?>)"
                                                     data-bs-toggle="modal" data-bs-target="#viewModal" title="<?php echo t('admin_view_content'); ?>">
                                                 <i class="bi bi-eye"></i>
                                             </button>
                                             <button type="button" class="btn btn-outline-primary" 
-                                                    onclick="editContent(<?php echo htmlspecialchars(json_encode($content)); ?>)"
+                                                    onclick="editContent(<?php echo safe_htmlspecialchars(json_encode($content)); ?>)"
                                                     data-bs-toggle="modal" data-bs-target="#contentModal" title="<?php echo t('admin_edit'); ?>">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
                                             <button type="button" class="btn btn-outline-danger" 
-                                                    onclick="deleteContent(<?php echo $content['id']; ?>, 'content from <?php echo htmlspecialchars($content['file_name'] ?: 'file ID ' . $content['file_id']); ?>')" title="<?php echo t('admin_delete'); ?>">
+                                                    onclick="deleteContent(<?php echo $content['id']; ?>, 'content from <?php echo safe_htmlspecialchars($content['file_name'] ?: 'file ID ' . $content['file_id']); ?>')" title="<?php echo t('admin_delete'); ?>">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>
@@ -291,7 +291,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <option value=""><?php echo t('admin_select_obligation'); ?></option>
                                     <?php foreach ($obligations as $obligation): ?>
                                         <option value="<?php echo $obligation['id']; ?>">
-                                            <?php echo htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
+                                            <?php echo safe_htmlspecialchars($obligation['name'] ?: "ID: {$obligation['id']}"); ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
@@ -304,7 +304,7 @@ $languages = $languages_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <option value=""><?php echo t('admin_select_file'); ?></option>
                                     <?php foreach ($files as $file): ?>
                                         <option value="<?php echo $file['id']; ?>">
-                                            <?php echo htmlspecialchars($file['file_name']); ?>
+                                            <?php echo safe_htmlspecialchars($file['file_name']); ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>

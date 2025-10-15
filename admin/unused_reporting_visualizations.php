@@ -70,14 +70,14 @@ try {
 
             <?php if ($error_message): ?>
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($error_message); ?>
+                    <?php echo safe_htmlspecialchars($error_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($success_message); ?>
+                    <?php echo safe_htmlspecialchars($success_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
@@ -90,16 +90,16 @@ try {
                             <label for="search" class="form-label"><?php echo t('admin_search'); ?></label>
                             <input type="text" class="form-control" id="search" name="search" 
                                    placeholder="<?php echo t('admin_search_visualizations_placeholder'); ?>" 
-                                   value="<?php echo htmlspecialchars($search); ?>">
+                                   value="<?php echo safe_htmlspecialchars($search); ?>">
                         </div>
                         <div class="col-md-3">
                             <label for="view_type" class="form-label"><?php echo t('admin_view_type'); ?></label>
                             <select class="form-select" id="view_type" name="view_type">
                                 <option value=""><?php echo t('admin_all_types'); ?></option>
                                 <?php foreach ($types as $type): ?>
-                                    <option value="<?php echo htmlspecialchars($type); ?>" 
+                                    <option value="<?php echo safe_htmlspecialchars($type); ?>" 
                                             <?php echo $filter_type == $type ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars(ucfirst($type)); ?>
+                                        <?php echo safe_htmlspecialchars(ucfirst($type)); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -165,7 +165,7 @@ try {
                                                 <span class="badge bg-secondary"><?php echo $viz['id']; ?></span>
                                             </td>
                                             <td>
-                                                <strong><?php echo htmlspecialchars($viz['title']); ?></strong>
+                                                <strong><?php echo safe_htmlspecialchars($viz['title']); ?></strong>
                                             </td>
                                             <td>
                                                 <?php if (!empty($viz['view_type'])): ?>
@@ -175,7 +175,7 @@ try {
                                                                 ($viz['view_type'] == 'map' ? 'geo' : 
                                                                 ($viz['view_type'] == 'table' ? 'table' : 'bar-chart')); 
                                                         ?>"></i> 
-                                                        <?php echo htmlspecialchars(ucfirst($viz['view_type'])); ?>
+                                                        <?php echo safe_htmlspecialchars(ucfirst($viz['view_type'])); ?>
                                                     </span>
                                                 <?php else: ?>
                                                     <span class="text-muted">-</span>
@@ -184,7 +184,7 @@ try {
                                             <td>
                                                 <?php if (!empty($viz['description'])): ?>
                                                     <?php 
-                                                    $description = htmlspecialchars($viz['description']);
+                                                    $description = safe_htmlspecialchars($viz['description']);
                                                     echo strlen($description) > 80 ? substr($description, 0, 80) . '...' : $description;
                                                     ?>
                                                 <?php else: ?>
@@ -212,7 +212,7 @@ try {
                                             </td>
                                             <td>
                                                 <span class="badge bg-secondary">
-                                                    <?php echo htmlspecialchars($viz['sort_order'] ?? 0); ?>
+                                                    <?php echo safe_htmlspecialchars($viz['sort_order'] ?? 0); ?>
                                                 </span>
                                             </td>
                                             <td>

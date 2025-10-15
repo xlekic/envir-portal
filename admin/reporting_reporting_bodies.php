@@ -70,14 +70,14 @@ try {
 
             <?php if ($error_message): ?>
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <?php echo htmlspecialchars($error_message); ?>
+                <?php echo safe_htmlspecialchars($error_message); ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <?php echo htmlspecialchars($success_message); ?>
+                <?php echo safe_htmlspecialchars($success_message); ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             <?php endif; ?>
@@ -95,7 +95,7 @@ try {
                                 class="form-label"><?php echo t('admin_search_reporting_bodies'); ?></label>
                             <input type="text" class="form-control" id="search" name="search"
                                 placeholder="<?php echo t('admin_search_by_name'); ?>"
-                                value="<?php echo htmlspecialchars($search); ?>">
+                                value="<?php echo safe_htmlspecialchars($search); ?>">
                         </div>
                         <div class="col-md-6 d-flex align-items-end">
                             <button type="submit" class="btn btn-outline-secondary me-2">
@@ -153,11 +153,11 @@ try {
                                     <td><?php echo $body['id']; ?>
                                     </td>
                                     <td>
-                                        <strong><?php echo htmlspecialchars($body['name']); ?></strong>
+                                        <strong><?php echo safe_htmlspecialchars($body['name']); ?></strong>
                                     </td>
                                     <td style="white-space: nowrap;">
                                         <?php if (!empty($body['url'])): ?>
-                                        <a href="<?php echo htmlspecialchars($body['url']); ?>"
+                                        <a href="<?php echo safe_htmlspecialchars($body['url']); ?>"
                                             target="_blank" class="text-decoration-none">
                                             <i class="bi bi-link-45deg"></i>
                                             <?php echo t('admin_visit'); ?>
@@ -191,7 +191,7 @@ try {
                                             </button>
                                             <?php else: ?>
                                             <button type="button" class="btn btn-outline-danger"
-                                                onclick="deleteReportingBody(<?php echo $body['id']; ?>, '<?php echo htmlspecialchars($body['name'] ?: $body['slug'], ENT_QUOTES); ?>')"
+                                                onclick="deleteReportingBody(<?php echo $body['id']; ?>, '<?php echo safe_htmlspecialchars($body['name'] ?: $body['slug'], ENT_QUOTES); ?>')"
                                                 title="<?php echo t('admin_delete'); ?>">
                                                 <i class="bi bi-trash"></i>
                                             </button>

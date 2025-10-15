@@ -34,7 +34,7 @@ function get_user_role()
 // A simple function to sanitize output
 function e($string)
 {
-    return htmlspecialchars($string, ENT_QUOTES, 'UTF-8');
+    return safe_htmlspecialchars($string, ENT_QUOTES, 'UTF-8');
 }
 
 // Language functions for admin panel
@@ -211,7 +211,7 @@ function debug_execute($stmt, $params = [], $sql = null)
         }, $query);
 
         echo "<div class='alert alert-info'><strong>DEBUG: Query to execute:</strong><br>";
-        echo "<code>" . htmlspecialchars($query) . "</code><br>";
+        echo "<code>" . safe_htmlspecialchars($query) . "</code><br>";
         echo "</div>";
         return true; // Indicate successful "execution" for debug mode
     } else {

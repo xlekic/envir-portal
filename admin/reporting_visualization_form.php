@@ -114,7 +114,7 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3"><?php echo htmlspecialchars($page_title); ?></h1>
+                <h1 class="h3"><?php echo safe_htmlspecialchars($page_title); ?></h1>
                 <a href="reporting_visualizations.php" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Back to Visualizations
                 </a>
@@ -122,14 +122,14 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
 
             <?php if ($error_message): ?>
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($error_message); ?>
+                    <?php echo safe_htmlspecialchars($error_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($success_message); ?>
+                    <?php echo safe_htmlspecialchars($success_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
@@ -146,7 +146,7 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
                                     <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="title" name="title" required
                                            placeholder="Enter visualization title..."
-                                           value="<?php echo htmlspecialchars($visualization['title'] ?? ''); ?>">
+                                           value="<?php echo safe_htmlspecialchars($visualization['title'] ?? ''); ?>">
                                 </div>
 
                                 <div class="mb-3">
@@ -164,7 +164,7 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
                                 <div class="mb-3">
                                     <label for="description" class="form-label">Description</label>
                                     <textarea class="form-control" id="description" name="description" rows="4"
-                                              placeholder="Describe the purpose and content of this visualization..."><?php echo htmlspecialchars($visualization['description'] ?? ''); ?></textarea>
+                                              placeholder="Describe the purpose and content of this visualization..."><?php echo safe_htmlspecialchars($visualization['description'] ?? ''); ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
@@ -187,7 +187,7 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
                                             <i class="bi bi-dash"></i>
                                         </button>
                                         <input type="number" class="form-control text-center" id="sort_order" name="sort_order"
-                                               min="1" max="10" value="<?php echo htmlspecialchars($visualization['sort_order'] ?? 1); ?>">
+                                               min="1" max="10" value="<?php echo safe_htmlspecialchars($visualization['sort_order'] ?? 1); ?>">
                                         <button class="btn btn-outline-secondary" type="button" id="increaseOrder">
                                             <i class="bi bi-plus"></i>
                                         </button>
@@ -211,9 +211,9 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
                                             // Pretty print JSON for better readability
                                             $decoded = json_decode($visualization['config_json'], true);
                                             if (json_last_error() === JSON_ERROR_NONE) {
-                                                echo htmlspecialchars(json_encode($decoded, JSON_PRETTY_PRINT));
+                                                echo safe_htmlspecialchars(json_encode($decoded, JSON_PRETTY_PRINT));
                                             } else {
-                                                echo htmlspecialchars($visualization['config_json']);
+                                                echo safe_htmlspecialchars($visualization['config_json']);
                                             }
                                         }
                                     ?></textarea>
@@ -396,7 +396,7 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
                                 <div class="list-group-item d-flex justify-content-between align-items-center px-0">
                                     <div>
                                         <i class="bi bi-clipboard-list text-muted"></i>
-                                        <?php echo htmlspecialchars($related_obligation['title'] ?? 'Untitled'); ?>
+                                        <?php echo safe_htmlspecialchars($related_obligation['title'] ?? 'Untitled'); ?>
                                     </div>
                                     <div>
                                         <a href="reporting_obligation_form.php?id=<?php echo $related_obligation['id']; ?>"
@@ -413,7 +413,7 @@ $page_title = $is_edit ? t('admin_edit_visualization') . ': ' . $visualization['
                             </p>
                         <?php endif;
                         } catch (PDOException $e) {
-                            echo '<p class="text-danger">Error loading usage information: ' . htmlspecialchars($e->getMessage()) . '</p>';
+                            echo '<p class="text-danger">Error loading usage information: ' . safe_htmlspecialchars($e->getMessage()) . '</p>';
                         }
                         ?>
                     </div>

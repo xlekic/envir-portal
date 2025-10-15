@@ -89,7 +89,7 @@ include 'includes/header.php';
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?></h1>
+					<?php echo safe_htmlspecialchars($page_title); ?></h1>
 				<a href="reporting_obligations.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i>
 					<?php echo t('admin_back_to_obligations'); ?>
@@ -98,7 +98,7 @@ include 'includes/header.php';
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -129,7 +129,7 @@ include 'includes/header.php';
 								<div class="card-body">
 									<h6 class="card-title text-danger">
 										<i class="bi bi-clipboard-list"></i>
-										<?php echo htmlspecialchars($obligation['title'] ?? t('admin_untitled_obligation')); ?>
+										<?php echo safe_htmlspecialchars($obligation['title'] ?? t('admin_untitled_obligation')); ?>
 									</h6>
 									<p class="card-text">
 										<strong><?php echo t('admin_id'); ?>:</strong>

@@ -83,7 +83,7 @@ try {
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3"><?php echo htmlspecialchars($page_title); ?></h1>
+                <h1 class="h3"><?php echo safe_htmlspecialchars($page_title); ?></h1>
                 <div class="btn-group">
                     <a href="reporting_eionet_timeline_form.php" class="btn btn-primary">
                         <i class="bi bi-plus-circle"></i> Add EIONET Timeline Entry
@@ -96,14 +96,14 @@ try {
 
             <?php if ($error_message): ?>
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($error_message); ?>
+                    <?php echo safe_htmlspecialchars($error_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($success_message); ?>
+                    <?php echo safe_htmlspecialchars($success_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
@@ -138,7 +138,7 @@ try {
                             <label for="search" class="form-label">Search</label>
                             <input type="text" class="form-control" id="search" name="search" 
                                    placeholder="Search by delivery cycle, delivered by, scope, or obligation..." 
-                                   value="<?php echo htmlspecialchars($search); ?>">
+                                   value="<?php echo safe_htmlspecialchars($search); ?>">
                         </div>
                         <div class="col-md-3">
                             <label for="year" class="form-label">Delivery Year</label>
@@ -210,7 +210,7 @@ try {
                                             <td>
                                                 <div>
                                                     <?php if (!empty($entry['obligation_title'])): ?>
-                                                        <strong><?php echo htmlspecialchars($entry['obligation_title']); ?></strong>
+                                                        <strong><?php echo safe_htmlspecialchars($entry['obligation_title']); ?></strong>
                                                         <br><small class="text-muted">ID: <?php echo $entry['obligation_id']; ?></small>
                                                     <?php else: ?>
                                                         <span class="text-muted">Obligation ID: <?php echo $entry['obligation_id']; ?></span>
@@ -228,21 +228,21 @@ try {
                                             </td>
                                             <td>
                                                 <?php if (!empty($entry['period_scope'])): ?>
-                                                    <small><?php echo htmlspecialchars($entry['period_scope']); ?></small>
+                                                    <small><?php echo safe_htmlspecialchars($entry['period_scope']); ?></small>
                                                 <?php else: ?>
                                                     <span class="text-muted">-</span>
                                                 <?php endif; ?>
                                             </td>
                                             <td>
                                                 <?php if (!empty($entry['delivery_cicle'])): ?>
-                                                    <small><?php echo htmlspecialchars($entry['delivery_cicle']); ?></small>
+                                                    <small><?php echo safe_htmlspecialchars($entry['delivery_cicle']); ?></small>
                                                 <?php else: ?>
                                                     <span class="text-muted">-</span>
                                                 <?php endif; ?>
                                             </td>
                                             <td>
                                                 <?php if (!empty($entry['delivered_by'])): ?>
-                                                    <small><?php echo htmlspecialchars($entry['delivered_by']); ?></small>
+                                                    <small><?php echo safe_htmlspecialchars($entry['delivered_by']); ?></small>
                                                 <?php else: ?>
                                                     <span class="text-muted">-</span>
                                                 <?php endif; ?>
@@ -250,10 +250,10 @@ try {
                                             <td>
                                                 <div>
                                                     <?php if (!empty($entry['eionet_score_old'])): ?>
-                                                        <small class="text-muted">Old: <?php echo htmlspecialchars($entry['eionet_score_old']); ?></small><br>
+                                                        <small class="text-muted">Old: <?php echo safe_htmlspecialchars($entry['eionet_score_old']); ?></small><br>
                                                     <?php endif; ?>
                                                     <?php if (!empty($entry['eionet_score_new'])): ?>
-                                                        <small class="text-success">New: <?php echo htmlspecialchars($entry['eionet_score_new']); ?></small>
+                                                        <small class="text-success">New: <?php echo safe_htmlspecialchars($entry['eionet_score_new']); ?></small>
                                                     <?php endif; ?>
                                                     <?php if (empty($entry['eionet_score_old']) && empty($entry['eionet_score_new'])): ?>
                                                         <span class="text-muted">-</span>

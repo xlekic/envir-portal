@@ -193,7 +193,7 @@ if (isset($_GET['id'])) {
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?>
+					<?php echo safe_htmlspecialchars($page_title); ?>
 				</h1>
 				<a href="reporting_data_flow_types.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i>
@@ -203,14 +203,14 @@ if (isset($_GET['id'])) {
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
 
 			<?php if ($success_message): ?>
 			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($success_message); ?>
+				<?php echo safe_htmlspecialchars($success_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -251,7 +251,7 @@ if (isset($_GET['id'])) {
 										class="form-label"><?php echo t('admin_slug'); ?>
 										<span class="text-danger">*</span></label>
 									<input type="text" class="form-control" id="slug" name="slug" required
-										value="<?php echo htmlspecialchars($data_flow_type['slug'] ?? ''); ?>"
+										value="<?php echo safe_htmlspecialchars($data_flow_type['slug'] ?? ''); ?>"
 										pattern="[a-zA-Z0-9_\s-]+"
 										title="<?php echo t('admin_slug_format_spaces_allowed'); ?>">
 									<div class="form-text">
@@ -294,7 +294,7 @@ if (isset($_GET['id'])) {
 											class="form-label"><?php echo t('admin_name'); ?>
 											<span class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_en" name="name_en" required
-											value="<?php echo htmlspecialchars($data_flow_type['name_en'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($data_flow_type['name_en'] ?? ''); ?>"
 											placeholder="<?php echo t('admin_data_flow_type_placeholder_en'); ?>">
 									</div>
 								</div>
@@ -310,7 +310,7 @@ if (isset($_GET['id'])) {
 											class="form-label"><?php echo t('admin_name_hr'); ?>
 											<span class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_hr" name="name_hr" required
-											value="<?php echo htmlspecialchars($data_flow_type['name_hr'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($data_flow_type['name_hr'] ?? ''); ?>"
 											placeholder="<?php echo t('admin_data_flow_type_placeholder_hr'); ?>">
 									</div>
 								</div>
@@ -326,7 +326,7 @@ if (isset($_GET['id'])) {
 											class="form-label"><?php echo t('admin_name_bs'); ?>
 											<span class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_bs" name="name_bs" required
-											value="<?php echo htmlspecialchars($data_flow_type['name_bs'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($data_flow_type['name_bs'] ?? ''); ?>"
 											placeholder="<?php echo t('admin_data_flow_type_placeholder_bs'); ?>">
 									</div>
 								</div>
@@ -342,7 +342,7 @@ if (isset($_GET['id'])) {
 											class="form-label"><?php echo t('admin_name_sr'); ?>
 											<span class="text-danger">*</span></label>
 										<input type="text" class="form-control" id="name_sr" name="name_sr" required
-											value="<?php echo htmlspecialchars($data_flow_type['name_sr'] ?? ''); ?>"
+											value="<?php echo safe_htmlspecialchars($data_flow_type['name_sr'] ?? ''); ?>"
 											placeholder="<?php echo t('admin_data_flow_type_placeholder_sr'); ?>"
 											style="font-family: 'Times New Roman', serif;">
 										<div class="form-text">

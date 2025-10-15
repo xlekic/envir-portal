@@ -228,13 +228,13 @@
 						<?php foreach ($preserved_params as $key => $value): if ($key !== 'limit'): ?>
 						<?php if (is_array($value)): foreach ($value as $val): ?>
 						<input type="hidden"
-							name="<?php echo htmlspecialchars($key); ?>[]"
-							value="<?php echo htmlspecialchars($val); ?>">
+							name="<?php echo safe_htmlspecialchars($key); ?>[]"
+							value="<?php echo safe_htmlspecialchars($val); ?>">
 						<?php endforeach;
 						else: ?>
 						<input type="hidden"
-							name="<?php echo htmlspecialchars($key); ?>"
-							value="<?php echo htmlspecialchars($value); ?>">
+							name="<?php echo safe_htmlspecialchars($key); ?>"
+							value="<?php echo safe_htmlspecialchars($value); ?>">
 						<?php endif; ?>
 						<?php endif; endforeach; ?>
 						<label for="limit-select"

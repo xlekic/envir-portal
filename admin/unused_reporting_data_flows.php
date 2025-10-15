@@ -127,14 +127,14 @@ try {
 
             <?php if ($error_message): ?>
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($error_message); ?>
+                    <?php echo safe_htmlspecialchars($error_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($success_message); ?>
+                    <?php echo safe_htmlspecialchars($success_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
@@ -149,9 +149,9 @@ try {
                                     <div>
                                         <h5 class="card-title text-primary">
                                             <i class="bi bi-diagram-3"></i>
-                                            <?php echo htmlspecialchars($flow['display_name']); ?>
+                                            <?php echo safe_htmlspecialchars($flow['display_name']); ?>
                                         </h5>
-                                        <p class="card-text text-muted"><?php echo htmlspecialchars($flow['description']); ?></p>
+                                        <p class="card-text text-muted"><?php echo safe_htmlspecialchars($flow['description']); ?></p>
                                     </div>
                                     <div class="text-end">
                                         <h2 class="text-primary mb-0">
@@ -180,16 +180,16 @@ try {
                             <label for="search" class="form-label"><?php echo t('admin_search'); ?></label>
                             <input type="text" class="form-control" id="search" name="search" 
                                    placeholder="<?php echo t('admin_search_placeholder'); ?>" 
-                                   value="<?php echo htmlspecialchars($search); ?>">
+                                   value="<?php echo safe_htmlspecialchars($search); ?>">
                         </div>
                         <div class="col-md-3">
                             <label for="type" class="form-label"><?php echo t('admin_flow_type'); ?></label>
                             <select class="form-select" id="type" name="type">
                                 <option value=""><?php echo t('admin_all_flow_types'); ?></option>
                                 <?php foreach ($flow_summary as $flow_option): ?>
-                                    <option value="<?php echo htmlspecialchars($flow_option['flow_type']); ?>" 
+                                    <option value="<?php echo safe_htmlspecialchars($flow_option['flow_type']); ?>" 
                                             <?php echo $filter_type == $flow_option['flow_type'] ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($flow_option['display_name']); ?>
+                                        <?php echo safe_htmlspecialchars($flow_option['display_name']); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -243,7 +243,7 @@ try {
                                             <td>
                                                 <span class="badge bg-primary">
                                                     <i class="bi bi-diagram-3"></i>
-                                                    <?php echo htmlspecialchars($detail['data_flow_name']); ?>
+                                                    <?php echo safe_htmlspecialchars($detail['data_flow_name']); ?>
                                                 </span>
                                             </td>
                                             <td>
@@ -324,12 +324,12 @@ try {
                                                 <span class="badge bg-secondary"><?php echo $obligation['id']; ?></span>
                                             </td>
                                             <td>
-                                                <strong><?php echo htmlspecialchars($obligation['title'] ?? t('admin_untitled')); ?></strong>
+                                                <strong><?php echo safe_htmlspecialchars($obligation['title'] ?? t('admin_untitled')); ?></strong>
                                             </td>
                                             <td>
                                                 <span class="badge bg-primary">
                                                     <i class="bi bi-diagram-3"></i>
-                                                    <?php echo htmlspecialchars($obligation['data_flow_name'] ?? $obligation['data_flow_type']); ?>
+                                                    <?php echo safe_htmlspecialchars($obligation['data_flow_name'] ?? $obligation['data_flow_type']); ?>
                                                 </span>
                                             </td>
                                             <td>
@@ -351,14 +351,14 @@ try {
                                             </td>
                                             <td>
                                                 <?php if (!empty($obligation['stakeholder_name'])): ?>
-                                                    <small><?php echo htmlspecialchars($obligation['stakeholder_name']); ?></small>
+                                                    <small><?php echo safe_htmlspecialchars($obligation['stakeholder_name']); ?></small>
                                                 <?php else: ?>
                                                     <span class="text-muted">-</span>
                                                 <?php endif; ?>
                                             </td>
                                             <td>
                                                 <?php if (!empty($obligation['topic_name'])): ?>
-                                                    <small><?php echo htmlspecialchars($obligation['topic_name']); ?></small>
+                                                    <small><?php echo safe_htmlspecialchars($obligation['topic_name']); ?></small>
                                                 <?php else: ?>
                                                     <span class="text-muted">-</span>
                                                 <?php endif; ?>

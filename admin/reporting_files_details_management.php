@@ -161,7 +161,7 @@ if (!$files_obligation) {
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><?php echo t('admin_file_management_for'); ?>: <?php echo htmlspecialchars($obligation['name_en'] ?: "ID: {$obligation['id']}"); ?></h4>
+                <h4 class="mb-0"><?php echo t('admin_file_management_for'); ?>: <?php echo safe_htmlspecialchars($obligation['name_en'] ?: "ID: {$obligation['id']}"); ?></h4>
                 <a href="reporting_obligation_form.php?id=<?php echo $obligation_id; ?>" class="btn btn-outline-primary">
                     <i class="bi bi-arrow-left me-1"></i><?php echo t('admin_back_to_obligation'); ?>
                 </a>
@@ -221,12 +221,12 @@ if (!$files_obligation) {
                                 <?php else: ?>
                                     <?php foreach ($file_details as $detail): ?>
                                     <tr>
-                                        <td><?php echo htmlspecialchars($detail['id']); ?></td>
+                                        <td><?php echo safe_htmlspecialchars($detail['id']); ?></td>
                                         <td>
                                             <div>
-                                                <strong><?php echo htmlspecialchars($detail['file_name']); ?></strong>
+                                                <strong><?php echo safe_htmlspecialchars($detail['file_name']); ?></strong>
                                                 <?php if ($detail['file_path']): ?>
-                                                    <br><small class="text-muted"><?php echo htmlspecialchars($detail['file_path']); ?></small>
+                                                    <br><small class="text-muted"><?php echo safe_htmlspecialchars($detail['file_path']); ?></small>
                                                 <?php endif; ?>
                                             </div>
                                         </td>
@@ -246,7 +246,7 @@ if (!$files_obligation) {
                                         </td>
                                         <td>
                                             <?php if ($detail['subfolder']): ?>
-                                                <small class="text-info"><?php echo htmlspecialchars($detail['subfolder']); ?></small>
+                                                <small class="text-info"><?php echo safe_htmlspecialchars($detail['subfolder']); ?></small>
                                             <?php else: ?>
                                                 <span class="text-muted">-</span>
                                             <?php endif; ?>
@@ -282,7 +282,7 @@ if (!$files_obligation) {
 
                                                 // Always show the button if we have a file_name (which means we can construct a path)
                                                 if (!empty($detail['file_name'])): ?>
-                                                    <a href="<?php echo htmlspecialchars($file_path); ?>" target="_blank" class="btn btn-outline-primary" title="<?php echo t('admin_open_file'); ?>">
+                                                    <a href="<?php echo safe_htmlspecialchars($file_path); ?>" target="_blank" class="btn btn-outline-primary" title="<?php echo t('admin_open_file'); ?>">
                                                         <i class="bi bi-eye"></i>
                                                     </a>
                                                 <?php else: ?>
@@ -291,12 +291,12 @@ if (!$files_obligation) {
                                                     </span>
                                                 <?php endif; ?>
                                                 <button type="button" class="btn btn-outline-secondary"
-                                                        onclick="editDetails(<?php echo htmlspecialchars(json_encode($detail)); ?>)"
+                                                        onclick="editDetails(<?php echo safe_htmlspecialchars(json_encode($detail)); ?>)"
                                                         data-bs-toggle="modal" data-bs-target="#detailsModal" title="<?php echo t('admin_edit'); ?>">
                                                     <i class="bi bi-pencil"></i>
                                                 </button>
                                                 <button type="button" class="btn btn-outline-danger"
-                                                        onclick="deleteDetails(<?php echo $detail['id']; ?>, '<?php echo htmlspecialchars($detail['file_name']); ?>')" title="<?php echo t('admin_delete'); ?>">
+                                                        onclick="deleteDetails(<?php echo $detail['id']; ?>, '<?php echo safe_htmlspecialchars($detail['file_name']); ?>')" title="<?php echo t('admin_delete'); ?>">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
@@ -329,7 +329,7 @@ if (!$files_obligation) {
                     <!-- Obligation is fixed for this management page -->
                     <div class="alert alert-info">
                         <i class="bi bi-info-circle"></i>
-                        <strong><?php echo t('admin_managing_files_for'); ?>:</strong> <?php echo htmlspecialchars($obligation['name_en'] ?: "ID: {$obligation['id']}"); ?>
+                        <strong><?php echo t('admin_managing_files_for'); ?>:</strong> <?php echo safe_htmlspecialchars($obligation['name_en'] ?: "ID: {$obligation['id']}"); ?>
                     </div>
 
                     <div class="row">

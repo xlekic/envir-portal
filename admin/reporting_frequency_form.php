@@ -192,7 +192,7 @@ if (isset($_GET['id'])) {
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3"><?php echo htmlspecialchars(t($page_title)); ?></h1>
+                <h1 class="h3"><?php echo safe_htmlspecialchars(t($page_title)); ?></h1>
                 <a href="reporting_frequencies.php" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> <?php echo t('admin_back_to_frequencies'); ?>
                 </a>
@@ -200,14 +200,14 @@ if (isset($_GET['id'])) {
 
             <?php if ($error_message): ?>
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($error_message); ?>
+                    <?php echo safe_htmlspecialchars($error_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <?php echo htmlspecialchars($success_message); ?>
+                    <?php echo safe_htmlspecialchars($success_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             <?php endif; ?>
@@ -241,7 +241,7 @@ if (isset($_GET['id'])) {
                                 <div class="mb-3">
                                     <label for="slug" class="form-label"><?php echo t('admin_slug'); ?> <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="slug" name="slug" required
-                                           value="<?php echo htmlspecialchars($frequency['slug'] ?? ''); ?>"
+                                           value="<?php echo safe_htmlspecialchars($frequency['slug'] ?? ''); ?>"
                                            pattern="[a-zA-Z0-9_-]+"
                                            title="<?php echo t('admin_slug_format_help'); ?>">
                                     <div class="form-text">
@@ -273,7 +273,7 @@ if (isset($_GET['id'])) {
                                     <div class="mb-3">
                                         <label for="name_en" class="form-label"><?php echo t('admin_name'); ?> <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control" id="name_en" name="name_en" required
-                                               value="<?php echo htmlspecialchars($frequency['name_en'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($frequency['name_en'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_frequency_placeholder_en'); ?>">
                                     </div>
                                 </div>
@@ -284,7 +284,7 @@ if (isset($_GET['id'])) {
                                     <div class="mb-3">
                                         <label for="name_hr" class="form-label"><?php echo t('admin_name_hr'); ?> <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control" id="name_hr" name="name_hr" required
-                                               value="<?php echo htmlspecialchars($frequency['name_hr'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($frequency['name_hr'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_frequency_placeholder_hr'); ?>">
                                     </div>
                                 </div>
@@ -295,7 +295,7 @@ if (isset($_GET['id'])) {
                                     <div class="mb-3">
                                         <label for="name_bs" class="form-label"><?php echo t('admin_name_bs'); ?> <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control" id="name_bs" name="name_bs" required
-                                               value="<?php echo htmlspecialchars($frequency['name_bs'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($frequency['name_bs'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_frequency_placeholder_bs'); ?>">
                                     </div>
                                 </div>
@@ -306,7 +306,7 @@ if (isset($_GET['id'])) {
                                     <div class="mb-3">
                                         <label for="name_sr" class="form-label"><?php echo t('admin_name_sr'); ?> <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control" id="name_sr" name="name_sr" required
-                                               value="<?php echo htmlspecialchars($frequency['name_sr'] ?? ''); ?>"
+                                               value="<?php echo safe_htmlspecialchars($frequency['name_sr'] ?? ''); ?>"
                                                placeholder="<?php echo t('admin_frequency_placeholder_sr'); ?>"
                                                style="font-family: 'Times New Roman', serif;">
                                         <div class="form-text"><?php echo t('admin_serbian_instruction'); ?></div>

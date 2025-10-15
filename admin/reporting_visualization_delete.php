@@ -78,7 +78,7 @@ include 'includes/header.php';
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?></h1>
+					<?php echo safe_htmlspecialchars($page_title); ?></h1>
 				<a href="reporting_visualizations.php" class="btn btn-secondary">
 					<i class="bi bi-arrow-left"></i> Back to Visualizations
 				</a>
@@ -86,7 +86,7 @@ include 'includes/header.php';
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -114,7 +114,7 @@ include 'includes/header.php';
 								<div class="card-body">
 									<h6 class="card-title text-danger">
 										<i class="bi bi-bar-chart"></i>
-										<?php echo htmlspecialchars($visualization['title']); ?>
+										<?php echo safe_htmlspecialchars($visualization['title']); ?>
 									</h6>
 									<div class="row">
 										<div class="col-md-6">
@@ -126,7 +126,7 @@ include 'includes/header.php';
 											<p class="card-text">
 												<strong>Type:</strong>
 												<span class="badge bg-primary">
-													<?php echo htmlspecialchars(ucfirst($visualization['type'])); ?>
+													<?php echo safe_htmlspecialchars(ucfirst($visualization['type'])); ?>
 												</span>
 											</p>
 											<?php endif; ?>
@@ -147,7 +147,7 @@ include 'includes/header.php';
 									<?php if (!empty($visualization['description'])): ?>
 									<p class="card-text">
 										<strong>Description:</strong><br>
-										<?php echo htmlspecialchars($visualization['description']); ?>
+										<?php echo safe_htmlspecialchars($visualization['description']); ?>
 									</p>
 									<?php endif; ?>
 									<?php if (!empty($visualization['chart_config'])): ?>
@@ -181,7 +181,7 @@ include 'includes/header.php';
 								This visualization is currently used by the following obligations:
 								<ul class="mb-0 mt-2">
 									<?php foreach ($related_obligations as $obligation): ?>
-									<li><?php echo htmlspecialchars($obligation['title'] ?? 'Untitled'); ?>
+									<li><?php echo safe_htmlspecialchars($obligation['title'] ?? 'Untitled'); ?>
 									</li>
 									<?php endforeach; ?>
 								</ul>

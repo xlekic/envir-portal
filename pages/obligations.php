@@ -132,7 +132,7 @@
 										value="<?php echo $dft['id']; ?>"
 										autocomplete="off"
 										<?php echo in_array($dft['id'], $selectedDftIds) ? 'checked' : ''; ?>>
-									<?php echo htmlspecialchars($dft['name']); ?>
+									<?php echo safe_htmlspecialchars($dft['name']); ?>
 								</label>
 								<?php endforeach; ?>
 							</div>
@@ -153,7 +153,7 @@
 								<option
 									value="<?php echo $topic['id']; ?>"
 									<?php echo ($selectedTopicId == $topic['id']) ? 'selected' : ''; ?>>
-									<?php echo htmlspecialchars($topic['name']); ?>
+									<?php echo safe_htmlspecialchars($topic['name']); ?>
 								</option>
 								<?php endforeach; ?>
 							</select>
@@ -202,16 +202,16 @@
 						<?php foreach ($obligations as $obligation): ?>
 						<tr data-href="index.php?page=comprehensive_obligation&id=<?php echo $obligation['id']; ?>"
 							class="clickable-row">
-							<td><?php echo htmlspecialchars($obligation['name']); ?>
+							<td><?php echo safe_htmlspecialchars($obligation['name']); ?>
 							</td>
-							<td><?php echo htmlspecialchars($obligation['topics_list']); ?>
+							<td><?php echo safe_htmlspecialchars($obligation['topics_list']); ?>
 							</td>
-							<td><?php echo htmlspecialchars($obligation['data_flow_type']); ?>
+							<td><?php echo safe_htmlspecialchars($obligation['data_flow_type']); ?>
 							</td>
-							<td><?php echo htmlspecialchars($obligation['reporting_body']); ?>
+							<td><?php echo safe_htmlspecialchars($obligation['reporting_body']); ?>
 							</td>
 							<td class="text-center">
-								<?php echo htmlspecialchars($obligation['frequency']); ?>
+								<?php echo safe_htmlspecialchars($obligation['frequency']); ?>
 							</td>
 							<td class="text-center">
 								<?php
@@ -231,7 +231,7 @@
 						            $priorityText = t('priority_low');
 						            break;
 						        default:
-						            $priorityText = htmlspecialchars($obligation['priority']);
+						            $priorityText = safe_htmlspecialchars($obligation['priority']);
 						            break;
 						    }
 						    ?>
@@ -256,7 +256,7 @@
 						            $scoring_text = t('scoring_yes_prerequisite');
 						            break;
 						        default:
-						            $scoring_text = htmlspecialchars($obligation['scoring']);
+						            $scoring_text = safe_htmlspecialchars($obligation['scoring']);
 						            break;
 						    }
 						    echo $scoring_text;
@@ -282,13 +282,13 @@
 						<?php foreach ($preserved_params as $key => $value): if ($key !== 'limit'): ?>
 						<?php if (is_array($value)): foreach ($value as $val): ?>
 						<input type="hidden"
-							name="<?php echo htmlspecialchars($key); ?>[]"
-							value="<?php echo htmlspecialchars($val); ?>">
+							name="<?php echo safe_htmlspecialchars($key); ?>[]"
+							value="<?php echo safe_htmlspecialchars($val); ?>">
 						<?php endforeach;
 						else: ?>
 						<input type="hidden"
-							name="<?php echo htmlspecialchars($key); ?>"
-							value="<?php echo htmlspecialchars($value); ?>">
+							name="<?php echo safe_htmlspecialchars($key); ?>"
+							value="<?php echo safe_htmlspecialchars($value); ?>">
 						<?php endif; ?>
 						<?php endif; endforeach; ?>
 						<label for="limit-select"

@@ -21,7 +21,7 @@
 			$pageContent = $stmt->fetch();
 
 			if ($pageContent) {
-			    echo "<h1 class='text-center'>" . htmlspecialchars($pageContent['title']) . "</h1>";
+			    echo "<h1 class='text-center'>" . safe_htmlspecialchars($pageContent['title']) . "</h1>";
 			    if ($pageContent['published_at']) {
 			        echo "<p class='text-muted border-bottom pb-2 mb-4'>".t('published_on').": " . date(t('date_format_long'), strtotime($pageContent['published_at'])) . "</p>";
 			    }

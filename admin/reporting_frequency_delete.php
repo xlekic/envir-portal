@@ -84,7 +84,7 @@ $frequency_name = $frequency['name_en'] ?: $frequency['slug'];
 		<div class="col-12">
 			<div class="d-flex justify-content-between align-items-center mb-4">
 				<h1 class="h3">
-					<?php echo htmlspecialchars($page_title); ?></h1>
+					<?php echo safe_htmlspecialchars($page_title); ?></h1>
 				<a href="reporting_frequencies.php" class="btn btn-outline-secondary">
 					<i class="bi bi-arrow-left"></i> Back to Frequencies
 				</a>
@@ -102,7 +102,7 @@ $frequency_name = $frequency['name_en'] ?: $frequency['slug'];
 						<h5 class="alert-heading">Warning: This action cannot be undone!</h5>
 						<p class="mb-0">
 							You are about to permanently delete the frequency:
-							<strong><?php echo htmlspecialchars($frequency_name); ?></strong>
+							<strong><?php echo safe_htmlspecialchars($frequency_name); ?></strong>
 						</p>
 					</div>
 
@@ -117,17 +117,17 @@ $frequency_name = $frequency['name_en'] ?: $frequency['slug'];
 								</tr>
 								<tr>
 									<th>Slug:</th>
-									<td><code><?php echo htmlspecialchars($frequency['slug']); ?></code>
+									<td><code><?php echo safe_htmlspecialchars($frequency['slug']); ?></code>
 									</td>
 								</tr>
 								<tr>
 									<th>English Name:</th>
-									<td><?php echo htmlspecialchars($frequency['name_en'] ?: 'Not set'); ?>
+									<td><?php echo safe_htmlspecialchars($frequency['name_en'] ?: 'Not set'); ?>
 									</td>
 								</tr>
 								<tr>
 									<th>Bosnian Name:</th>
-									<td><?php echo htmlspecialchars($frequency['name_ba'] ?: 'Not set'); ?>
+									<td><?php echo safe_htmlspecialchars($frequency['name_ba'] ?: 'Not set'); ?>
 									</td>
 								</tr>
 							</table>

@@ -70,14 +70,14 @@ try {
 
 			<?php if ($error_message): ?>
 			<div class="alert alert-danger alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($error_message); ?>
+				<?php echo safe_htmlspecialchars($error_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
 
 			<?php if ($success_message): ?>
 			<div class="alert alert-success alert-dismissible fade show" role="alert">
-				<?php echo htmlspecialchars($success_message); ?>
+				<?php echo safe_htmlspecialchars($success_message); ?>
 				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 			</div>
 			<?php endif; ?>
@@ -95,7 +95,7 @@ try {
 								class="form-label"><?php echo t('admin_search'); ?></label>
 							<input type="text" class="form-control" id="search" name="search"
 								placeholder="<?php echo t('admin_search_by_name'); ?>"
-								value="<?php echo htmlspecialchars($search); ?>">
+								value="<?php echo safe_htmlspecialchars($search); ?>">
 						</div>
 						<div class="col-md-6 d-flex align-items-end">
 							<button type="submit" class="btn btn-outline-secondary me-2">
@@ -151,7 +151,7 @@ try {
 								<tr>
 									<td><?php echo $type['id']; ?></td>
 									<td>
-										<strong><?php echo htmlspecialchars($type['name']); ?></strong>
+										<strong><?php echo safe_htmlspecialchars($type['name']); ?></strong>
 									</td>
 									<td>
 										<?php if ($type['obligation_count'] > 0): ?>
@@ -172,7 +172,7 @@ try {
 											</a>
 											<?php if ($type['obligation_count'] == 0): ?>
 											<button type="button" class="btn btn-outline-danger"
-												onclick="deleteDataFlowType(<?php echo $type['id']; ?>, '<?php echo htmlspecialchars($type['name'], ENT_QUOTES); ?>')"
+												onclick="deleteDataFlowType(<?php echo $type['id']; ?>, '<?php echo safe_htmlspecialchars($type['name'], ENT_QUOTES); ?>')"
 												title="<?php echo t('admin_delete'); ?>">
 												<i class="bi bi-trash"></i>
 											</button>

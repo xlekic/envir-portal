@@ -116,7 +116,7 @@ $available_stakeholders = $stakeholders_stmt->fetchAll(PDO::FETCH_ASSOC);
                         class="form-label"><?php echo t('admin_search'); ?></label>
                     <input type="text" class="form-control" id="search" name="search"
                         placeholder="<?php echo t('admin_search_by_name'); ?>"
-                        value="<?php echo htmlspecialchars($search); ?>">
+                        value="<?php echo safe_htmlspecialchars($search); ?>">
                 </div>
                 <div class="col-md-6 d-flex align-items-end">
                     <button type="submit" class="btn btn-outline-secondary me-2">
@@ -167,22 +167,22 @@ $available_stakeholders = $stakeholders_stmt->fetchAll(PDO::FETCH_ASSOC);
                                             <div>
                                                 <?php if ($nrc['salutation']): ?>
                                                 <small
-                                                    class="text-muted"><?php echo htmlspecialchars($nrc['salutation']); ?></small><br>
+                                                    class="text-muted"><?php echo safe_htmlspecialchars($nrc['salutation']); ?></small><br>
                                                 <?php endif; ?>
-                                                <strong><?php echo htmlspecialchars($nrc['name']); ?></strong>
+                                                <strong><?php echo safe_htmlspecialchars($nrc['name']); ?></strong>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
                                         <?php if ($nrc['email']): ?>
                                         <a
-                                            href="mailto:<?php echo htmlspecialchars($nrc['email']); ?>"><?php echo htmlspecialchars($nrc['email']); ?></a>
+                                            href="mailto:<?php echo safe_htmlspecialchars($nrc['email']); ?>"><?php echo safe_htmlspecialchars($nrc['email']); ?></a>
                                         <?php endif; ?>
                                     </td>
                                     <td>
                                         <?php if ($nrc['stakeholder_names']): ?>
                                         <small
-                                            class="text-muted"><?php echo htmlspecialchars($nrc['stakeholder_names']); ?></small>
+                                            class="text-muted"><?php echo safe_htmlspecialchars($nrc['stakeholder_names']); ?></small>
                                         <?php else: ?>
                                         <span
                                             class="text-muted"><?php echo t('admin_no_stakeholders_assigned'); ?></span>
@@ -191,7 +191,7 @@ $available_stakeholders = $stakeholders_stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <td>
                                         <?php if ($nrc['group_names']): ?>
                                         <small
-                                            class="text-muted"><?php echo htmlspecialchars($nrc['group_names']); ?></small>
+                                            class="text-muted"><?php echo safe_htmlspecialchars($nrc['group_names']); ?></small>
                                         <?php else: ?>
                                         <span
                                             class="text-muted"><?php echo t('admin_no_groups_assigned'); ?></span>

@@ -255,9 +255,9 @@ $top_obligations = $top_obligations_stmt->fetchAll(PDO::FETCH_ASSOC);
                                         <tr>
                                             <td>
                                                 <div style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                                    <strong><?php echo htmlspecialchars($file['file_name']); ?></strong>
+                                                    <strong><?php echo safe_htmlspecialchars($file['file_name']); ?></strong>
                                                     <?php if ($file['obligation_name']): ?>
-                                                        <br><small class="text-muted"><?php echo htmlspecialchars($file['obligation_name']); ?></small>
+                                                        <br><small class="text-muted"><?php echo safe_htmlspecialchars($file['obligation_name']); ?></small>
                                                     <?php endif; ?>
                                                 </div>
                                             </td>
@@ -316,7 +316,7 @@ $top_obligations = $top_obligations_stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <div class="d-flex justify-content-between align-items-start">
                                     <div class="flex-grow-1" style="min-width: 0;">
                                         <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                            <strong><?php echo htmlspecialchars($obligation['obligation_name'] ?: "Obligation ID: {$obligation['id']}"); ?></strong>
+                                            <strong><?php echo safe_htmlspecialchars($obligation['obligation_name'] ?: "Obligation ID: {$obligation['id']}"); ?></strong>
                                         </div>
                                         <div class="d-flex gap-2 mt-1">
                                             <small class="text-primary"><i class="ri-file-3-line"></i> <?php echo $obligation['file_count']; ?> files</small>

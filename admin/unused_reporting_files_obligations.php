@@ -135,7 +135,7 @@ $rod_ids = $rod_ids_stmt->fetchAll(PDO::FETCH_COLUMN);
                         <div class="col-md-6">
                             <label for="search" class="form-label"><?php echo t('admin_search'); ?></label>
                             <input type="text" class="form-control" id="search" name="search" 
-                                   value="<?php echo htmlspecialchars($search); ?>" 
+                                   value="<?php echo safe_htmlspecialchars($search); ?>" 
                                    placeholder="<?php echo t('admin_search_mappings_placeholder'); ?>">
                         </div>
                         <div class="col-md-4">
@@ -144,7 +144,7 @@ $rod_ids = $rod_ids_stmt->fetchAll(PDO::FETCH_COLUMN);
                                 <option value=""><?php echo t('admin_all_rod_ids'); ?></option>
                                 <?php foreach ($rod_ids as $rod_id): ?>
                                     <option value="<?php echo $rod_id; ?>" <?php echo $rod_filter === $rod_id ? 'selected' : ''; ?>>
-                                        <?php echo htmlspecialchars($rod_id); ?>
+                                        <?php echo safe_htmlspecialchars($rod_id); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -188,24 +188,24 @@ $rod_ids = $rod_ids_stmt->fetchAll(PDO::FETCH_COLUMN);
                             <tbody>
                                 <?php foreach ($file_obligations as $obligation): ?>
                                 <tr>
-                                    <td><?php echo htmlspecialchars($obligation['id']); ?></td>
+                                    <td><?php echo safe_htmlspecialchars($obligation['id']); ?></td>
                                     <td>
-                                        <span class="badge bg-primary"><?php echo htmlspecialchars($obligation['id_rod']); ?></span>
+                                        <span class="badge bg-primary"><?php echo safe_htmlspecialchars($obligation['id_rod']); ?></span>
                                     </td>
                                     <td>
                                         <?php if ($obligation['obligation_name']): ?>
-                                            <strong><?php echo htmlspecialchars($obligation['obligation_name']); ?></strong>
+                                            <strong><?php echo safe_htmlspecialchars($obligation['obligation_name']); ?></strong>
                                             <br><small class="text-muted">DB ID: <?php echo $obligation['obligation_id']; ?></small>
                                         <?php else: ?>
                                             <span class="text-muted"><?php echo t('admin_no_matching_obligation'); ?></span>
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <code><?php echo htmlspecialchars($obligation['folder_name']); ?></code>
+                                        <code><?php echo safe_htmlspecialchars($obligation['folder_name']); ?></code>
                                     </td>
                                     <td>
                                         <div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                            <small class="text-muted"><?php echo htmlspecialchars($obligation['path']); ?></small>
+                                            <small class="text-muted"><?php echo safe_htmlspecialchars($obligation['path']); ?></small>
                                         </div>
                                     </td>
                                     <td>
@@ -218,12 +218,12 @@ $rod_ids = $rod_ids_stmt->fetchAll(PDO::FETCH_COLUMN);
                                     <td>
                                         <div class="btn-group btn-group-sm">
                                             <button type="button" class="btn btn-outline-primary" 
-                                                    onclick="editObligation(<?php echo htmlspecialchars(json_encode($obligation)); ?>)"
+                                                    onclick="editObligation(<?php echo safe_htmlspecialchars(json_encode($obligation)); ?>)"
                                                     data-bs-toggle="modal" data-bs-target="#obligationModal" title="<?php echo t('admin_edit'); ?>">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
                                             <button type="button" class="btn btn-outline-danger" 
-                                                    onclick="deleteObligation(<?php echo $obligation['id']; ?>, '<?php echo htmlspecialchars($obligation['folder_name']); ?>', '<?php echo htmlspecialchars($obligation['id_rod']); ?>')" title="<?php echo t('admin_delete'); ?>">
+                                                    onclick="deleteObligation(<?php echo $obligation['id']; ?>, '<?php echo safe_htmlspecialchars($obligation['folder_name']); ?>', '<?php echo safe_htmlspecialchars($obligation['id_rod']); ?>')" title="<?php echo t('admin_delete'); ?>">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </div>

@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h1 class="h3">
-                    <?php echo htmlspecialchars(t($page_title)); ?>
+                    <?php echo safe_htmlspecialchars(t($page_title)); ?>
                 </h1>
                 <a href="reporting_topics.php" class="btn btn-secondary">
                     <i class="bi bi-arrow-left"></i> Back to Topics
@@ -141,14 +141,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <?php if ($error_message): ?>
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <?php echo htmlspecialchars($error_message); ?>
+                <?php echo safe_htmlspecialchars($error_message); ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             <?php endif; ?>
 
             <?php if ($success_message): ?>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <?php echo htmlspecialchars($success_message); ?>
+                <?php echo safe_htmlspecialchars($success_message); ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             <?php endif; ?>
@@ -169,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         class="form-label"><?php echo t('admin_theme'); ?></label>
                                     <div class="form-control-plaintext">
                                         <i class="bi bi-tag text-muted"></i>
-                                        <?php echo htmlspecialchars(t($topic['theme'])); ?>
+                                        <?php echo safe_htmlspecialchars(t($topic['theme'])); ?>
                                     </div>
 
                                 </div>
@@ -192,7 +192,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                             class="form-label"><?php echo t('admin_name'); ?>
                                             <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control" id="name_en" name="name_en" required
-                                            value="<?php echo htmlspecialchars($topic['name_en'] ?? ''); ?>"
+                                            value="<?php echo safe_htmlspecialchars($topic['name_en'] ?? ''); ?>"
                                             placeholder="<?php echo t('admin_enter_topic_name'); ?>">
                                     </div>
                                 </div>
@@ -206,7 +206,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         <label for="name_bs"
                                             class="form-label"><?php echo t('admin_name'); ?></label>
                                         <input type="text" class="form-control" id="name_bs" name="name_bs"
-                                            value="<?php echo htmlspecialchars($topic['name_bs'] ?? ''); ?>"
+                                            value="<?php echo safe_htmlspecialchars($topic['name_bs'] ?? ''); ?>"
                                             placeholder="<?php echo t('admin_enter_topic_name'); ?>">
                                     </div>
                                 </div>
@@ -220,7 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         <label for="name_hr"
                                             class="form-label"><?php echo t('admin_name'); ?></label>
                                         <input type="text" class="form-control" id="name_hr" name="name_hr"
-                                            value="<?php echo htmlspecialchars($topic['name_hr'] ?? ''); ?>"
+                                            value="<?php echo safe_htmlspecialchars($topic['name_hr'] ?? ''); ?>"
                                             placeholder="<?php echo t('admin_enter_topic_name'); ?>">
                                     </div>
                                 </div>
@@ -234,7 +234,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                         <label for="name_sr"
                                             class="form-label"><?php echo t('admin_name'); ?></label>
                                         <input type="text" class="form-control" id="name_sr" name="name_sr"
-                                            value="<?php echo htmlspecialchars($topic['name_sr'] ?? ''); ?>"
+                                            value="<?php echo safe_htmlspecialchars($topic['name_sr'] ?? ''); ?>"
                                             placeholder="<?php echo t('admin_enter_topic_name'); ?>">
                                     </div>
                                 </div>
