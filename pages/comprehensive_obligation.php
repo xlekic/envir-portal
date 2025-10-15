@@ -216,104 +216,98 @@ foreach ($obligation_reporters as $reporter) {
 <!-- Page Header with Navigation -->
 <div class="container page-comprehensive-obligation mt-4">
 	<div class="card shadow-sm">
-		<div class="card-header bg-white py-3 sticky-header">
+		<div class="card-header bg-white py-3 sticky-top sticky-header">
+			<!-- Subtitle Row -->
+			<div class="row mb-2">
+				<div class="col-12">
+					<p class="mb-0 opacity-75 small">
+						<?php echo t('comprehensive_obligation_title'); ?>
+					</p>
+				</div>
+			</div>
 
-			<div class="d-flex justify-content-between align-items-center">
+			<!-- Title and Actions Row -->
+			<div class="row mb-3">
 				<div class="col-lg-9">
-					<div class="d-flex align-items-center mb-1">
-						<div>
-							<h1 class="h3 mb-0">
+					<div class="d-flex align-items-center">
+						<h1 class="h3 mb-0">
 								<?php echo safe_htmlspecialchars($obligation_title); ?>
 							</h1>
-							<p class="mb-0 opacity-75 small">
-								<?php echo t('comprehensive_obligation_title'); ?>
-							</p>
-						</div>
 					</div>
-
 				</div>
 				<div class="col-lg-3 text-lg-end mt-2 mt-lg-0">
 					<div class="btn-group btn-group-sm" role="group">
 						<button type="button" class="btn btn-outline-secondary bg-white text-dark"
 							onclick="window.print()">
-							<i
-								class="bi bi-printer me-1"></i><?php echo t('print_button'); ?>
+							<i class="bi bi-printer me-1"></i><?php echo t('print_button'); ?>
 						</button>
 						<button type="button" class="btn btn-outline-secondary bg-white text-dark"
 							onclick="shareObligation()">
-							<i
-								class="bi bi-share me-1"></i><?php echo t('share_button'); ?>
+							<i class="bi bi-share me-1"></i><?php echo t('share_button'); ?>
 						</button>
 					</div>
 				</div>
 			</div>
+
+			<!-- Navigation Row -->
+			<div class="row">
+				<div class="col-12">
+					<nav class="navbar navbar-expand-lg navbar-light bg-white border pb-0 pt-2 px-1">
+						<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#section-nav-collapse" aria-controls="section-nav-collapse" aria-expanded="false" aria-label="Toggle navigation">
+							<span class="navbar-toggler-icon"></span>
+						</button>
+						<div class="collapse navbar-collapse" id="section-nav-collapse">
+							<ul class="nav nav-tabs w-100" id="section-nav">
+								<li class="nav-item">
+									<a class="nav-link active px-3 text-nowrap" href="#data-flow" data-bs-toggle="scrollspy">
+										<i class="bi bi-body-text me-2"></i><?php echo t('data_flow_details'); ?>
+									</a>
+								</li>
+								<?php if ($eionet_timeline || $eurostat_timeline || $convention_timeline): ?>
+								<li class="nav-item">
+									<a class="nav-link px-3 text-nowrap" href="#delivery-history" data-bs-toggle="scrollspy">
+										<i class="bi bi-clock-history me-2"></i><?php echo t('delivery_history'); ?>
+									</a>
+								</li>
+								<?php endif; ?>
+								<?php if ($has_map || $has_chart || $has_table): ?>
+								<li class="nav-item">
+									<a class="nav-link px-3 text-nowrap" href="#visualizations" data-bs-toggle="scrollspy">
+										<i class="bi bi-graph-up me-2"></i><?php echo t('visualizations'); ?>
+									</a>
+								</li>
+								<?php endif; ?>
+								<li class="nav-item">
+									<a class="nav-link px-3 text-nowrap" href="#templates" data-bs-toggle="scrollspy">
+										<i class="bi bi-file-earmark-text me-2"></i><?php echo t('templates_instructions'); ?>
+									</a>
+								</li>
+								<?php if (!empty($obligation_stakeholders)): ?>
+								<li class="nav-item">
+									<a class="nav-link px-3 text-nowrap" href="#stakeholders" data-bs-toggle="scrollspy">
+										<i class="bi bi-people me-2"></i><?php echo t('stakeholders_section'); ?>
+									</a>
+								</li>
+								<?php endif; ?>
+								<?php if (!empty($reporters_by_level)): ?>
+								<li class="nav-item">
+									<a class="nav-link px-3 text-nowrap" href="#reporters" data-bs-toggle="scrollspy">
+										<i class="bi bi-person-badge me-2"></i><?php echo t('reporters_section'); ?>
+									</a>
+								</li>
+								<?php endif; ?>
+							</ul>
+						</div>
+					</nav>
+				</div>
+			</div>
 		</div>
 
-		<div class="card-body">
-
-
-
-
+		<div class="card-body has-sticky-header">
 			<div class="container">
-				<div class="row">
-					<!-- Navigation Sidebar -->
-					<div class="col-lg-3 mb-4">
-						<div class="card sticky-top">
-							<div class="card-header bg-light">
-								<h5 class="mb-0">
-									<i
-										class="bi bi-list-ul me-2"></i><?php echo t('navigation'); ?>
-								</h5>
-							</div>
-							<div class="card-body p-0">
-								<nav class="nav nav-pills flex-column p-2" id="section-nav">
-									<a class="nav-link active" href="#data-flow" data-bs-toggle="scrollspy">
-										<i
-											class="bi bi-body-text me-2"></i></i><?php echo t('data_flow_details'); ?>
-									</a>
-									<?php if ($eionet_timeline || $eurostat_timeline || $convention_timeline): ?>
-									<a class="nav-link" href="#delivery-history" data-bs-toggle="scrollspy">
-										<i
-											class="bi bi-clock-history me-2"></i><?php echo t('delivery_history'); ?>
-									</a>
-									<?php endif; ?>
-									<?php if ($has_map || $has_chart || $has_table): ?>
-									<a class="nav-link" href="#visualizations" data-bs-toggle="scrollspy">
-										<i
-											class="bi bi-graph-up me-2"></i><?php echo t('visualizations'); ?>
-									</a>
-									<?php endif; ?>
-									<a class="nav-link" href="#templates" data-bs-toggle="scrollspy">
-										<i
-											class="bi bi-file-earmark-text me-2"></i><?php echo t('templates_instructions'); ?>
-									</a>
-									<?php if (!empty($obligation_stakeholders) || !empty($reporters_by_level)): ?>
-
-									<div class="text-center m-2 border-bottom border-top">
-										<small class="text-muted fw-bold">BiH</small>
-									</div>
-
-									<?php endif; ?>
-									<?php if (!empty($obligation_stakeholders)): ?>
-									<a class="nav-link" href="#stakeholders" data-bs-toggle="scrollspy">
-										<i
-											class="bi bi-people me-2"></i><?php echo t('stakeholders_section'); ?>
-									</a>
-									<?php endif; ?>
-									<?php if (!empty($reporters_by_level)): ?>
-									<a class="nav-link" href="#reporters" data-bs-toggle="scrollspy">
-										<i
-											class="bi bi-person-badge me-2"></i><?php echo t('reporters_section'); ?>
-									</a>
-									<?php endif; ?>
-								</nav>
-							</div>
-						</div>
-					</div>
-
-					<!-- Main Content -->
-					<div class="col-lg-9" data-bs-spy="scroll" data-bs-target="#section-nav"
-						data-bs-smooth-scroll="true" tabindex="0">
+				<!-- Main Content (Full Width) -->
+				<div class="col-12" data-bs-spy="scroll" data-bs-target="#section-nav"
+					data-bs-smooth-scroll="true" tabindex="0">
 
 						<!-- Section: Data Flow Details -->
 						<div id="data-flow" class="card shadow-sm mb-4" data-section-type="data-flow">
@@ -962,47 +956,14 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 					/**
 					 * Initializes the in-page navigation, including smooth scrolling,
 					 * scrollspy, and active state management.
+					 * Updated for header-based horizontal navbar navigation.
 					 */
 					function initializeComprehensiveObligationNavigation() {
 						const navContainer = document.getElementById('section-nav');
 						const mainContent = document.querySelector('[data-bs-spy="scroll"]');
 						const stickyHeader = document.querySelector('.sticky-header');
-						const stickySidebar = document.querySelector('.page-comprehensive-obligation .col-lg-3 .card.sticky-top');
 
-						let initialGap = null; // To be calculated once
-
-						// --- 1. Dynamic Sidebar Positioning ---
-						function adjustSidebarPosition() {
-							if (stickyHeader && stickySidebar) {
-								if (window.innerWidth < 992) {
-									stickySidebar.style.top = '';
-									return;
-								}
-
-								// Calculate the initial gap only once on the first run
-								if (initialGap === null) {
-									// Use requestAnimationFrame to ensure DOM is fully updated
-									requestAnimationFrame(() => {
-										const headerRect = stickyHeader.getBoundingClientRect();
-										const sidebarRect = stickySidebar.getBoundingClientRect();
-										initialGap = sidebarRect.top - headerRect.bottom;
-
-										// Now apply the positioning
-										const headerHeight = stickyHeader.offsetHeight;
-										stickySidebar.style.top = (headerHeight + initialGap) + 'px';
-										stickySidebar.style.zIndex = '1020';
-									});
-									return; // Exit early, positioning will happen in rAF callback
-								}
-
-								const headerHeight = stickyHeader.offsetHeight;
-								// The top position is the header's height plus the initial visual gap
-								stickySidebar.style.top = (headerHeight + initialGap) + 'px';
-								stickySidebar.style.zIndex = '1020';
-							}
-						}
-
-						// --- 2. Smooth Scrolling for Nav Links ---
+						// --- 1. Smooth Scrolling for Nav Links ---
 						if (navContainer) {
 							navContainer.addEventListener('click', function(e) {
 								const link = e.target.closest('.nav-link');
@@ -1015,8 +976,7 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 
 									if (targetElement) {
 										const headerHeight = stickyHeader?.offsetHeight || 0;
-										// Use the calculated initial gap for a more accurate offset
-										const offset = headerHeight + (initialGap || 0) + 20; // 20px padding
+										const offset = headerHeight + 20; // Fixed offset for navbar height + padding
 
 										const elementPosition = targetElement.getBoundingClientRect().top;
 										const offsetPosition = elementPosition + window.pageYOffset - offset;
@@ -1026,15 +986,15 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 											behavior: 'smooth'
 										});
 
-										navContainer.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove(
-											'active'));
+										// Update active state
+										navContainer.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
 										link.classList.add('active');
 									}
 								}
 							});
 						}
 
-						// --- 3. Initialize Bootstrap Scrollspy ---
+						// --- 2. Initialize Bootstrap Scrollspy ---
 						function initializeScrollspy() {
 							if (mainContent && typeof bootstrap !== 'undefined' && bootstrap.ScrollSpy) {
 								try {
@@ -1042,8 +1002,9 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 									if (existingScrollSpy) {
 										existingScrollSpy.dispose();
 									}
+
 									const headerHeight = stickyHeader?.offsetHeight || 0;
-									const offset = headerHeight + (initialGap || 0) + 20; // Match scroll logic
+									const offset = headerHeight + 20; // Fixed offset for navbar height + padding
 
 									new bootstrap.ScrollSpy(mainContent, {
 										target: '#section-nav',
@@ -1055,18 +1016,19 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 							}
 						}
 
-						// --- 4. Active State Update on Scroll ---
+						// --- 3. Active State Update on Scroll ---
 						function updateActiveNavOnScroll() {
 							const sections = document.querySelectorAll('.card[data-section-type]');
 							const navLinks = document.querySelectorAll('#section-nav .nav-link');
 							const headerHeight = stickyHeader?.offsetHeight || 0;
-							const offset = headerHeight + (initialGap || 0) + 20;
+							const offset = headerHeight + 20;
 							const scrollPosition = window.scrollY + offset;
 
 							let currentSectionId = '';
 							sections.forEach(section => {
-								if (section.offsetTop <= scrollPosition && (section.offsetTop + section.offsetHeight) >
-									scrollPosition) {
+								const sectionTop = section.offsetTop;
+								const sectionBottom = sectionTop + section.offsetHeight;
+								if (sectionTop <= scrollPosition && sectionBottom > scrollPosition) {
 									currentSectionId = '#' + section.id;
 								}
 							});
@@ -1077,14 +1039,17 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 									link.classList.add('active');
 								}
 							});
+
+							// Set first active if no section is in view yet
 							if (!currentSectionId && navLinks.length > 0 && sections.length > 0) {
-								if (window.scrollY < sections[0].offsetTop) {
+								const firstSection = sections[0];
+								if (window.scrollY < firstSection.offsetTop) {
 									navLinks[0].classList.add('active');
 								}
 							}
 						}
 
-						// --- 5. Event Listeners ---
+						// --- 4. Event Listeners ---
 						let scrollTimeout;
 						window.addEventListener('scroll', () => {
 							clearTimeout(scrollTimeout);
@@ -1094,22 +1059,13 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 						let resizeTimeout;
 						window.addEventListener('resize', () => {
 							clearTimeout(resizeTimeout);
-							resizeTimeout = setTimeout(() => {
-								// On resize, we need to recalculate the gap and re-init scrollspy
-								initialGap = null;
-								adjustSidebarPosition();
-								initializeScrollspy();
-							}, 50);
+							resizeTimeout = setTimeout(initializeScrollspy, 50); // Recalculate scrollspy on resize
 						});
 
-						// --- 6. Initial Calls ---
-						// A brief timeout allows the browser to render everything first, ensuring accurate measurements
+						// --- 5. Initial Calls ---
 						setTimeout(() => {
-							adjustSidebarPosition();
 							initializeScrollspy();
 							updateActiveNavOnScroll();
 						}, 100);
 					}
-				</script>
-				</script>
 				</script>
