@@ -3,18 +3,32 @@
 // This file handles the connection to the PostgreSQL database.
 
 function getDbConnection() {
-// Database connection parameters.
-// Replace with your actual database credentials.
-$host = 'db-server';
-$port = '5432';
-$dbname = 'eionet-t-obligations'; // The database name you created
-$user = 'eionet-t-obligations-user'; // Your PostgreSQL username
-$password = 'MFne_NhG1TdbI+7wjJDH'; // Your PostgreSQL password
-/* $host = 'localhost';
-$port = '5432';
-$dbname = 'envir'; // The database name you created
-$user = 'envir_user'; // Your PostgreSQL username
-$password = 'jasam'; // Your PostgreSQL password */
+
+
+// --- Validate Environment Variables ---
+    // Ensure all required environment variables are set to mimic Docker environment behavior.
+    $requiredVars = [
+        'DB_HOST' => 'Database host',
+        'DB_PORT' => 'Database port',
+        'DB_DATABASE' => 'Database name',
+        'DB_USERNAME' => 'Database username',
+        'DB_PASSWORD' => 'Database password'
+    ];
+
+    foreach ($requiredVars as $key => $description) {
+        if (getenv($key) === false) {
+            error_log("Missing environment variable: $description ($key)");
+            die("Could not connect to the database. Missing configuration: $description.");
+        }
+    }
+
+    // --- Retrieve Environment Variables ---
+    // Fetch database connection parameters from environment variables.
+    $host = getenv('DB_HOST');
+    $port = getenv('DB_PORT');
+    $dbname = getenv('DB_DATABASE');
+    $user = getenv('DB_USERNAME');
+    $password = getenv('DB_PASSWORD');
 
 // Connection string.
  $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
