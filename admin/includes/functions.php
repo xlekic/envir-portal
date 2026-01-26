@@ -238,3 +238,8 @@ function debug_rollback($pdo)
         return $pdo->rollBack();
     }
 }
+
+// Safe htmlspecialchars wrapper function
+function safe_htmlspecialchars($string, $flags = ENT_QUOTES | ENT_SUBSTITUTE, $encoding = 'UTF-8', $double_encode = true) {
+    return htmlspecialchars($string ?? '', $flags, $encoding, $double_encode);
+}
