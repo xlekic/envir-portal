@@ -198,7 +198,7 @@ $reporters_sql = "
     LEFT JOIN reporting.stakeholder_translations st_en ON s.id = st_en.stakeholder_id AND st_en.language_code = 'en'
     JOIN reporting.eionet_nrcs_eionet_groups eneg ON en.id_nrc = eneg.eionet_nrc_id
     JOIN reporting.eionet_groups eg ON eneg.eionet_group_id = eg.id_group
-    WHERE enor.obligations_id = :obligation_id AND eg.group_type = 'Reporter' AND s.level IN ('FBiH', 'RS', 'BD')
+    WHERE enor.obligations_id = :obligation_id AND eg.group_type = 'Reporter' AND s.level IN ('FBiH', 'RS', 'BD', 'State')
     ORDER BY s.level, en.name
 ";
 $reporters_stmt = $pdo->prepare($reporters_sql);
@@ -848,7 +848,7 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 						        $stakeholders_by_level[$stakeholder['level']][] = $stakeholder;
 						    }
 
-						    $level_order = ['FBiH' => t('level_fbih'), 'RS' => t('level_rs'), 'BD' => t('level_bd')];
+						    $level_order = ['State' => t('level_state'),'FBiH' => t('level_fbih'), 'RS' => t('level_rs'), 'BD' => t('level_bd')];
 						    foreach ($level_order as $level_key => $level_name):
 						        if (!empty($stakeholders_by_level[$level_key])):
 						            ?>
@@ -907,7 +907,7 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 							<div class="card-body">
 								<div class="row">
 									<?php
-						    $level_order = ['FBiH' => t('level_fbih'), 'RS' => t('level_rs'), 'BD' => t('level_bd')];
+						    $level_order = ['State' => t('level_state'),'FBiH' => t('level_fbih'), 'RS' => t('level_rs'), 'BD' => t('level_bd')];
 						    foreach ($level_order as $level_key => $level_name):
 						        if (!empty($reporters_by_level[$level_key])):
 						            ?>
