@@ -144,9 +144,16 @@ html {
     z-index: 11;
     width: 40%;
     text-align: left;
-    white-space: nowrap;
+    white-space: normal;
     overflow: hidden;
-    text-overflow: ellipsis;
+}
+
+.obligation-topics {
+    font-size: 0.7rem;
+    margin-top: 4px;
+    font-style: italic;
+    color: #6c757d;
+    line-height: 1.2;
 }
 
 .matrix-table .stakeholder-header {
