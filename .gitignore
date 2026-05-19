@@ -1,0 +1,10 @@
+# Database and cache
+*.db
+*.md
+/database/
+/cache/
+*.log
+/tmp/
+/agents/rules/
+/docs/
+/md_integration/
