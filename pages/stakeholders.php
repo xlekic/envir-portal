@@ -11,7 +11,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="card-body has-sticky-header">
+		<div class="card-body has-sticky-header-noscroll">
 
 
 			<?php

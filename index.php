@@ -1,5 +1,7 @@
 <?php
 
+// session_start(); // Debugging: Enable session to carry error messages between requests
+
 // =============== index.php (Refactored for AJAX with Simplified Routing) ===============
 
 // Include core files
@@ -22,6 +24,36 @@ if (!in_array($page, $special_pages)) {
     $page = 'page';
 }
 
+// ── Handle sync requests BEFORE any output ───────────────────────────────────
+// Sync must happen before header.php is included, otherwise header() redirect fails.
+if ('comprehensive_obligation' === $page && isset($_GET['sync']) && '1' === $_GET['sync'] && isset($_GET['id'])) {
+    $sync_obligation_id = (int) $_GET['id'];
+    if ($sync_obligation_id > 0) {
+        // Run ReportNet sync
+        exec('cd '.escapeshellarg(__DIR__.'/api').' && php '.escapeshellarg(__DIR__.'/api/reportnet_sync.php').' BA 2>&1', $rn_out, $rn_code);
+        // Run CDR sync
+        exec('cd '.escapeshellarg(__DIR__.'/api').' && php '.escapeshellarg(__DIR__.'/api/cdr/cdr_sync.php').' BA 4 2>&1', $cdr_out, $cdr_code);
+
+        // --- DEBUGGING: Capture sync errors in session for display on redirect ---
+        /*
+        if ($rn_code !== 0 || $cdr_code !== 0) {
+            $error_parts = [];
+            if ($rn_code !== 0) {
+                $error_parts[] = "ReportNet (Code $rn_code): " . implode(" | ", $rn_out);
+            }
+            if ($cdr_code !== 0) {
+                $error_parts[] = "CDR (Code $cdr_code): " . implode(" | ", $cdr_out);
+            }
+            $_SESSION['sync_error'] = implode(" | ", $error_parts);
+        }
+        */
+
+        // Redirect to page without sync param
+        header('Location: ?page=comprehensive_obligation&id='.$sync_obligation_id);
+        exit;
+    }
+}
+
 /**
  * Renders the content for a specific page by capturing the output of the included file.
  */
@@ -37,7 +69,7 @@ function render_page_content($page, $slug, $pdo, $current_lang)
         case 'contributions':
             include 'pages/contributions.php';
             break;
-        case 'matrix': // <-- Add this new case
+        case 'matrix':
             include 'pages/matrix.php';
             break;
         case 'reporters':
@@ -61,12 +93,12 @@ function render_page_content($page, $slug, $pdo, $current_lang)
         case 'topics':
             include 'pages/topics.php';
             break;
-        case 'page':
-            include 'pages/page.php';
-            break;
         case 'home':
         default: // Default to home if something unexpected happens
             include 'pages/home.php';
+            break;
+        case 'page':
+            include 'pages/page.php';
             break;
     }
 
@@ -74,11 +106,10 @@ function render_page_content($page, $slug, $pdo, $current_lang)
 }
 
 // Check if the request is an AJAX request.
-$is_ajax_request = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest';
+$is_ajax_request = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && 'xmlhttprequest' == strtolower($_SERVER['HTTP_X_REQUESTED_WITH']);
 
 if ($is_ajax_request) {
     // For AJAX requests, prepare a JSON response.
-
     // Initialize a global container for page-specific data, like visualization configs
     $GLOBALS['page_data'] = [];
 
@@ -88,7 +119,7 @@ if ($is_ajax_request) {
     // Prepare the JSON response
     $response_data = [
         'html' => $html_content,
-        'page_data' => $GLOBALS['page_data'] // Send back any data the page generated
+        'page_data' => $GLOBALS['page_data'], // Send back any data the page generated
     ];
 
     // Send the JSON response

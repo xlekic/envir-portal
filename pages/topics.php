@@ -20,15 +20,15 @@ $default_icon_path = 'assets/icons/default.png'; // A sensible default
                 </div>
             </div>
         </div>
-        <div class="card-body has-sticky-header">
+        <div class="card-body has-sticky-header-noscroll">
 
 
-            <?php if (empty($themed_topics)): ?>
+            <?php if (empty($themed_topics)) { ?>
             <p class="mt-4">
                 <?php echo t('no_topics_found'); ?>
             </p>
-            <?php else: ?>
-            <?php foreach ($themed_topics as $theme): ?>
+            <?php } else { ?>
+            <?php foreach ($themed_topics as $theme) { ?>
             <div
                 class="topic-group mt-3 <?php echo safe_htmlspecialchars($theme['key']); ?>">
                 <h2 class="topic-group-title">
@@ -36,7 +36,7 @@ $default_icon_path = 'assets/icons/default.png'; // A sensible default
                 </h2>
                 <hr>
                 <div class="topic-grid">
-                    <?php foreach ($theme['topics'] as $topic): ?>
+                    <?php foreach ($theme['topics'] as $topic) { ?>
                     <a href="index.php?page=obligations&topic_id=<?php echo $topic['id']; ?>"
                         class="topic-card-link">
                         <div class="topic-card">
@@ -51,11 +51,11 @@ $default_icon_path = 'assets/icons/default.png'; // A sensible default
                             </h5>
                         </div>
                     </a>
-                    <?php endforeach; ?>
+                    <?php } ?>
                 </div>
             </div>
-            <?php endforeach; ?>
-            <?php endif; ?>
+            <?php } ?>
+            <?php } ?>
 
         </div>
     </div>

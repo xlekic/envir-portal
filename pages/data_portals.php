@@ -12,7 +12,7 @@
                 </div>
             </div>
         </div>
-        <div class="card-body has-sticky-header">
+        <div class="card-body has-sticky-header-noscroll">
 
 
             <div class="data-portals-container mt-5">

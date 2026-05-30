@@ -1,6 +1,8 @@
 # Database and cache
 *.db
 *.md
+*.env
+*.sql
 /database/
 /cache/
 *.log
@@ -8,3 +10,6 @@
 /agents/rules/
 /docs/
 /md_integration/
+/db_dump/
+/api/cdr/cache
+.htaccess

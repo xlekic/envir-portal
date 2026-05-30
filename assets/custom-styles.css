@@ -111,37 +111,54 @@ html {
 
 /* pages/matrix.php */
 .matrix-container {
-    overflow-x: auto;
     padding-bottom: 15px;
 }
 
 .matrix-table {
-    border-collapse: collapse;
+    border-collapse: separate;
+        border: 1px solid #454647;
+
     width: 100%;
     font-size: 0.8rem;
     table-layout: fixed;
 }
 
-.matrix-table th,
-.matrix-table td {
-    border: 1px solid #dee2e6;
+.matrix-table th {
+            border: 1px solid #454647;
+
     padding: 0.5rem;
     text-align: center;
     vertical-align: middle;
 }
 
-.matrix-table thead th {
-    background-color: #f8f9fa;
+.matrix-table tr {
+    padding: 0.5rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.matrix-table td {
+            border: 1px solid #454647;
+
+    padding: 0.5rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.matrix-table thead {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 13;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6; /* Add bottom border to header */
+
 }
 
 .matrix-table .obligation-header {
     position: sticky;
     left: 0;
     background-color: #f8f9fa;
-    z-index: 11;
+    z-index: 12;
     width: 40%;
     text-align: left;
     white-space: normal;
@@ -169,9 +186,6 @@ html {
     top: 0;
 }
 
-.matrix-table .stakeholder-header-row th {
-    top: 38px;
-}
 
 .matrix-table .matrix-check {
     color: #198754;
@@ -1076,8 +1090,14 @@ body.admin-body {
 
 /* Ensure proper spacing when header becomes sticky */
 .card-body.has-sticky-header {
+    max-height: 70vh;      /* Limit height to 60% of viewport */
+    overflow-y: auto;       /* Enable vertical scrolling */
     padding-top: 1rem;
 }
+
+.card-body.has-sticky-header-noscroll {
+    padding-top: 1rem;
+    }
 
 /* Mobile adjustments - disable sticky on mobile for better UX */
 @media (max-width: 991.98px) {
@@ -1088,7 +1108,13 @@ body.admin-body {
     }
 
     .card-body.has-sticky-header {
-        padding-top: 0;
+    max-height: 70vh;      /* Limit height to 60% of viewport */
+    overflow-y: auto;       /* Enable vertical scrolling within card-body */
+    padding-top: 1rem;
+    }
+
+    .card-body.has-sticky-header-noscroll {
+    padding-top: 1rem;
     }
 }
 
@@ -1158,4 +1184,18 @@ body.admin-body {
         font-size: 0.8rem;
         color: #555;
     }
+}
+
+.matrix-table .entity-group-header-row.sticky-header th {
+    position: sticky;
+    top: 0;
+    z-index: 12; /* Higher than stakeholder headers */
+    background-color: #f8f9fa;
+}
+
+.matrix-table .stakeholder-header-row th {
+    position: sticky;
+    top: 38px; /* Position below the group header */
+    z-index: 11;
+    background-color: #f8f9fa;
 }

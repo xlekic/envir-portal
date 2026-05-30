@@ -11,7 +11,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="card-body has-sticky-header">
+		<div class="card-body has-sticky-header" style="padding:0 !important">
 
 
 			<?php
@@ -45,7 +45,7 @@
 					foreach ($stmt_nrcs->fetchAll() as $row) {
 					    $nrc_map[$row['obligations_id']][$row['level']][] = [
 					        'name' => $row['nrc_name'],
-					        'stakeholder' => $row['stakeholder_name']
+					        'stakeholder' => $row['stakeholder_name'],
 					    ];
 					}
 
@@ -59,15 +59,15 @@
 							<th class="obligation-header">
 								<?php echo t('obligation_name'); ?>
 							</th>
-							<?php foreach ($level_order as $level_key => $level_name): ?>
+							<?php foreach ($level_order as $level_key => $level_name) { ?>
 							<th class="level-header">
 								<?php echo e($level_name); ?>
 							</th>
-							<?php endforeach; ?>
+							<?php } ?>
 						</tr>
 					</thead>
 					<tbody>
-						<?php foreach ($obligations as $rowIndex => $obligation): ?>
+						<?php foreach ($obligations as $rowIndex => $obligation) { ?>
 						<tr class="row-h-<?php echo $rowIndex; ?>">
 							<th class="obligation-header"
 								title="<?php echo e($obligation['name']); ?>">
@@ -76,13 +76,13 @@
 									<?php echo e($obligation['name']); ?>
 								</a>
 							</th>
-							<?php foreach ($level_order as $level_key => $level_name): ?>
+							<?php foreach ($level_order as $level_key => $level_name) { ?>
 							<td class="level-cell" style="vertical-align: top;">
 								<?php
 					            $nrcs = $nrc_map[$obligation['id']][$level_key] ?? [];
-							    if (!empty($nrcs)): ?>
+							    if (!empty($nrcs)) { ?>
 								<div class="nrc-cards" style="display: flex; flex-direction: column; gap: 8px;">
-									<?php foreach ($nrcs as $nrc): ?>
+									<?php foreach ($nrcs as $nrc) { ?>
 									<div class="nrc-card small"
 										style="border: 1px solid #dee2e6; border-radius: 4px; padding: 8px; background: #f8f9fa;">
 										<div class="nrc-name" style="font-weight: bold; color: #495057;">
@@ -93,13 +93,13 @@
 											<?php echo e($nrc['stakeholder']); ?>
 										</div>
 									</div>
-									<?php endforeach; ?>
+									<?php } ?>
 								</div>
-								<?php endif; ?>
+								<?php } ?>
 							</td>
-							<?php endforeach; ?>
+							<?php } ?>
 						</tr>
-						<?php endforeach; ?>
+						<?php } ?>
 					</tbody>
 				</table>
 			</div>

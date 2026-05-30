@@ -6,14 +6,14 @@
 		$dft_stmt->execute([':lang' => $current_lang]);
 		$data_flow_types_for_filter = $dft_stmt->fetchAll(PDO::FETCH_ASSOC);
 
-		$topics_stmt = $pdo->prepare("SELECT t.id, tt.name FROM reporting.topics t JOIN reporting.topic_translations tt ON t.id = tt.topic_id WHERE tt.language_code = :lang ORDER BY tt.name ASC");
+		$topics_stmt = $pdo->prepare('SELECT t.id, tt.name FROM reporting.topics t JOIN reporting.topic_translations tt ON t.id = tt.topic_id WHERE tt.language_code = :lang ORDER BY tt.name ASC');
 		$topics_stmt->execute([':lang' => $current_lang]);
 		$topics_for_filter = $topics_stmt->fetchAll();
 
 		// --- Handle Pagination and Filter State ---
 		$items_per_page_options = [10, 25, 50, 100, 'all'];
 		$limit = isset($_GET['limit']) && in_array($_GET['limit'], $items_per_page_options) ? $_GET['limit'] : 10;
-		$current_page = isset($_GET['p']) ? (int)$_GET['p'] : 1;
+		$current_page = isset($_GET['p']) ? (int) $_GET['p'] : 1;
 		if ($current_page < 1) {
 		    $current_page = 1;
 		}
@@ -29,16 +29,16 @@
 		}
 		// If filter_interacted is set but dft is not set or empty, selectedDftIds remains empty
 
-		$selectedTopicId = isset($_GET['topic_id']) ? (int)$_GET['topic_id'] : 0;
+		$selectedTopicId = isset($_GET['topic_id']) ? (int) $_GET['topic_id'] : 0;
 
 		// --- Build Base SQL and WHERE clause ---
-		$sql_from = "FROM reporting.obligations o JOIN reporting.obligation_translations ot ON o.id = ot.obligation_id";
+		$sql_from = 'FROM reporting.obligations o JOIN reporting.obligation_translations ot ON o.id = ot.obligation_id';
 		$sql_where = " WHERE o.status IN ('Active', 'Pending') AND ot.language_code = :lang";
 		$params = [':lang' => $current_lang];
 
 		if (!empty($selectedTopicId)) {
-		    $sql_from .= " JOIN reporting.obligation_topics ot_filter ON o.id = ot_filter.obligation_id";
-		    $sql_where .= " AND ot_filter.topic_id = :topic_id";
+		    $sql_from .= ' JOIN reporting.obligation_topics ot_filter ON o.id = ot_filter.obligation_id';
+		    $sql_where .= ' AND ot_filter.topic_id = :topic_id';
 		    $params[':topic_id'] = $selectedTopicId;
 		}
 
@@ -47,25 +47,23 @@
 		    // User has selected specific data flow types
 		    $dft_placeholders = [];
 		    foreach ($selectedDftIds as $key => $id) {
-		        $placeholder = ':dft' . $key;
+		        $placeholder = ':dft'.$key;
 		        $dft_placeholders[] = $placeholder;
 		        $params[$placeholder] = $id;
 		    }
-		    $sql_where .= " AND o.data_flow_type_id IN (" . implode(',', $dft_placeholders) . ")";
+		    $sql_where .= ' AND o.data_flow_type_id IN ('.implode(',', $dft_placeholders).')';
 		} elseif (isset($_GET['filter_interacted']) && empty($selectedDftIds)) {
 		    // User has interacted with filters but deselected all data flow types - force empty result
-		    $sql_where .= " AND 1 = 0"; // This will always be false, returning no results
+		    $sql_where .= ' AND 1 = 0'; // This will always be false, returning no results
 		}
 
-
 		// --- Get Total Count for Pagination ---
-		$count_sql = "SELECT COUNT(DISTINCT o.id) " . $sql_from . $sql_where;
+		$count_sql = 'SELECT COUNT(DISTINCT o.id) '.$sql_from.$sql_where;
 		$count_stmt = $pdo->prepare($count_sql);
 		$count_stmt->execute($params);
 		$total_items = $count_stmt->fetchColumn();
-		$total_pages = ($limit !== 'all' && $limit > 0) ? ceil($total_items / $limit) : 1;
-		$offset = ($limit !== 'all') ? ($current_page - 1) * $limit : 0;
-
+		$total_pages = ('all' !== $limit && $limit > 0) ? ceil($total_items / $limit) : 1;
+		$offset = ('all' !== $limit) ? ($current_page - 1) * $limit : 0;
 
 		// --- Build and Execute the Main SQL Query for fetching DATA ---
 		$data_sql = "
@@ -78,10 +76,10 @@
                      FROM reporting.obligation_topics obt JOIN reporting.topic_translations tt ON obt.topic_id = tt.topic_id
                      WHERE obt.obligation_id = o.id AND tt.language_code = :lang) AS topics_list,
                     CASE o.priority WHEN 'High' THEN 1 WHEN 'Medium' THEN 2 WHEN 'Low' THEN 3 ELSE 4 END as priority_order
-                " . $sql_from . $sql_where . " ORDER BY priority_order, ot.name";
+                ".$sql_from.$sql_where.' ORDER BY priority_order, ot.name';
 
-		if ($limit !== 'all') {
-		    $data_sql .= " LIMIT :limit OFFSET :offset";
+		if ('all' !== $limit) {
+		    $data_sql .= ' LIMIT :limit OFFSET :offset';
 		}
 
 		$stmt = $pdo->prepare($data_sql);
@@ -90,7 +88,7 @@
 		foreach ($params as $key => &$val) {
 		    $stmt->bindParam($key, $val);
 		}
-		if ($limit !== 'all') {
+		if ('all' !== $limit) {
 		    $stmt->bindValue(':limit', (int) $limit, PDO::PARAM_INT);
 		    $stmt->bindValue(':offset', (int) $offset, PDO::PARAM_INT);
 		}
@@ -110,12 +108,12 @@
 						<?php echo t('reporting_obligations'); ?>
 					</h1>
 					<p class="text-muted mb-0 small">
-						<?php  echo t('browse_obligations'); ?>
+						<?php echo t('browse_obligations'); ?>
 					</p>
 				</div>
 			</div>
 		</div>
-		<div class="card-body px-2 has-sticky-header">
+		<div class="card-body px-2 has-sticky-header-noscroll">
 			<div class="filters bg-light p-3 rounded mb-4 border">
 				<form action="index.php" method="get" id="filters-form">
 					<input type="hidden" name="page" value="obligations">
@@ -125,7 +123,7 @@
 							class="form-label fw-bold"><?php echo t('data_flow_type'); ?>:</label>
 						<div class="d-flex justify-content-center flex-wrap">
 							<div class="btn-group-toggle" data-bs-toggle="buttons">
-								<?php foreach ($data_flow_types_for_filter as $dft): ?>
+								<?php foreach ($data_flow_types_for_filter as $dft) { ?>
 								<label
 									class="btn btn-outline-primary me-2 mb-2 <?php echo in_array($dft['id'], $selectedDftIds) ? 'active' : ''; ?>">
 									<input class="form-check-input auto-submit-checkbox" type="checkbox" name="dft[]"
@@ -134,7 +132,7 @@
 										<?php echo in_array($dft['id'], $selectedDftIds) ? 'checked' : ''; ?>>
 									<?php echo safe_htmlspecialchars($dft['name']); ?>
 								</label>
-								<?php endforeach; ?>
+								<?php } ?>
 							</div>
 						</div>
 					</div>
@@ -149,13 +147,13 @@
 								<option value="0">
 									<?php echo t('all_topics'); ?>
 								</option>
-								<?php foreach ($topics_for_filter as $topic): ?>
+								<?php foreach ($topics_for_filter as $topic) { ?>
 								<option
 									value="<?php echo $topic['id']; ?>"
 									<?php echo ($selectedTopicId == $topic['id']) ? 'selected' : ''; ?>>
 									<?php echo safe_htmlspecialchars($topic['name']); ?>
 								</option>
-								<?php endforeach; ?>
+								<?php } ?>
 							</select>
 						</div>
 					</div>
@@ -198,8 +196,8 @@
 						</tr>
 					</thead>
 					<tbody>
-						<?php if ($obligations): ?>
-						<?php foreach ($obligations as $obligation): ?>
+						<?php if ($obligations) { ?>
+						<?php foreach ($obligations as $obligation) { ?>
 						<tr data-href="index.php?page=comprehensive_obligation&id=<?php echo $obligation['id']; ?>"
 							class="clickable-row">
 							<td><?php echo safe_htmlspecialchars($obligation['name']); ?>
@@ -263,14 +261,14 @@
 						    ?>
 							</td>
 						</tr>
-						<?php endforeach; ?>
-						<?php else: ?>
+						<?php } ?>
+						<?php } else { ?>
 						<tr>
 							<td colspan="7" class="text-center">
 								<?php echo t('no_obligations_found'); ?>
 							</td>
 						</tr>
-						<?php endif; ?>
+						<?php } ?>
 					</tbody>
 				</table>
 			</div>
@@ -279,27 +277,30 @@
 				<div class="items-per-page">
 					<form action="index.php" method="get" class="d-flex align-items-center">
 						<input type="hidden" name="page" value="obligations">
-						<?php foreach ($preserved_params as $key => $value): if ($key !== 'limit'): ?>
-						<?php if (is_array($value)): foreach ($value as $val): ?>
+						<?php foreach ($preserved_params as $key => $value) {
+						    if ('limit' !== $key) { ?>
+						<?php if (is_array($value)) {
+						    foreach ($value as $val) { ?>
 						<input type="hidden"
 							name="<?php echo safe_htmlspecialchars($key); ?>[]"
 							value="<?php echo safe_htmlspecialchars($val); ?>">
-						<?php endforeach;
-						else: ?>
+						<?php }
+						    } else { ?>
 						<input type="hidden"
 							name="<?php echo safe_htmlspecialchars($key); ?>"
 							value="<?php echo safe_htmlspecialchars($value); ?>">
-						<?php endif; ?>
-						<?php endif; endforeach; ?>
+						<?php } ?>
+						<?php }
+						    } ?>
 						<label for="limit-select"
 							class="form-label me-2 mb-0"><?php echo t('items_per_page'); ?>:</label>
 						<select name="limit" id="limit-select"
 							class="form-select form-select-sm auto-submit-select w-auto">
-							<?php foreach ($items_per_page_options as $option): ?>
+							<?php foreach ($items_per_page_options as $option) { ?>
 							<option value="<?php echo $option; ?>"
-								<?php echo ($limit == $option) ? 'selected' : ''; ?>><?php echo ($option === 'all') ? t('all') : $option; ?>
+								<?php echo ($limit == $option) ? 'selected' : ''; ?>><?php echo ('all' === $option) ? t('all') : $option; ?>
 							</option>
-							<?php endforeach; ?>
+							<?php } ?>
 						</select>
 					</form>
 				</div>

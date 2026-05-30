@@ -9,8 +9,9 @@ require_once 'functions.php';
 // Helper function to translate group types
 function translateGroupType($groupType)
 {
-    $translationKey = 'group_type_' . strtolower(str_replace(' ', '_', $groupType));
+    $translationKey = 'group_type_'.strtolower(str_replace(' ', '_', $groupType));
     $translated = t($translationKey);
+
     return $translated !== $translationKey ? $translated : $groupType; // Fallback to original if no translation
 }
 
@@ -62,18 +63,18 @@ $params = [':lang' => $current_lang];
 
 // Add search filter
 if (!empty($search)) {
-    $sql .= " AND (
+    $sql .= ' AND (
         COALESCE(egt_lang.group_name, egt_en.group_name) ILIKE :search
         OR eg.slug ILIKE :search
         OR eg.reportnet2_acronym ILIKE :search
         OR eg.reportnet3_acronym ILIKE :search
-    )";
-    $params[':search'] = '%' . $search . '%';
+    )';
+    $params[':search'] = '%'.$search.'%';
 }
 
 // Add group type filter
 if (!empty($group_type_filter)) {
-    $sql .= " AND eg.group_type = :group_type";
+    $sql .= ' AND eg.group_type = :group_type';
     $params[':group_type'] = $group_type_filter;
 }
 
@@ -117,7 +118,7 @@ $stats_stmt->execute();
 $group_stats = $stats_stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Get unique group types for filter dropdown
-$types_sql = "SELECT DISTINCT group_type FROM reporting.eionet_groups ORDER BY group_type";
+$types_sql = 'SELECT DISTINCT group_type FROM reporting.eionet_groups ORDER BY group_type';
 $types_stmt = $pdo->prepare($types_sql);
 $types_stmt->execute();
 $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
@@ -143,7 +144,7 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 			</div>
 		</div>
 
-		<div class="card-body has-sticky-header">
+		<div class="card-body has-sticky-header-noscroll">
 			<!-- Search and Filter Bar -->
 			<div class="row mb-4">
 				<div class="col-md-8">
@@ -168,33 +169,33 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 							<option value="">
 								<?php echo t('all_group_types'); ?>
 							</option>
-							<?php foreach ($group_types as $type): ?>
+							<?php foreach ($group_types as $type) { ?>
 							<option
 								value="<?php echo safe_htmlspecialchars($type); ?>"
 								<?php echo ($group_type_filter === $type) ? 'selected' : ''; ?>>
 								<?php echo safe_htmlspecialchars(translateGroupType($type)); ?>
 							</option>
-							<?php endforeach; ?>
+							<?php } ?>
 						</select>
-						<?php if (!empty($search) || !empty($group_type_filter)): ?>
+						<?php if (!empty($search) || !empty($group_type_filter)) { ?>
 						<a href="index.php?page=eionet_groups" class="btn btn-outline-secondary"
 							title="<?php echo t('clear_filters'); ?>">
 							<i class="bi bi-x-circle"></i>
 						</a>
-						<?php endif; ?>
+						<?php } ?>
 					</form>
 				</div>
 			</div>
 
 			<!-- Statistics Dashboard -->
-			<?php if (!empty($group_stats)): ?>
+			<?php if (!empty($group_stats)) { ?>
 			<div class="row mb-4">
 				<div class="col-12">
 					<h5 class="mb-3 text-center">
 						<?php echo t('group_statistics'); ?>
 					</h5>
 					<div class="row g-3">
-						<?php foreach ($group_stats as $stat): ?>
+						<?php foreach ($group_stats as $stat) { ?>
 						<div class="col-md-3">
 							<div class="card border-primary-subtle">
 								<div class="card-body text-center">
@@ -220,23 +221,23 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 								</div>
 							</div>
 						</div>
-						<?php endforeach; ?>
+						<?php } ?>
 					</div>
 				</div>
 			</div>
-			<?php endif; ?>
+			<?php } ?>
 
 			<!-- Groups List -->
-			<?php if (!empty($eionet_groups)): ?>
+			<?php if (!empty($eionet_groups)) { ?>
 			<div class="groups-grid-container">
 				<?php
                     $current_group_type = '';
-			    foreach ($eionet_groups as $group):
+			    foreach ($eionet_groups as $group) {
 			        // Group type header
-			        if ($current_group_type !== $group['group_type']):
-			            if ($current_group_type !== ''): ?>
+			        if ($current_group_type !== $group['group_type']) {
+			            if ('' !== $current_group_type) { ?>
 			</div> <!-- Close previous group section -->
-			<?php endif; ?>
+			<?php } ?>
 			<div class="group-section-header">
 				<h4 class="text-primary border-bottom pb-1 text-center">
 					<i class="bi bi-diagram-3"></i>
@@ -245,7 +246,7 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 			</div>
 			<div class="groups-grid border-bottom pb-4">
 				<?php $current_group_type = $group['group_type'];
-			        endif; ?>
+			        } ?>
 
 				<div class="group-card">
 					<div class="card border-left-primary">
@@ -266,22 +267,22 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 						<div class="card-body">
 							<!-- Acronyms -->
 							<div class="mb-3">
-								<?php if (!empty($group['reportnet2_acronym'])): ?>
+								<?php if (!empty($group['reportnet2_acronym'])) { ?>
 								<div class="mb-2">
 									<small
 										class="text-muted d-block"><?php echo t('reportnet2'); ?></small>
 									<code
 										class="bg-light px-2 py-1 rounded"><?php echo safe_htmlspecialchars($group['reportnet2_acronym']); ?></code>
 								</div>
-								<?php endif; ?>
-								<?php if (!empty($group['reportnet3_acronym'])): ?>
+								<?php } ?>
+								<?php if (!empty($group['reportnet3_acronym'])) { ?>
 								<div class="mb-2">
 									<small
 										class="text-muted d-block"><?php echo t('reportnet3'); ?></small>
 									<code
 										class="bg-light px-2 py-1 rounded"><?php echo safe_htmlspecialchars($group['reportnet3_acronym']); ?></code>
 								</div>
-								<?php endif; ?>
+								<?php } ?>
 							</div>
 
 
@@ -297,13 +298,13 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 			        if (!empty($group['nrc_stakeholders'])) {
 			            $nrc_count = substr_count($group['nrc_stakeholders'], '|||') + 1;
 			        }
-			        $nrc_disabled = ($nrc_count === 0) ? 'disabled' : '';
+			        $nrc_disabled = (0 === $nrc_count) ? 'disabled' : '';
 			        ?>
 								<button
 									class="btn btn-sm btn-outline-warning w-100 <?php echo $nrc_disabled; ?>"
 									type="button"
-									<?php if ($nrc_count > 0): ?>data-bs-toggle="collapse"
-									data-bs-target="#nrcs-<?php echo $group['id_group']; ?>"<?php endif; ?>
+									<?php if ($nrc_count > 0) { ?>data-bs-toggle="collapse"
+									data-bs-target="#nrcs-<?php echo $group['id_group']; ?>"<?php } ?>
 									aria-expanded="false">
 									<i class="bi bi-people"></i>
 									<?php echo t('view_nrc_members'); ?>
@@ -311,13 +312,13 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 										class="badge bg-warning ms-1"><?php echo $nrc_count; ?></span>
 								</button>
 
-								<?php if ($nrc_count > 0): ?>
+								<?php if ($nrc_count > 0) { ?>
 								<div class="collapse mt-2"
 									id="nrcs-<?php echo $group['id_group']; ?>">
 									<div class="card card-body bg-light p-2">
 										<?php
 			                $nrc_list = explode('|||', $group['nrc_stakeholders']);
-								    foreach ($nrc_list as $nrc_data):
+								    foreach ($nrc_list as $nrc_data) {
 								        list($nrc_name, $stakeholder_name, $stakeholder_level, $stakeholder_role) = explode(':::', $nrc_data, 4);
 								        ?>
 										<div
@@ -326,22 +327,22 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 												<div class="fw-medium small">
 													<?php echo safe_htmlspecialchars(bosnianToSerbianCyrillic($nrc_name, $current_lang)); ?>
 												</div>
-												<?php if ($stakeholder_name !== 'N/A'): ?>
+												<?php if ('N/A' !== $stakeholder_name) { ?>
 												<div class="text-muted small">
 													<i class="bi bi-person"></i>
 													<?php echo safe_htmlspecialchars($stakeholder_name); ?>
-													<?php if (!empty($stakeholder_level)): ?>
+													<?php if (!empty($stakeholder_level)) { ?>
 													<span
 														class="badge bg-dark text-light ms-1"><?php echo safe_htmlspecialchars($stakeholder_level); ?></span>
-													<?php endif; ?>
+													<?php } ?>
 												</div>
-												<?php endif; ?>
+												<?php } ?>
 											</div>
 										</div>
-										<?php endforeach; ?>
+										<?php } ?>
 									</div>
 								</div>
-								<?php endif; ?>
+								<?php } ?>
 							</div>
 
 							<!-- Stakeholders Button and Content -->
@@ -353,19 +354,19 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 			            $unique_stakeholders = [];
 			            foreach ($nrc_list as $nrc_data) {
 			                list($nrc_name, $stakeholder_name, $stakeholder_level, $stakeholder_role) = explode(':::', $nrc_data, 4);
-			                if ($stakeholder_name !== 'N/A' && !in_array($stakeholder_name, $unique_stakeholders)) {
+			                if ('N/A' !== $stakeholder_name && !in_array($stakeholder_name, $unique_stakeholders)) {
 			                    $unique_stakeholders[] = $stakeholder_name;
 			                }
 			            }
 			            $stakeholder_count = count($unique_stakeholders);
 			        }
-			        $stakeholder_disabled = ($stakeholder_count === 0) ? 'disabled' : '';
+			        $stakeholder_disabled = (0 === $stakeholder_count) ? 'disabled' : '';
 			        ?>
 								<button
 									class="btn btn-sm btn-outline-danger w-100 <?php echo $stakeholder_disabled; ?>"
 									type="button"
-									<?php if ($stakeholder_count > 0): ?>data-bs-toggle="collapse"
-									data-bs-target="#stakeholders-<?php echo $group['id_group']; ?>"<?php endif; ?>
+									<?php if ($stakeholder_count > 0) { ?>data-bs-toggle="collapse"
+									data-bs-target="#stakeholders-<?php echo $group['id_group']; ?>"<?php } ?>
 									aria-expanded="false">
 									<i class="bi bi-building"></i>
 									<?php echo t('view_stakeholders'); ?>
@@ -373,16 +374,16 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 										class="badge bg-danger ms-1"><?php echo $stakeholder_count; ?></span>
 								</button>
 
-								<?php if ($stakeholder_count > 0): ?>
+								<?php if ($stakeholder_count > 0) { ?>
 								<div class="collapse mt-2"
 									id="stakeholders-<?php echo $group['id_group']; ?>">
 									<div class="card card-body bg-light p-2">
 										<?php
 			                $nrc_list = explode('|||', $group['nrc_stakeholders']);
 								    $displayed_stakeholders = [];
-								    foreach ($nrc_list as $nrc_data):
+								    foreach ($nrc_list as $nrc_data) {
 								        list($nrc_name, $stakeholder_name, $stakeholder_level, $stakeholder_role) = explode(':::', $nrc_data, 4);
-								        if ($stakeholder_name !== 'N/A' && !in_array($stakeholder_name, $displayed_stakeholders)):
+								        if ('N/A' !== $stakeholder_name && !in_array($stakeholder_name, $displayed_stakeholders)) {
 								            $displayed_stakeholders[] = $stakeholder_name;
 								            ?>
 										<div
@@ -394,29 +395,29 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 												<div class="text-muted small">
 													<i class="bi bi-building"></i>
 													<?php echo safe_htmlspecialchars($nrc_name); ?>
-													<?php if (!empty($stakeholder_level)): ?>
+													<?php if (!empty($stakeholder_level)) { ?>
 													<span
 														class="badge bg-dark text-light ms-1"><?php echo safe_htmlspecialchars($stakeholder_level); ?></span>
-													<?php endif; ?>
+													<?php } ?>
 												</div>
 											</div>
 										</div>
 										<?php
-								        endif;
-								    endforeach;
+								        }
+								    }
 								    ?>
 									</div>
 								</div>
-								<?php endif; ?>
+								<?php } ?>
 							</div>
 						</div>
 					</div>
 				</div>
 
-				<?php endforeach; ?>
+				<?php } ?>
 			</div> <!-- Close last group section -->
 		</div>
-		<?php else: ?>
+		<?php } else { ?>
 		<div class="text-center py-5">
 			<i class="bi bi-search text-muted" style="font-size: 3rem;"></i>
 			<h5 class="text-muted mt-3">
@@ -425,14 +426,14 @@ $group_types = $types_stmt->fetchAll(PDO::FETCH_COLUMN);
 			<p class="text-muted">
 				<?php echo t('try_different_search'); ?>
 			</p>
-			<?php if (!empty($search) || !empty($group_type_filter)): ?>
+			<?php if (!empty($search) || !empty($group_type_filter)) { ?>
 			<a href="index.php?page=eionet_groups" class="btn btn-primary">
 				<i class="bi bi-arrow-counterclockwise"></i>
 				<?php echo t('clear_filters'); ?>
 			</a>
-			<?php endif; ?>
+			<?php } ?>
 		</div>
-		<?php endif; ?>
+		<?php } ?>
 	</div>
 </div>
 </div>

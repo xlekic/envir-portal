@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 // =============== templates/header.php (Refactored for AJAX) ===============
 
 $mainMenu = getMenuBySlug($pdo, 'main-navigation', $current_lang);
@@ -168,4 +170,16 @@ foreach ($translations as $key => $value) {
 			</div>
 		</nav>
 	</header>
-	<!-- The opening <main> tag is removed. The main router (index.php) will now handle this. -->
+	<?php /* 
+	// DEBUGGING: Display sync errors from session as an alert
+	if (isset($_SESSION['sync_error'])): ?>
+	    <div class="container mt-3">
+	        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+	            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+	            <strong>Sync Error:</strong> <?php echo htmlspecialchars($_SESSION['sync_error']); ?>
+	            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	        </div>
+	    </div>
+	    <?php unset($_SESSION['sync_error']); ?>
+	<?php endif; 
+	*/ ?>
