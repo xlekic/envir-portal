@@ -89,7 +89,7 @@ class CDRCrawler
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
-        if ($err || 200 !== $httpCode || !$html || strlen($html) < 100) {
+        if ($err || 200 !== $httpCode || !is_string($html) || strlen($html) < 100) {
             error_log("CDR Sync Fetch Error: URL=$url | cURL_Err=$err | HTTP=$httpCode");
 
             return null;
@@ -339,10 +339,10 @@ class CdrSync
     private int $depth;
     private string $runId;
 
-    public function __construct(string $country, int $depth = DEFAULT_DEPTH)
+    public function __construct(?string $country = null, int $depth = DEFAULT_DEPTH)
     {
         $this->db = CdrDB::connection();
-        $this->country = strtoupper($country);
+        $this->country = strtoupper($country ?? DEFAULT_COUNTRY);
         $this->depth = min($depth, MAX_DEPTH);
         $this->runId = bin2hex(random_bytes(16));
     }
@@ -663,7 +663,7 @@ class CdrSync
         // Match obligation text against patterns, return rod_id of most specific match (longest pattern)
         $stmt = $this->db->prepare(
             "SELECT rod_id FROM reporting.rod_obligation_mapping
-             WHERE LOWER(?) LIKE '%' || LOWER(pattern) || '%'
+             WHERE LOWER(CAST(? AS TEXT)) LIKE '%' || LOWER(pattern) || '%'
              ORDER BY LENGTH(pattern) DESC
              LIMIT 1"
         );

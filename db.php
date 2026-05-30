@@ -76,7 +76,6 @@ function getDbConnection()
         // In a live production environment, you should log this error to a file
         // and show a generic, user-friendly error message instead of the technical details.
         error_log('Database Connection Error: '.$e->getMessage());
-        echo $e->getMessage();
         exit('Could not connect to the database. Please try again later.');
     }
 }

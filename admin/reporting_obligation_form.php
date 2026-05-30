@@ -70,12 +70,14 @@ try {
     $stakeholders = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     // Get topics with translations
-    $stmt = $pdo->query("
+    $lang = get_current_admin_language();
+    $stmt = $pdo->prepare("
         SELECT t.id, COALESCE(tt.name, t.slug) as name
         FROM topics t
-        LEFT JOIN topic_translations tt ON t.id = tt.topic_id AND tt.language_code = '" . get_current_admin_language() . "'
+        LEFT JOIN topic_translations tt ON t.id = tt.topic_id AND tt.language_code = ?
         ORDER BY COALESCE(tt.name, t.slug)
     ");
+    $stmt->execute([$lang]);
     $topics = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     // Visualizations not used in this form - table doesn't exist in current schema
@@ -102,14 +104,15 @@ try {
     $reporting_bodies = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     // Get data flow types with current language translations
-    $stmt = $pdo->query("
+    $stmt = $pdo->prepare("
         SELECT dft.id, dft.slug,
                COALESCE(dftt_current.name, dftt_en.name, dft.slug) as name
         FROM data_flow_types dft
-        LEFT JOIN data_flow_type_translations dftt_current ON dft.id = dftt_current.data_flow_type_id AND dftt_current.language_code = '" . get_current_admin_language() . "'
+        LEFT JOIN data_flow_type_translations dftt_current ON dft.id = dftt_current.data_flow_type_id AND dftt_current.language_code = ?
         LEFT JOIN data_flow_type_translations dftt_en ON dft.id = dftt_en.data_flow_type_id AND dftt_en.language_code = 'en'
         ORDER BY COALESCE(dftt_current.name, dftt_en.name, dft.slug) ASC
     ");
+    $stmt->execute([$lang]);
     $data_flow_types = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
@@ -166,6 +169,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             debug_execute($stmt, [$data_flow_type, $status, $priority, $deadline, $frequency_id, $reporting_body_id]);
             if (!DEBUG_MODE) {
                 $obligation_id = $stmt->fetchColumn();
+            } else {
+                $obligation_id = 999999;
             }
         }
 
@@ -205,7 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 // Check if translation exists
                 $check_stmt = $pdo->prepare("SELECT id FROM obligation_translations WHERE obligation_id = ? AND language_code = ?");
                 debug_execute($check_stmt, [$obligation_id, $lang]);
-                $translation_exists = $stmt->fetchColumn();
+                $translation_exists = !DEBUG_MODE ? $check_stmt->fetchColumn() : false;
 
                 if ($translation_exists) {
                     // Update translation
@@ -381,8 +386,17 @@ include 'includes/header.php';
 								<div class="mb-3">
 									<label for="deadline"
 										class="form-label"><?php echo t('admin_deadline'); ?></label>
+								<?php 
+								$deadline_date = '';
+								if (!empty($obligation['deadline'])) {
+								    $dt = DateTime::createFromFormat('d-m-y', $obligation['deadline']);
+								    if ($dt !== false) {
+								        $deadline_date = $dt->format('Y-m-d');
+								    }
+								}
+								?>
 									<input type="date" class="form-control" id="deadline" name="deadline"
-										value="<?php echo safe_htmlspecialchars($obligation['deadline'] ? date('Y-m-d', DateTime::createFromFormat('d-m-y', $obligation['deadline'])->getTimestamp()) : ''); ?>">
+									value="<?php echo safe_htmlspecialchars($deadline_date); ?>">
 								</div>
 
 								<div class="mb-3">
@@ -989,8 +1003,7 @@ include 'includes/header.php';
 			if (hasErrors) {
 				e.preventDefault();
 				alert(
-					'<?php echo t('admin_please_fill_required_fields'); ?>.'
-					'
+					'<?php echo t('admin_please_fill_required_fields'); ?>'
 				);
 			}
 		});

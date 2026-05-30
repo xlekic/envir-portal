@@ -136,12 +136,22 @@ class DeliveryQueryService
     {
         try {
             // Check if envelope exists for this rod_id
-            $sql = 'SELECT * FROM reporting.hermes_cdr_envelope 
-                    WHERE rod_id = :rod_id 
-                    ORDER BY CAST(period AS DATE) DESC';
+            $sql = 'SELECT * FROM reporting.hermes_cdr_envelope WHERE rod_id = :rod_id';
+            $params = [':rod_id' => $idRod];
+
+            if ($country) {
+                $sql .= ' AND country = :country';
+                $params[':country'] = strtoupper($country);
+            }
+
+            if ($status === 'new') {
+                $sql .= " AND status = 'NEW'";
+            }
+
+            $sql .= ' ORDER BY CAST(period AS DATE) DESC';
 
             $stmt = $this->pdo->prepare($sql);
-            $stmt->execute([':rod_id' => $idRod]);
+            $stmt->execute($params);
             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             if (empty($rows)) {

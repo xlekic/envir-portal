@@ -3,7 +3,7 @@
 // admin/includes/functions.php
 
 // Debug mode for testing database operations without executing them
-define('DEBUG_MODE', true); // Set to true to enable debug mode
+define('DEBUG_MODE', false); // Set to true to enable debug mode
 
 function is_logged_in()
 {
@@ -240,6 +240,8 @@ function debug_rollback($pdo)
 }
 
 // Safe htmlspecialchars wrapper function
-function safe_htmlspecialchars($string, $flags = ENT_QUOTES | ENT_SUBSTITUTE, $encoding = 'UTF-8', $double_encode = true) {
-    return htmlspecialchars($string ?? '', $flags, $encoding, $double_encode);
+if (!function_exists('safe_htmlspecialchars')) {
+    function safe_htmlspecialchars($string, $flags = ENT_QUOTES | ENT_SUBSTITUTE, $encoding = 'UTF-8', $double_encode = true) {
+        return htmlspecialchars($string ?? '', $flags, $encoding, $double_encode);
+    }
 }

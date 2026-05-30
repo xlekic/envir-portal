@@ -140,7 +140,7 @@ function renderBody($jsonBody)
         }
     }
     // return $html;
-    return str_replace('/envir/', '', $html);
+    return str_replace('/envir/', get_app_base_path(), $html);
 }
 
 function renderPagination($current_page, $total_pages, $params = [])

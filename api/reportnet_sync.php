@@ -189,7 +189,7 @@ class ReportNetSync
         $apiResult = $this->fetchFromAPI();
         $results = $this->processDataflows($apiResult['dataflows']);
         $this->storeSnapshot($apiResult);
-        $this->storeSyncLog($results);
+        $this->storeSyncLog($results, $apiResult['errors'] ?? []);
 
         // Trace log for verification
         /*
@@ -443,9 +443,9 @@ class ReportNetSync
         ]);
     }
 
-    private function storeSyncLog(array $results): void
+    private function storeSyncLog(array $results, array $errors = []): void
     {
-        $isSuccess = empty($this->getErrors());
+        $isSuccess = empty($errors);
         $status = $isSuccess ? 'success' : 'partial';
 
         $stmt = $this->db->prepare('
@@ -464,22 +464,8 @@ class ReportNetSync
             ':records_fetched' => count($results['new']) + count($results['changed']),
             ':new_records' => count($results['new']),
             ':changed_records' => count($results['changed']),
-            ':errors' => implode(', ', $this->getErrors()),
+            ':errors' => implode(', ', $errors),
         ]);
-    }
-
-    private function getErrors(): array
-    {
-        // Errors are stored in the last snapshot
-        $stmt = $this->db->prepare('
-            SELECT errors FROM hermes_reportnet_snapshot
-            WHERE run_id = :run_id
-            ORDER BY id DESC LIMIT 1
-        ');
-        $stmt->execute([':run_id' => $this->runId]);
-        $row = $stmt->fetch();
-
-        return $row && $row['errors'] ? explode(', ', $row['errors']) : [];
     }
 
     /**
