@@ -110,16 +110,6 @@ if (!$id_rod) {
 	<div class="col-md-4">
 		<div class="card bg-light border-0">
 			<div class="card-body py-2 px-3">
-				<div class="text-muted small"><i class="bi bi-cloud-download me-1"></i> CDR</div>
-				<div class="h5 mb-0 fw-bold">
-					<?php echo $cdR_count; ?>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-md-4">
-		<div class="card bg-light border-0">
-			<div class="card-body py-2 px-3">
 				<div class="text-muted small"><i class="bi bi-cloud-download me-1"></i> ReportNet</div>
 				<div class="h5 mb-0 fw-bold">
 					<?php echo $reportnet_count; ?>
@@ -127,7 +117,84 @@ if (!$id_rod) {
 			</div>
 		</div>
 	</div>
+	<div class="col-md-4">
+		<div class="card bg-light border-0">
+			<div class="card-body py-2 px-3">
+				<div class="text-muted small"><i class="bi bi-cloud-download me-1"></i> CDR</div>
+				<div class="h5 mb-0 fw-bold">
+					<?php echo $cdR_count; ?>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
+
+<!-- ReportNet Deliveries -->
+<?php if (!empty($query_result['sources']['reportnet']['deliveries'])) { ?>
+<div class="card shadow-sm mb-3">
+	<div class="card-header bg-light d-flex align-items-center">
+		<i class="bi bi-file-earmark-text me-2"></i>
+		<strong>ReportNet Deliveries
+			(<?php echo count($query_result['sources']['reportnet']['deliveries']); ?>)</strong>
+	</div>
+	<div class="list-group list-group-flush">
+		<?php foreach ($query_result['sources']['reportnet']['deliveries'] as $delivery) {
+		    // Determine status badge
+		    $status_class = 'bg-secondary';
+		    $status_label = $delivery['delivery_status'] ?? 'Unknown';
+		    switch (strtoupper($status_label)) {
+		        case 'TECHNICALLY_ACCEPTED':
+		            $status_class = 'bg-success';
+		            break;
+		        case 'PENDING':
+		            $status_class = 'bg-warning text-dark';
+		            break;
+		        default:
+		            $status_class = 'bg-secondary';
+		    }
+		    ?>
+		<div class="list-group-item d-flex flex-wrap justify-content-between align-items-start">
+			<div class="flex-grow-1">
+				<div class="fw-bold mb-1">
+					<?php echo htmlspecialchars($delivery['name'] ?? 'Unknown'); ?>
+				</div>
+				<div class="small text-muted">
+					<i class="bi bi-calendar me-1"></i>
+					<?php
+		                $deadline = $delivery['deadline_date'];
+		    if (!empty($deadline)) {
+		        $dt = is_string($deadline) ? DateTime::createFromFormat('Y-m-d H:i:s', $deadline) : null;
+		        if (false === $dt || null === $dt) {
+		            $dt = $deadline instanceof DateTime ? $deadline : null;
+		        }
+		        echo $dt ? $dt->format('d.m.Y.') : htmlspecialchars($deadline);
+		    } else {
+		        echo 'N/A';
+		    }
+		    ?>
+				</div>
+				<div class="small text-muted">
+					<i class="bi bi-tag me-1"></i>
+					DataFlow Reportnet ID:
+					<?php echo htmlspecialchars($delivery['dataflow_id'] ?? 'N/A'); ?>
+				</div>
+				<div class="small text-muted mt-1">
+					<i class="bi bi-link-45deg me-1"></i>
+					<a href="https://reportnet.europa.eu/public/dataflow/<?php echo htmlspecialchars($delivery['dataflow_id']); ?>"
+						target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+						Link to delivery
+					</a>
+				</div>
+			</div>
+			<div class="ms-3 mt-2 mt-md-0 text-end">
+				<span
+					class="badge <?php echo $status_class; ?> rounded-pill"><?php echo htmlspecialchars($status_label); ?></span>
+			</div>
+		</div>
+		<?php } ?>
+	</div>
+</div>
+<?php } ?>
 
 <!-- CDR Envelopes -->
 <?php if (!empty($query_result['sources']['cdr']['deliveries'])) { ?>
@@ -198,73 +265,6 @@ if (!$id_rod) {
 					files
 				</div>
 				<?php } ?>
-			</div>
-		</div>
-		<?php } ?>
-	</div>
-</div>
-<?php } ?>
-
-<!-- ReportNet Deliveries -->
-<?php if (!empty($query_result['sources']['reportnet']['deliveries'])) { ?>
-<div class="card shadow-sm mb-3">
-	<div class="card-header bg-light d-flex align-items-center">
-		<i class="bi bi-file-earmark-text me-2"></i>
-		<strong>ReportNet Deliveries
-			(<?php echo count($query_result['sources']['reportnet']['deliveries']); ?>)</strong>
-	</div>
-	<div class="list-group list-group-flush">
-		<?php foreach ($query_result['sources']['reportnet']['deliveries'] as $delivery) {
-		    // Determine status badge
-		    $status_class = 'bg-secondary';
-		    $status_label = $delivery['delivery_status'] ?? 'Unknown';
-		    switch (strtoupper($status_label)) {
-		        case 'TECHNICALLY_ACCEPTED':
-		            $status_class = 'bg-success';
-		            break;
-		        case 'PENDING':
-		            $status_class = 'bg-warning text-dark';
-		            break;
-		        default:
-		            $status_class = 'bg-secondary';
-		    }
-		    ?>
-		<div class="list-group-item d-flex flex-wrap justify-content-between align-items-start">
-			<div class="flex-grow-1">
-				<div class="fw-bold mb-1">
-					<?php echo htmlspecialchars($delivery['name'] ?? 'Unknown'); ?>
-				</div>
-				<div class="small text-muted">
-					<i class="bi bi-calendar me-1"></i>
-					<?php
-		                $deadline = $delivery['deadline_date'];
-		    if (!empty($deadline)) {
-		        $dt = is_string($deadline) ? DateTime::createFromFormat('Y-m-d H:i:s', $deadline) : null;
-		        if (false === $dt || null === $dt) {
-		            $dt = $deadline instanceof DateTime ? $deadline : null;
-		        }
-		        echo $dt ? $dt->format('d.m.Y.') : htmlspecialchars($deadline);
-		    } else {
-		        echo 'N/A';
-		    }
-		    ?>
-				</div>
-				<div class="small text-muted">
-					<i class="bi bi-tag me-1"></i>
-					DataFlow Reportnet ID:
-					<?php echo htmlspecialchars($delivery['dataflow_id'] ?? 'N/A'); ?>
-				</div>
-				<div class="small text-muted mt-1">
-					<i class="bi bi-link-45deg me-1"></i>
-					<a href="https://reportnet.europa.eu/public/dataflow/<?php echo htmlspecialchars($delivery['dataflow_id']); ?>"
-						target="_blank" rel="noopener noreferrer" class="text-decoration-none">
-						Link to delivery
-					</a>
-				</div>
-			</div>
-			<div class="ms-3 mt-2 mt-md-0 text-end">
-				<span
-					class="badge <?php echo $status_class; ?> rounded-pill"><?php echo htmlspecialchars($status_label); ?></span>
 			</div>
 		</div>
 		<?php } ?>
