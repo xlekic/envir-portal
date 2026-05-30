@@ -199,3 +199,10 @@ h6, .h6 { font-size: 0.8 !important; } /* 0.98304rem * 0.8 = 0.786432rem */
 .group-card .collapse.show {
   margin-bottom: 1rem;
 }
+
+/* Fix for overflowing badges in stakeholder cards by allowing text wrapping */
+.stakeholder-meta .badge {
+  white-space: normal;
+  line-height: 1.4;
+  text-align: center;
+}

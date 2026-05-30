@@ -19,7 +19,7 @@
             $sql = "
                 SELECT
                     s.id, s.level, s.stakeholder_level, s.\"NFP\", s.entity_type, s.role_slug, s.additional_role_slug,
-                    COALESCE(st_lang.name, st_en.name) AS name,
+                    COALESCE(st_lang.name, st_en.name) AS name, s.link,
                     (
                         SELECT STRING_AGG(os.obligation_id::text || ':::' || ot.name, '|||')
                         FROM reporting.obligations_stakeholders os
@@ -80,7 +80,7 @@
 					// Grouping logic
 					$grouped_stakeholders = [];
 					foreach ($stakeholders_data as $stakeholder) {
-					    $tier = 'tier' . $stakeholder['stakeholder_level'];
+					    $tier = 'tier'.$stakeholder['stakeholder_level'];
 					    $level = strtolower($stakeholder['level']);
 					    $grouped_stakeholders[$tier][$level][] = $stakeholder;
 					}
@@ -89,22 +89,26 @@
 					function render_stakeholder_card($stakeholder, $tier_class, $language)
 					{
 					    $id = $stakeholder['id'];
-					    $shape_class = ($stakeholder['entity_type'] == 2) ? ' entity-type-2' : '';
+					    $shape_class = (2 == $stakeholder['entity_type']) ? ' entity-type-2' : '';
 
-					    echo '<div class="stakeholder-card ' . $tier_class . $shape_class . '" data-id="' . $id . '">';
+					    echo '<div class="stakeholder-card '.$tier_class.$shape_class.'" data-id="'.$id.'">';
 
 					    echo '<div class="card-content-wrapper">';
 					    if (!empty($stakeholder['role_slug'])) {
-					        echo '<div class="role-badge top">' . e(t($stakeholder['role_slug'])) . '</div>';
+					        echo '<div class="role-badge top">'.e(t($stakeholder['role_slug'])).'</div>';
 					    }
 					    if ($stakeholder['NFP']) {
-					        echo '<div class="nfp-badge">' . t('nfp_badge') . '</div>';
+					        echo '<div class="nfp-badge">'.t('nfp_badge').'</div>';
 					    }
 
-					    echo '<div class="card-body">' . e($stakeholder['name']) . '</div>';
+					    echo '<div class="card-body">'.e($stakeholder['name']);
+					    if (!empty($stakeholder['link'])) {
+					        echo '&nbsp;<a href="'.$stakeholder['link'].'" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i></a>';
+					    }
+					    echo '</div>';
 
 					    if (!empty($stakeholder['additional_role_slug'])) {
-					        echo '<div class="role-badge bottom">' . e(t($stakeholder['additional_role_slug'])) . '</div>';
+					        echo '<div class="role-badge bottom">'.e(t($stakeholder['additional_role_slug'])).'</div>';
 					    }
 					    echo '</div>'; // End card-content-wrapper
 
@@ -120,17 +124,17 @@
 					        echo '<ul class="nav nav-tabs nav-fill" role="tablist">';
 					        if ($has_obligations) {
 					            echo '<li class="nav-item" role="presentation">';
-					            echo '<button class="nav-link" id="obligations-tab-' . $id . '" data-bs-toggle="tab" data-bs-target="#obligations-pane-' . $id . '" type="button" role="tab">' . t('eionet_obligations') . '</button>';
+					            echo '<button class="nav-link" id="obligations-tab-'.$id.'" data-bs-toggle="tab" data-bs-target="#obligations-pane-'.$id.'" type="button" role="tab">'.t('eionet_obligations').'</button>';
 					            echo '</li>';
 					        }
 					        if ($has_contacts_by_person) {
 					            echo '<li class="nav-item" role="presentation">';
-					            echo '<button class="nav-link" id="person-contacts-tab-' . $id . '" data-bs-toggle="tab" data-bs-target="#person-contacts-pane-' . $id . '" type="button" role="tab">' . t('nrc_contacts') . '</button>';
+					            echo '<button class="nav-link" id="person-contacts-tab-'.$id.'" data-bs-toggle="tab" data-bs-target="#person-contacts-pane-'.$id.'" type="button" role="tab">'.t('nrc_contacts').'</button>';
 					            echo '</li>';
 					        }
 					        if ($has_contacts_by_group) {
 					            echo '<li class="nav-item" role="presentation">';
-					            echo '<button class="nav-link" id="group-contacts-tab-' . $id . '" data-bs-toggle="tab" data-bs-target="#group-contacts-pane-' . $id . '" type="button" role="tab">' . t('eionet_groups') . '</button>';
+					            echo '<button class="nav-link" id="group-contacts-tab-'.$id.'" data-bs-toggle="tab" data-bs-target="#group-contacts-pane-'.$id.'" type="button" role="tab">'.t('eionet_groups').'</button>';
 					            echo '</li>';
 					        }
 					        echo '</ul>';
@@ -139,27 +143,27 @@
 					        echo '<div class="tab-content">';
 					        if ($has_obligations) {
 					            $obligations_array = explode('|||', $stakeholder['obligations']);
-					            echo '<div class="tab-pane fade" id="obligations-pane-' . $id . '" role="tabpanel">';
+					            echo '<div class="tab-pane fade" id="obligations-pane-'.$id.'" role="tabpanel">';
 					            echo '<ul class="list-unstyled text-start p-2">';
 					            foreach ($obligations_array as $obligation_string) {
 					                list($ob_id, $ob_name) = explode(':::', $obligation_string, 2);
-					                echo '<li><a href="index.php?page=comprehensive_obligation&id=' . e($ob_id) . '">' . e($ob_name) . '</a></li>';
+					                echo '<li><a href="index.php?page=comprehensive_obligation&id='.e($ob_id).'">'.e($ob_name).'</a></li>';
 					            }
 					            echo '</ul></div>';
 					        }
 					        if ($has_contacts_by_person) {
 					            $contacts_array = explode('|||', $stakeholder['nrc_contacts_by_person']);
-					            echo '<div class="tab-pane fade" id="person-contacts-pane-' . $id . '" role="tabpanel">';
+					            echo '<div class="tab-pane fade" id="person-contacts-pane-'.$id.'" role="tabpanel">';
 					            echo '<ul class="list-unstyled text-start p-2">';
 					            foreach ($contacts_array as $contact_string) {
 					                list($contact_name, $contact_groups) = explode(':::', $contact_string, 2);
-					                echo '<li><strong>' . e(bosnianToSerbianCyrillic($contact_name, $language)) . '</strong><br><small>' . t('groups_prefix') . e($contact_groups) . '</small></li>';
+					                echo '<li><strong>'.e(bosnianToSerbianCyrillic($contact_name, $language)).'</strong><br><small>'.t('groups_prefix').e($contact_groups).'</small></li>';
 					            }
 					            echo '</ul></div>';
 					        }
 					        if ($has_contacts_by_group) {
 					            $groups_array = explode('|||', $stakeholder['nrc_contacts_by_group']);
-					            echo '<div class="tab-pane fade" id="group-contacts-pane-' . $id . '" role="tabpanel">';
+					            echo '<div class="tab-pane fade" id="group-contacts-pane-'.$id.'" role="tabpanel">';
 					            echo '<ul class="list-unstyled text-start p-2">';
 					            foreach ($groups_array as $group_string) {
 					                list($group_name, $group_members) = explode(':::', $group_string, 2);
@@ -167,7 +171,7 @@
 					                    return bosnianToSerbianCyrillic(trim($name), $language);
 					                }, explode(', ', $group_members));
 					                $translated_members_string = implode(', ', $translated_members);
-					                echo '<li><strong>' . e($group_name) . '</strong><br><small>' . t('members_prefix') . e($translated_members_string) . '</small></li>';
+					                echo '<li><strong>'.e($group_name).'</strong><br><small>'.t('members_prefix').e($translated_members_string).'</small></li>';
 					            }
 					            echo '</ul></div>';
 					        }
@@ -215,7 +219,7 @@
 					<div class="col-lg-4 col-md-6">
 						<div class="entity-group">
 							<h3 class="entity-label">
-								<?php echo t('level_bd'); ?>
+								<?php echo t('level_bd_long'); ?>
 							</h3>
 							<div class="row g-3">
 								<?php foreach ($grouped_stakeholders['tier1']['bd'] ?? [] as $stakeholder) {

@@ -162,6 +162,7 @@ return [
     'level_fbih' => 'Федерација БиХ',
     'level_rs' => 'Република Српска',
     'level_bd' => 'БД',
+    'level_bd_long' => 'Брчко Дистрикт',
     'level_eu' => 'ЕУ',
 
     // General UI

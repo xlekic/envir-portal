@@ -55,7 +55,7 @@
                             TRIM(SPLIT_PART(obligation, '->', 2)) AS obligation_name,
 							'CDR' as tag
                         FROM reporting.hermes_cdr_envelope
-                        WHERE period IS NOT NULL
+                        WHERE period IS NOT NULL and status<>'Draft'
                         
                         UNION ALL
                         

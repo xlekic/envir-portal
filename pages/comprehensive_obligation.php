@@ -175,7 +175,8 @@ $stakeholders_sql = "
         s.level,
         s.role_slug,
         s.additional_role_slug,
-        s.\"NFP\"
+        s.\"NFP\",
+		s.link
     FROM reporting.obligations_stakeholders os
     JOIN reporting.stakeholders s ON os.stakeholder_id = s.id
     LEFT JOIN reporting.stakeholder_translations st_lang ON s.id = st_lang.stakeholder_id AND st_lang.language_code = :lang
@@ -808,6 +809,11 @@ if (!isset($obligation['id_rod']) || empty($obligation['id_rod'])) {
 												<div class="stakeholder-card border rounded p-3 bg-light">
 													<div class="stakeholder-name fw-bold text-primary mb-2">
 														<?php echo safe_htmlspecialchars($stakeholder['name']); ?>
+														<?php
+					                                     if (!empty($stakeholder['link'])) {
+					                                         echo '&nbsp;<a href="'.$stakeholder['link'].'" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i></a>';
+					                                     }
+												    ?>
 													</div>
 													<div class="stakeholder-meta">
 														<?php if ($stakeholder['NFP']) { ?>
